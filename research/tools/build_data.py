@@ -387,6 +387,46 @@ NAME2024 = {"219901": "History of Bangladesh: Language, Culture and Identity", "
   "8223655": "Mathematical Methods", "8223656": "Lab-3: Numerical Analysis, Probability Distribution, and Sampling Technique",
   "8222263@statistics": "Bangladesh Economy", "8221557": "History of Europe, 1453-1815", "8221565": "Bangla Language and Literature",
   "8222651": "Principles of Accounting", "212807": "Chemistry-I", "212808": "Chemistry-I Practical"}
+# Hand-written 2024-25 years: the parser saw the right totals but could not read the merged
+# "or" cells / "any two sets" headings on its own. Each is copied from the PDF table and total-checked below.
+COMMON1 = [c("219901","History of Bangladesh: Language, Culture and Identity",100,4), c("219903","Information and Communication Technology",75,3), c("219904","Lab: Information and Communication Technology",25,1)]
+COMMON2 = lambda viva: [c("8221171","Functional English",100,4), c("8226601","Applied Information and Communication Technology (Applied ICT)",75,3), c("8226602","Practical: Applied ICT",25,1), viva]
+SOC1N = lambda *opts: group("Allied paper (choose one)", 1, single(*opts))
+SOCI = c("212009","Introducing Sociology",100,4); SW = c("212109","Introduction to Social Work",100,4); POLS = c("211909","Introduction to Political Science",100,4); ECO = c("212209","Principles of Economics",100,4)
+SOC2N = SOC1N(c("8222059","Sociology of Bangladesh",100,4), c("8222165","Bangladesh Society and Culture",100,4))
+def sets(title, n, *bundles): return group(title, n, [opt(b[0], *b[1:]) for b in bundles])
+HAND2024 = {
+ ('english','y1'): ('English_First_Year_Pub_Date_12112025', [c("211101","English Reading Skills",100,4), c("211103","English Writing Skills",100,4), c("211105","Introduction to Poetry",100,4),
+    c("211107","Introduction to Prose: Fiction and Non-Fiction",100,4), SOC1N(c("211009","Bangla Language and Literature (বাংলা ভাষা ও সাহিত্য)",100,4), SOCI, POLS)] + COMMON1, (700,28)),
+ ('sanskrit','y1'): ('Sanskrit_First_Year_Pub_Date_12112025', [c("211301","History of Sanskrit Literature",100,4), c("211303","Sanskrit Language and Grammar-1",100,4), c("211305","History of Vedic Literature",100,4),
+    c("211307","Sanskrit Story Literature",100,4), SOC1N(c("211011","History of Bangla Language and Functional Bangla (বাংলা ভাষার ইতিহাস ও ব্যবহারিক বাংলা)",100,4), SOCI, POLS)] + COMMON1, (700,28)),
+ ('philosophy','y1'): ('Philosophy_First_Year_Pub_Date_12112025', [c("211701","Problems of Philosophy",100,4), c("211703","History of Western Philosophy: Ancient and Medieval",100,4), c("211705","General Ethics",100,4),
+    c("211707","Psychology",100,4), SOC1N(SOCI, SW, POLS)] + COMMON1, (700,28)),
+ ('pali','y1'): ('Pali_First_Year_Pub_Date_12112025', [c("211401","Life and Teaching of Gautam Buddha",100,4), c("211433","Introduction to Pali Grammar and Translation",100,4), c("211405","History of Pali Language and Literature",100,4),
+    c("211407","Pali Poetical Texts and Translation",100,4), SOC1N(SOCI, SW, POLS)] + COMMON1, (700,28)),
+ ('political-science','y1'): ('Political_Science_First_Year_Pub_Date_12112025', [c("211901","Political Institutions and Organizations",100,4), c("211903","Ancient and Medieval Political Thought",100,4),
+    c("211905","Government and Politics in South Asia",100,4), c("211907","Introduction to Public Administration",100,4), SOC1N(SOCI, SW, ECO)] + COMMON1, (700,28)),
+ ('sociology','y1'): ('NU_HONOURS_1ST_YEAR_SOCIOLOGY_SYLLABUS_FINAL_24.11.25', [c("212001","Introduction to Sociology",100,4), c("212003","Social History and World Civilization",100,4), c("212005","Sociology of Marriage and Family",100,4),
+    c("212007","Social Problem and Issues",100,4), SOC1N(ECO, POLS)] + COMMON1, (700,28)),
+ ('physics','y1'): ('Physics_First_Year_Pub_Date_12112025', [c("212701","Mechanics",100,4), c("212703","Properties of Matter, Waves & Oscillations",100,4), c("212705","Heat, Thermodynamics and Radiation",100,4),
+    c("212706","Practical-I (Properties of Matter, Waves & Oscillations, Heat, Thermodynamics and Radiation)",100,4),
+    sets("Allied subjects (any two sets)", 2, ("Mathematics", c("213709","Foundations of Mathematics",100,4), c("213711","Calculus-1",50,2)),
+         ("Chemistry", c("212807","Chemistry-I",100,4), c("212808","Chemistry-I Practical",50,2)), ("Statistics", c("213607","Fundamentals of Statistics",100,4), c("213610","Lab-1: Fundamentals of Statistics",50,2)))] + COMMON1, (900,36)),
+ ('environmental-science','y1'): ('Environment_Science_First_Year_Pub_Date_12112025', [c("214401","Introduction to Environmental Science",100,4), c("214403","Fundamental of Earth Sciences",100,4), c("214405","Fundamental of Biotic Environment",100,4),
+    c("214406","Laboratory and Field Work on Environmental Sciences-I",100,4)] + COMMON1 + [
+    sets("Allied subjects (any two)", 2, ("Chemistry", c("212807","Chemistry-I",100,4), c("212808","Chemistry-I Practical",50,2)),
+         ("Geography and Environment", c("213207","Introduction to Geography and Environment",100,4), c("213208","Geography and Environment Practical-I",50,2)),
+         ("Statistics", c("213607","Fundamentals of Statistics",100,4), c("213610","Lab-I: Fundamentals of Statistics",50,2)))], (900,36)),
+ ('physics','y2'): ('Second-Year-Syllabus_Physics_Session-2024–2025', [c("8222751","Electricity and Magnetism",100,4), c("8222753","Geometrical and Physical Optics",100,4), c("8222755","Classical Mechanics",100,4),
+    c("8222758","Physics Practical-II (Electricity and Magnetism, Geometrical and Physical Optics)",100,4),
+    sets("Allied subjects (any two sets)", 2, ("Mathematics", c("8223757","Calculus-II and Ordinary Differential Equations",100,4), c("8223758","Math Lab (Mathematica)",50,2)),
+         ("Chemistry", c("8222859","General Chemistry-II",100,4), c("8222861","Environmental Chemistry",50,2)), ("Statistics", c("8223659","Methods of Statistics",100,4), c("8223660","Statistics Practical-II",50,2)))]
+    + COMMON2(c("8222760","Viva Voce (Physics)",50,2)), (950,38)),
+ ('islamic-studies','y2'): ('honours-second-year-2024–2025-Islamic-studies', [c("8221851","Study of al-Tafsir",100,4), c("8221853","Study of Al-Hadith",100,4), c("8221855","Al-Sirat al-Nabawiyyah",100,4),
+    c("8221859","Social System and Family Welfare in Islam",100,4), SOC2N, c("8221959","Political Organization and Political System of UK and USA",100,4)] + COMMON2(c("8221862","Viva-voce (Islamic Studies)",50,2)), (850,34)),
+ ('political-science','y2'): ('honours-second-year-2024–2025-Political_Science', [c("8221951","Political and Constitutional Development in British India (1757 to 1947)",100,4), c("8221953","Oriental Political Thought",100,4),
+    c("8221955","Geopolitics and Bangladesh",100,4), c("8221957","International Politics",100,4), SOC2N, c("8222259","Bangladesh Economy",100,4)] + COMMON2(c("8221960","Viva-voce (Political Science)",50,2)), (850,34)),
+}
 out["honours2024"] = {}
 for (did, y), fname in FILE2024.items():
     v = N[fname]
@@ -405,6 +445,11 @@ for (did, y), fname in FILE2024.items():
         items.insert(4, group("Allied paper (choose one)", 1, single(c("8222059", "Sociology of Bangladesh", 100, 4), c("8222159", "Social Work Practice", 100, 4))))
     tot = v['total']; cr, mk, known = walk_min(items)
     if cr != tot[1] or mk != tot[0]: errors.append(f'2024 {did} {y}: {mk}/{cr} vs {tot}'); continue
+    out["honours2024"].setdefault(did, {})[y] = {"source": link_for(fname), "file": os.path.basename(link_for(fname)).replace('%E2%80%93','–'), "totalCredits": tot[1], "totalMarks": tot[0], "items": items}
+
+for (did, y), (fname, items, tot) in HAND2024.items():
+    cr, mk, known = walk_min(items)
+    if cr != tot[1] or mk != tot[0] or tot != tuple(N[fname]['total']): errors.append(f'2024 hand {did} {y}: {mk}/{cr} vs {tot} / pdf {N[fname]["total"]}'); continue
     out["honours2024"].setdefault(did, {})[y] = {"source": link_for(fname), "file": os.path.basename(link_for(fname)).replace('%E2%80%93','–'), "totalCredits": tot[1], "totalMarks": tot[0], "items": items}
 
 # cosmetic: one spelling per shared course code (official tables spell a few slightly differently)
