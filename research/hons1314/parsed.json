@@ -1,0 +1,7221 @@
+{
+ "Accounting|y1": {
+  "courses": [
+   {
+    "code": "212501",
+    "name": "Principles of Accounting",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "212503",
+    "name": "Principles of Finance",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "212505",
+    "name": "Principles of Marketing",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "212507",
+    "name": "Principles of Management",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "212509",
+    "name": "Micro Economics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "211501",
+    "name": "History of the Emergence of Independent Bangladesh",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   600,
+   24
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Accounting|y2": {
+  "courses": [
+   {
+    "code": "222501",
+    "name": "Computer and Information Technology (Accounting)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222503",
+    "name": "Taxation in Bangladesh",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222505",
+    "name": "Intermediate Accounting",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222507",
+    "name": "Business Mathematics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222509",
+    "name": "Business Statistics (In English)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222511",
+    "name": "Macro Economics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222513",
+    "name": "Business Communication and Report Writing (In English)",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   700,
+   28
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Accounting|y3": {
+  "courses": [
+   {
+    "code": "232501",
+    "name": "Audit and Assurance",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232503",
+    "name": "Advanced Accounting-I",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232505",
+    "name": "Cost Accounting",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232507",
+    "name": "Management Accounting (In English)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232509",
+    "name": "Business and Commercial Laws",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232511",
+    "name": "Entrepreneurship",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232513",
+    "name": "Financial Management",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232515",
+    "name": "Banking and Insurance Theories, Laws and Accounts",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   800,
+   32
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Accounting|y4": {
+  "courses": [
+   {
+    "code": "242501",
+    "name": "Accounting Theory",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242503",
+    "name": "Advanced Auditing & Professional Ethics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242505",
+    "name": "Accounting Information Systems",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242507",
+    "name": "Organizational Behavior",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242509",
+    "name": "Corporate Law and Practices",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242511",
+    "name": "Working Capital Management And Financial Statement Analysis",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242513",
+    "name": "Advanced Accounting-II",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242515",
+    "name": "Investment Analysis and Portfolio Management",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242517",
+    "name": "Research Methodology (In English)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242518",
+    "name": "Viva-voce",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   1000,
+   40
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Anthropology|y1": {
+  "courses": [
+   {
+    "code": "214001",
+    "name": "Introduction to Anthropology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "214003",
+    "name": "Kinship",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "214005",
+    "name": "Introduction to Biological Anthropology and Archaeology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "214007",
+    "name": "Other Cultures",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "211501",
+    "name": "History of the Emergence of Independent Bangladesh",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "212209",
+    "name": "Principles of Economics",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   600,
+   24
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Anthropology|y2": {
+  "courses": [
+   {
+    "code": "224001",
+    "name": "Early Anthropological Theory",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "224003",
+    "name": "Research Methodology-I",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "224005",
+    "name": "Economic Anthropology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "224007",
+    "name": "European Social History and Culture",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222009",
+    "name": "Sociology of Bangladesh or, Bangladesh Society and Culture",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222115",
+    "name": "Sociology of Bangladesh or, Bangladesh Society and Culture",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222209",
+    "name": "Bangladesh Economy",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   600,
+   24
+  ],
+  "issues": [
+   "221109 | English (Compulsory) | 100 | Non-Credit"
+  ],
+  "ok": false
+ },
+ "Anthropology|y3": {
+  "courses": [
+   {
+    "code": "234001",
+    "name": "Anthropological Theory-II",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "234003",
+    "name": "Political Anthropology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "234005",
+    "name": "Peasant Society",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "234007",
+    "name": "Religion and Anthropology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "234009",
+    "name": "Environmental Anthropology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "234011",
+    "name": "Gender Issues",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "234013",
+    "name": "Ethnic Identity and Nationalism",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "234015",
+    "name": "Reading Ethnographic Texts",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   800,
+   32
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Anthropology|y4": {
+  "courses": [
+   {
+    "code": "244001",
+    "name": "Contemporary Anthropological Theory",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "244003",
+    "name": "Research Methods-II",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "244005",
+    "name": "Anthropology of Development",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "244007",
+    "name": "Medical Anthropology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "244009",
+    "name": "Urban Anthropology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "244011",
+    "name": "South Asian Society and Culture",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "244013",
+    "name": "Language, Society and Culture",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "244015",
+    "name": "Social Inequality",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "244017",
+    "name": "Emerging Issues in Anthropology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "244018",
+    "name": "Viva-voce",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   1000,
+   40
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Arabic|y1": {
+  "courses": [
+   {
+    "code": "211201",
+    "name": "Al- Qur`an & Al-Hadith",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "211203",
+    "name": "History of Arabic Literature (500-750 AD)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "211205",
+    "name": "Communicative Arabic-I",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "211207",
+    "name": "Arabic Grammar (Sarf)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "211209",
+    "name": "Islamic Ideology-I",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "211501",
+    "name": "History of the Emergence of Independent Bangladesh",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   600,
+   24
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Arabic|y2": {
+  "courses": [
+   {
+    "code": "221201",
+    "name": "Classical Poetry",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "221203",
+    "name": "Communicative Arabic-2",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "221205",
+    "name": "Arabic Grammar (Nahu)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "221207",
+    "name": "History of Arabic Literature(750-1258 A.D)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "221209",
+    "name": "Islamic Ideology-2",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "221909",
+    "name": "Political Organization and Political System of UK and USA",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   600,
+   24
+  ],
+  "issues": [
+   "221109 | English (Compulsory) | 100 | Non-credit"
+  ],
+  "ok": false
+ },
+ "Arabic|y3": {
+  "courses": [
+   {
+    "code": "231201",
+    "name": "Classical Prose",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231203",
+    "name": "Modern Prose",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231205",
+    "name": "Communicative Arabic-III",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231207",
+    "name": "History of Arabic Literature (1258-1798 AD.)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231209",
+    "name": "‘Ilmul Balagah and ‘Ilmul `Arud",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231211",
+    "name": "History of Islam (570-750 AD.)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231213",
+    "name": "Arabic Philology and Arabic Literary Criticism (Theoretical)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231215",
+    "name": "Muslim philosophy-I",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   800,
+   32
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Arabic|y4": {
+  "courses": [
+   {
+    "code": "241201",
+    "name": "Modern poetry",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241203",
+    "name": "History of Arabic Literature (1789-Till now)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241205",
+    "name": "Arabic Literary Criticism",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241207",
+    "name": "Modern prose (Novel and Drama)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241209",
+    "name": "`Ilmul Kalam",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241211",
+    "name": "Communicative Arabic-IV",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241213",
+    "name": "History of Islam (750-1258AD)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241215",
+    "name": "Studies of Arabic in Bengal",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241217",
+    "name": "Muslim Philosophy-2",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241218",
+    "name": "Viva-voce",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   1000,
+   40
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Bangla|y1": {
+  "courses": [
+   {
+    "code": "211001",
+    "name": "History and Culture of Bangladesh and Bengalees (From Ancients to 2000 AD)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "211003",
+    "name": "History of Bangla Language and Functional Bangla",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "211005",
+    "name": "Bangla Poetry-1",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "211007",
+    "name": "Bangla Novel-1",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "211501",
+    "name": "History of the Emergence of Independent Bangladesh",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   600,
+   24
+  ],
+  "issues": [
+   "212009 | Introducing Sociology or Introduction to Social Work or Introduction to Political Theory | 100 | 4",
+   "212111 | Introducing Sociology or Introduction to Social Work or Introduction to Political Theory | 100 | 4",
+   "211909 | Introducing Sociology or Introduction to Social Work or Introduction to Political Theory | 100 | 4"
+  ],
+  "ok": false
+ },
+ "Bangla|y2": {
+  "courses": [
+   {
+    "code": "221001",
+    "name": "History of Bengali Literature -1 (Ancients and Medieval)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "221003",
+    "name": "Poetry of Medieval Age",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "221005",
+    "name": "Bengali Poetry -2",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "221007",
+    "name": "Bengali Drama -1",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "221909",
+    "name": "Political Organization and The Political System of UK and USA",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   600,
+   24
+  ],
+  "issues": [
+   "222009 222109 | Sociology of Bangladesh Or Bangladesh Society and Culture | 100 | 4",
+   "222115 | Sociology of Bangladesh Or Bangladesh Society and Culture | 100 | 4",
+   "221109 | English (Compulsory) | 100 | Non-credit"
+  ],
+  "ok": false
+ },
+ "Bangla|y3": {
+  "courses": [
+   {
+    "code": "231001",
+    "name": "History of Bangla Literature-II, First part of Modern Age (1801-1947)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231003",
+    "name": "Poetry of Ancient and Medieval Age",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231005",
+    "name": "Bangla Short Story-I",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231007",
+    "name": "Theory of Folklor and Bangla Folk Literature",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231009",
+    "name": "Literary forms, Literary principles (Theory Rasa), Ornamentation, Rhythm",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231011",
+    "name": "Bangla Prose-I",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231013",
+    "name": "Bangla Comedy and Literature of Traveling",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231015",
+    "name": "Bangla Novel-2",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   800,
+   32
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Bangla|y4": {
+  "courses": [
+   {
+    "code": "241001",
+    "name": "History of Bangla Literature-3 (Development of Bangladeshi Literature Since 1947 to 2000)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241003",
+    "name": "Bangla Novel-3",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241005",
+    "name": "Western Literary Theores and Methods of Literary Criticism",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241007",
+    "name": "Bangla Drama-2",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241009",
+    "name": "Classical Literature (Translated)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241011",
+    "name": "Bangla Short-Stories-2",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241013",
+    "name": "Bangla Poetry-3",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241015",
+    "name": "Phonetics and Linguistics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241017",
+    "name": "Literature on Bangladesh Liberation War",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241018",
+    "name": "Viva-voce",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   1000,
+   40
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Biochemistry and Molecular Biology|y1": {
+  "courses": [
+   {
+    "code": "212901",
+    "name": "Biophysical and Bioorganic Chemistry",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "212903",
+    "name": "Introductory Biochemistry Biochemistry Practical",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "212904",
+    "name": "Introductory Biochemistry Biochemistry Practical",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "213007",
+    "name": "Botany-I Botany-I Practical",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "213008",
+    "name": "Botany-I Botany-I Practical",
+    "marks": 50,
+    "credits": 2
+   },
+   {
+    "code": "213105",
+    "name": "Zoology-I Zoology-I Practical",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "213106",
+    "name": "Zoology-I Zoology-I Practical",
+    "marks": 50,
+    "credits": 2
+   },
+   {
+    "code": "211501",
+    "name": "History of the Emergence of Independent of Bangladesh",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   700,
+   28
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Biochemistry and Molecular Biology|y2": {
+  "courses": [
+   {
+    "code": "222901",
+    "name": "Enzymes & Bioenergetics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222903",
+    "name": "Carbohydrates Metabolism",
+    "marks": 50,
+    "credits": 2
+   },
+   {
+    "code": "222905",
+    "name": "Molecular Biology-I",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222908",
+    "name": "Biochemistry Practical",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "223008",
+    "name": "Botany-II Botany Practical-II",
+    "marks": 50,
+    "credits": 2
+   }
+  ],
+  "total": [
+   700,
+   28
+  ],
+  "issues": [
+   "222907 | Computer Fundamentals | 50 50 | 2",
+   "223007 | Botany-II Botany Practical-II | 100 50 | 4 2",
+   "223107 | Zoology-II Zoology Practical-II | 100 50 | 4 2",
+   "223108 | Zoology-II Zoology Practical-II | 50 50 50 | 2",
+   "221109 | English (Compulsory) | 100 | Non-Credit"
+  ],
+  "ok": false
+ },
+ "Biochemistry and Molecular Biology|y3": {
+  "courses": [
+   {
+    "code": "232901",
+    "name": "Metabolism of Lipids and Nitrogenous Compounds",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232903",
+    "name": "Molecular Biology-II",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232905",
+    "name": "Molecular Genetics & Clinical Biochemistry",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232907",
+    "name": "Microbiology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232909",
+    "name": "Human Physiology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232911",
+    "name": "Human Nutrition",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232913",
+    "name": "Endocrinology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232914",
+    "name": "Practical",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   800,
+   32
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Biochemistry and Molecular Biology|y4": {
+  "courses": [
+   {
+    "code": "242901",
+    "name": "Cell Biology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242903",
+    "name": "Molecular Biology-III",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242905",
+    "name": "Plant Biochemistry & Biotechnology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242907",
+    "name": "Immunology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242909",
+    "name": "Industrial Biotechnology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242911",
+    "name": "Virology & Cancer Biology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242913",
+    "name": "Biochemistry of Natural Products",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242915",
+    "name": "Biostatistics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242916",
+    "name": "Practical",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242918",
+    "name": "Viva-voce",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   1000,
+   40
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Botany|y1": {
+  "courses": [
+   {
+    "code": "213001",
+    "name": "Microbiology",
+    "marks": 75,
+    "credits": 3
+   },
+   {
+    "code": "213003",
+    "name": "Mycology",
+    "marks": 75,
+    "credits": 3
+   },
+   {
+    "code": "213005",
+    "name": "Phycology",
+    "marks": 75,
+    "credits": 3
+   },
+   {
+    "code": "213006",
+    "name": "Practical-I",
+    "marks": 75,
+    "credits": 3
+   },
+   {
+    "code": "212807",
+    "name": "Chemistry-I Chemistry-I Practical",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "212808",
+    "name": "Chemistry-I Chemistry-I Practical",
+    "marks": 50,
+    "credits": 2
+   },
+   {
+    "code": "213105",
+    "name": "Zoology-I Zoology Practical–I",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "213106",
+    "name": "Zoology-I Zoology Practical–I",
+    "marks": 50,
+    "credits": 2
+   },
+   {
+    "code": "211501",
+    "name": "History of the Emergence of Independent Bangladesh",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   700,
+   28
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Botany|y3": {
+  "courses": [
+   {
+    "code": "233001",
+    "name": "Gymnosperm, Paleobotany and Palynology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233003",
+    "name": "Plant Physiology and Plant Nutrition",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233005",
+    "name": "Plant Biochemistry",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233007",
+    "name": "Ecology and Environmental Science",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233009",
+    "name": "Plant Pathology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233011",
+    "name": "Cytology and Cytogenetics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233013",
+    "name": "Genetics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233014",
+    "name": "Practical-III",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   800,
+   32
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Botany|y4": {
+  "courses": [
+   {
+    "code": "243001",
+    "name": "Agronomy and Horticulture",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243003",
+    "name": "Economic Botany, Ethnobotany and Pharmacognosy",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243005",
+    "name": "Limnology and Aquaculture",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243007",
+    "name": "Biodiversity and Evolution",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243009",
+    "name": "Plant Breeding",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243011",
+    "name": "Molecular Biology and Bioinformatics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243013",
+    "name": "Biostatistics and Research Methodology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243015",
+    "name": "Biotechnology and Genetic Engineering",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243016",
+    "name": "Practical Paper-IV",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243018",
+    "name": "Viva-Voce",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   1000,
+   40
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Botany - New|y2": {
+  "courses": [],
+  "total": [
+   28
+  ],
+  "issues": [
+   "223001 | Higher Cryptogams | 4",
+   "223003 | Taxonomy of Angiosperms | 4",
+   "223005 | Plant Anatomy and Embryology | 4",
+   "223006 | Practical- II | 4",
+   "222807 | General Chemistry-II | 4",
+   "222809 | Environmental Chemistry | 2",
+   "223107 | Zoology- II Zoology Practical- II | 4",
+   "223108 | Zoology- II Zoology Practical- II | 2",
+   "221109 | English (Compulsory) | Non-Credit"
+  ],
+  "ok": false
+ },
+ "Botany - Old|y2": {
+  "courses": [
+   {
+    "code": "223001",
+    "name": "Higher Cryptogams",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "223003",
+    "name": "Taxonomy of Angiosperms",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "223005",
+    "name": "Plant Anatomy and Embryology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "223006",
+    "name": "Practical- II",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222807",
+    "name": "General Chemistry-II",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222809",
+    "name": "Environmental Chemistry",
+    "marks": 50,
+    "credits": 2
+   },
+   {
+    "code": "223107",
+    "name": "Zoology- II Zoology Practical- II",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "223108",
+    "name": "Zoology- II Zoology Practical- II",
+    "marks": 50,
+    "credits": 2
+   }
+  ],
+  "total": [
+   700,
+   28
+  ],
+  "issues": [
+   "221109 | English (Compulsory) | 100 | Non-Credit"
+  ],
+  "ok": false
+ },
+ "Chemistry-1H|y1": {
+  "courses": [
+   {
+    "code": "212801",
+    "name": "Physical Chemistry-I",
+    "marks": 75,
+    "credits": 3
+   },
+   {
+    "code": "212803",
+    "name": "Fundamentals of Organic Chemistry",
+    "marks": 75,
+    "credits": 3
+   },
+   {
+    "code": "212805",
+    "name": "Fundamentals of Inorganic Chemistry",
+    "marks": 75,
+    "credits": 3
+   },
+   {
+    "code": "212806",
+    "name": "Chemistry Practical: Qualitative inorganic analysis, inorganic preparations and elementary crystal chemistry",
+    "marks": 75,
+    "credits": 3
+   },
+   {
+    "code": "213709",
+    "name": "Fundamentals of Mathematics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "213711",
+    "name": "Calculus-I",
+    "marks": 50,
+    "credits": 2
+   },
+   {
+    "code": "212707",
+    "name": "Physics-I (Mechanics, Properties of Matter, Waves & Optics)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "212709",
+    "name": "Physics-II (Heat, Thermodynamics and Radiation)",
+    "marks": 50,
+    "credits": 2
+   },
+   {
+    "code": "211501",
+    "name": "History of the Emergence of Independent of Bangladesh",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   700,
+   28
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Chemistry-2H|y2": {
+  "courses": [
+   {
+    "code": "222801",
+    "name": "Physical Chemistry-II",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222803",
+    "name": "Organic Chemistry",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222805",
+    "name": "Chemistry of the Representative Elements",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222806",
+    "name": "Quantitative Inorganic Analysis (Practical)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222707",
+    "name": "Physics-III (Electricity and Modern Physics) Physics-IV (Physics Practical)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222708",
+    "name": "Physics-III (Electricity and Modern Physics) Physics-IV (Physics Practical)",
+    "marks": 50,
+    "credits": 2
+   },
+   {
+    "code": "223707",
+    "name": "Calculus-II Math Lab (Practical)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "223708",
+    "name": "Calculus-II Math Lab (Practical)",
+    "marks": 50,
+    "credits": 2
+   }
+  ],
+  "total": [
+   700,
+   28
+  ],
+  "issues": [
+   "221109 | English (Compulsory) | 100 | Non-Credit"
+  ],
+  "ok": false
+ },
+ "Chemistry-3H|y3": {
+  "courses": [
+   {
+    "code": "232801",
+    "name": "Physical Chemistry-III",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232803",
+    "name": "Stereochemistry",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232805",
+    "name": "Advanced Concepts of Atomic Structure and Chemical Bonding",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232807",
+    "name": "Coordination Chemistry and Organometallic Chemistry",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232809",
+    "name": "Fundamentals of Analytical Chemistry",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232811",
+    "name": "Industrial Chemistry",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232813",
+    "name": "Agricultural Chemistry",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232814",
+    "name": "Physical Chemistry Practical",
+    "marks": 50,
+    "credits": 2
+   },
+   {
+    "code": "232816",
+    "name": "Organic Chemistry Practical (Detection & Preparation)",
+    "marks": 50,
+    "credits": 2
+   }
+  ],
+  "total": [
+   800,
+   32
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Chemistry-4H|y4": {
+  "courses": [
+   {
+    "code": "242801",
+    "name": "Physical Chemistry-IV",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242803",
+    "name": "Selected Topics in Organic Chemistry",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242805",
+    "name": "Selected Topics in Inorganic Chemistry",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242807",
+    "name": "Nuclear Chemistry",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242809",
+    "name": "Organic Polymers",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242811",
+    "name": "Reaction Mechanism",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242813",
+    "name": "Separation Techniques",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242815",
+    "name": "Chemical Spectroscopy",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242816",
+    "name": "Practical Chemistry (Organic)",
+    "marks": 50,
+    "credits": 2
+   },
+   {
+    "code": "242818",
+    "name": "Practical Chemistry (Industrial)",
+    "marks": 50,
+    "credits": 2
+   },
+   {
+    "code": "242820",
+    "name": "Viva-voce",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   1000,
+   40
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Computer Science-1st Year|y1": {
+  "courses": [],
+  "total": [
+   18
+  ],
+  "issues": [
+   "Semester I | ",
+   " | Major Theory Courses | ",
+   "510201 | Computer Fundamentals | 3.0",
+   "510203 | Structured Programming Language | 3.0",
+   " | Major Lab Courses | ",
+   "510204 | Computer Programming Lab I | 1.5",
+   " | Minor Theory Courses | ",
+   "510205 | Physics | 3.0",
+   "510207 | Calculus | 3.0",
+   " | Minor Lab Courses | ",
+   "510209 | English | 3.0",
+   "Semester II | ",
+   " | Major Theory Course | ",
+   "510211 | Discrete Mathematics | 3.0",
+   " | Minor Theory Courses | ",
+   "510213 | Digital Systems Design | 3.0",
+   "510215 | Electrical & Electronic Circuit | 3.0",
+   "510217 | Linear Algebra | 3.0",
+   "510219 | Introduction to Statistics and Probability | 3.0",
+   " | Minor Lab Courses | ",
+   "510220 | Digital Systems and VHDL Lab | 1.5",
+   "510222 | Electrical & Electronic Circuit Lab | 1.5"
+  ],
+  "ok": false
+ },
+ "Computer Science-2nd Year|y2": {
+  "courses": [],
+  "total": [
+   16
+  ],
+  "issues": [
+   "Semester III | ",
+   " | Major Theory Courses | ",
+   "520201 | Data Structure | 3.0",
+   "520203 | Object Oriented Programming | 3.0",
+   "520205 | Computer Architecture | 3.0",
+   " | Major Lab Courses | ",
+   "520206 | Data Structure Lab | 1.5",
+   "520208 | Object Oriented Programming Lab | 1.5",
+   " | Minor Theory Courses | ",
+   "520209 | Ordinary Differential Equation | 3.0",
+   "520211 | Fundament of Business Studies | 3.0",
+   "Semester IV | ",
+   " | Major Theory Courses | ",
+   "520213 | Database Management System | 3.0",
+   "520215 | Microprocessor and Assembly Language | 3.0",
+   "520217 | Design and Analysis of Algorithms | 3.0",
+   " | Major Lab Courses | ",
+   "520218 | Database Management System Lab | 1.5",
+   "520220 | Microprocessor and Assembly Language Lab | 1.5",
+   "520222 | Design and Analysis of Algorithms Lab | 1.5",
+   " | Minor Theory Courses | ",
+   "520223 | Numerical Analysis | 3.0"
+  ],
+  "ok": false
+ },
+ "Computer Science-3rd Year|y3": {
+  "courses": [],
+  "total": [
+   16
+  ],
+  "issues": [
+   "Semester V | ",
+   " | Major Theory Courses | ",
+   "530201 | Peripheral and Interfacing | 3.0",
+   "530203 | Data and Telecommunications | 3.0",
+   "530205 | Operating System | 3.0",
+   " | Major Lab Courses | ",
+   "530206 | Peripheral and Interfacing Lab | 1.5",
+   "530208 | Data and Telecommunications Lab | 1.5",
+   "530210 | Operating System Lab | 1.5",
+   " | Minor Theory Course | ",
+   "530211 | Economics | 3.0",
+   "Semester VI | ",
+   " | Major Theory Courses | ",
+   "530213 | Software Engineering | 3.0",
+   "530215 | Computer Networking | 3.0",
+   "530217 | Theory of Computation | 3.0",
+   "530219 | Embedded System Programming | 3.0",
+   " | Major Lab Courses | ",
+   "530220 | Software Engineering Lab | 1.5",
+   "530222 | Computer Networking Lab | 1.5",
+   "530224 | System programming Lab | 1.5"
+  ],
+  "ok": false
+ },
+ "Computer Science-4th Year|y4": {
+  "courses": [],
+  "total": [
+   18
+  ],
+  "issues": [
+   "Semester VII | ",
+   " | Major Theory Courses | ",
+   "540201 | Artificial Intelligence | 3.0",
+   "540203 | Compiler Design and Construction | 3.0",
+   "540205 | Computer Graphics | 3.0",
+   "540207 | E-Commerce and Web Engineering | 3.0",
+   " | Major Lab Courses | ",
+   "540208 | Artificial Intelligent Lab | 1.5",
+   "540210 | Compiler Lab | 1.5",
+   "540212 | Computer Graphics Lab | 1.5",
+   "540214 | E-Commerce and Web Engineering Lab | 1.5"
+  ],
+  "ok": false
+ },
+ "Economics|y1": {
+  "courses": [
+   {
+    "code": "212201",
+    "name": "Basic Microeconomics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "212203",
+    "name": "Basic Macroeconomics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "212205",
+    "name": "Basic Mathematics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "212207",
+    "name": "Basic Statistics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "211501",
+    "name": "History of the Emergence of Independent Bangladesh",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   600,
+   24
+  ],
+  "issues": [
+   "212009 | Introducing Sociology or Introduction to Social Work | 100 | 4",
+   "212111 | Introducing Sociology or Introduction to Social Work | 100 | 4"
+  ],
+  "ok": false
+ },
+ "Economics|y2": {
+  "courses": [
+   {
+    "code": "222201",
+    "name": "Intermediate Microeconomics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222203",
+    "name": "Mathematical Economics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222205",
+    "name": "Introduction to Business (In English/Bengali)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222207",
+    "name": "Computer and Information Technology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "221909",
+    "name": "Political Organization and Political System of UK and USA",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   600,
+   24
+  ],
+  "issues": [
+   "222009 | Sociology of Bangladesh or Bangladesh Society an Culture | 100 | 4",
+   "222115 | Sociology of Bangladesh or Bangladesh Society an Culture | 100 | 4",
+   "221109 | English (Compulsory) | 100 | Non-Credit"
+  ],
+  "ok": false
+ },
+ "Economics|y3": {
+  "courses": [
+   {
+    "code": "232201",
+    "name": "Intermediate Macroeconomics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232203",
+    "name": "Statistics for Economics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232205",
+    "name": "Studies on Bangladesh Economy",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232207",
+    "name": "Development of Economics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232209",
+    "name": "International Economics-I",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232211",
+    "name": "Public Finance",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232213",
+    "name": "Urban Economics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232215",
+    "name": "Agricultural and Rural Economics",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   800,
+   32
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Economics|y4": {
+  "courses": [
+   {
+    "code": "242201",
+    "name": "Money, Banking and Finance",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242203",
+    "name": "International Economics-II",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242205",
+    "name": "Research Methodology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242207",
+    "name": "Industrial Economics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242209",
+    "name": "Environmental and Resource Economics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242211",
+    "name": "Population and Health Economics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242213",
+    "name": "Economic Thought",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242215",
+    "name": "Econometrics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242217",
+    "name": "Economic Systems and Development Patterns",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242219",
+    "name": "Economics of Planning",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242221",
+    "name": "Islamic Economics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242222",
+    "name": "Viva-voce",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   1000,
+   40
+  ],
+  "issues": [
+   "Optional (Any Two)"
+  ],
+  "ok": false
+ },
+ "English|y1": {
+  "courses": [
+   {
+    "code": "211101",
+    "name": "English Reading Skills",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "211103",
+    "name": "English Writing Skills",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "211105",
+    "name": "Introduction to Poetry",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "211107",
+    "name": "Introduction to Prose: Fiction and Non- Fiction:",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "211501",
+    "name": "History of the Emergence of Independent Bangladesh",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   600,
+   24
+  ],
+  "issues": [
+   "212009 | Introducing Sociology or Introduction to Social Work or Introduction to Political Theory | 100 | 4",
+   "212111 | Introducing Sociology or Introduction to Social Work or Introduction to Political Theory | 100 | 4",
+   "211909 | Introducing Sociology or Introduction to Social Work or Introduction to Political Theory | 100 | 4"
+  ],
+  "ok": false
+ },
+ "English|y2": {
+  "courses": [
+   {
+    "code": "221101",
+    "name": "Introduction to Drama",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "221103",
+    "name": "Romantic Poetry",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "221105",
+    "name": "Advanced Reading and Writing",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "221107",
+    "name": "History of English Literature",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "221909",
+    "name": "Political Organization and The Political System of UK and USA",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   600,
+   24
+  ],
+  "issues": [
+   "222009 | Sociology of Bangladesh Or Bangladesh Society and Culture | 100 | 4",
+   "222115 | Sociology of Bangladesh Or Bangladesh Society and Culture | 100 | 4"
+  ],
+  "ok": false
+ },
+ "English|y3": {
+  "courses": [
+   {
+    "code": "231101",
+    "name": "Elizabethan and Jacobean Drama",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231103",
+    "name": "16th and 17th Century Poetry",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231105",
+    "name": "17th and 18th Century Non-Fictional Prose",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231107",
+    "name": "Restoration and Eighteenth Century Fiction",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231109",
+    "name": "Restoration and Eighteenth Century Poetry and Drama",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231111",
+    "name": "Victorian Poetry",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231113",
+    "name": "Introduction to Literary Criticism (Up to Romantic Period)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231115",
+    "name": "Introduction to Linguistics",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   800,
+   32
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "English|y4": {
+  "courses": [
+   {
+    "code": "241101",
+    "name": "Nineteenth Century Novel",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241103",
+    "name": "Twentieth Century Poetry",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241105",
+    "name": "Modern Drama",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241107",
+    "name": "Twentieth Century Novel",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241109",
+    "name": "American Poetry",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241111",
+    "name": "American Literature: Fiction and American Literature: Fiction and Drama",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241113",
+    "name": "Classics in Translation",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241115",
+    "name": "Literary Criticism (From Victorian to Modern Age)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241120",
+    "name": "Viva-voce",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   1000,
+   40
+  ],
+  "issues": [
+   "241117 | Continental Literature Or Approaches and Methods of Language Teaching | 100 | 4",
+   "241119 | Continental Literature Or Approaches and Methods of Language Teaching | 100 | 4"
+  ],
+  "ok": false
+ },
+ "Environment Science|y2": {
+  "courses": [
+   {
+    "code": "224401",
+    "name": "Environmental Chemistry",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "224403",
+    "name": "Environmental Earth Sciences and Soil Sciences",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "224405",
+    "name": "Environmental Biology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "224407",
+    "name": "Economics and Environmental Economics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "224409",
+    "name": "Meteorology and Climate Process",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "224411",
+    "name": "Information Technology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "224412",
+    "name": "Laboratory and Field work on Environmental Sciences",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   700,
+   28
+  ],
+  "issues": [
+   "221109 | English (Compulsory) | 100 | Non-credit"
+  ],
+  "ok": false
+ },
+ "Environment Science|y4": {
+  "courses": [
+   {
+    "code": "244401",
+    "name": "Research Methodology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "244403",
+    "name": "Climate Change",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "244405",
+    "name": "Environmental Hazards and Disaster Managements",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "244407",
+    "name": "Water Resources Management in Bangladesh",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "244409",
+    "name": "Waste Management",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "244411",
+    "name": "Environmental Laws, Protocols and Ethics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "244413",
+    "name": "Instrumental Techniques in Environmental Analysis",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "244415",
+    "name": "Energy, Environment and Sustainable Development: Bangladesh Perspective",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "244417",
+    "name": "Agriculture and Environment",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "244418",
+    "name": "Viva-voce",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   1000,
+   40
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Environmental Science|y1": {
+  "courses": [
+   {
+    "code": "214401",
+    "name": "Introduction to Environmental Science",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "214403",
+    "name": "Fundamental of Chemistry",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "214405",
+    "name": "Fundamental of Earth Sciences",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "214407",
+    "name": "Fundamental of Biological Sciences",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "214409",
+    "name": "Mathematics and Statistics for Environmental Sciences",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "214410",
+    "name": "Laboratory and Field work on Environmental Sciences",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "211501",
+    "name": "History of the Emergence of Independent Bangladesh",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   700,
+   28
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Environmental Science|y3": {
+  "courses": [
+   {
+    "code": "234401",
+    "name": "Integrated Coastal Zone and Floodplain Managements",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "234403",
+    "name": "Ecology and Biodiversity",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "234405",
+    "name": "Environmental and Social Impact Assessment (EIA and SIA)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "234407",
+    "name": "Environmental Toxicology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "234409",
+    "name": "Remote Sensing and GIS",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "234411",
+    "name": "Geography and Geology of the Bengal Basin",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "234413",
+    "name": "Hydrology and Water Resources",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "234414",
+    "name": "Laboratory and Field work on Environmental Sciences",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   800,
+   32
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Finance and Banking|y1": {
+  "courses": [
+   {
+    "code": "212401",
+    "name": "Principles of Accounting",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "212403",
+    "name": "Principles of Finance",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "212405",
+    "name": "Principles of Marketing",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "212407",
+    "name": "Principles of Management",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "212409",
+    "name": "Micro Economics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "211501",
+    "name": "History of the Emergence of Independent Bangladesh",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   600,
+   24
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Finance and Banking|y2": {
+  "courses": [
+   {
+    "code": "222401",
+    "name": "Business Statistics (In English)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222403",
+    "name": "Macro Economics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222405",
+    "name": "Business Mathematics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222407",
+    "name": "Law and Practices of Banking and Insurance",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222409",
+    "name": "Computer and Information Technology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222411",
+    "name": "Legal Aspects of Business",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222413",
+    "name": "Business Communication and Report Writing (In English)",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   700,
+   28
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Finance and Banking|y3": {
+  "courses": [
+   {
+    "code": "232401",
+    "name": "Portfolio Management",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232403",
+    "name": "Financial Analysis & Control",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232405",
+    "name": "Entrepreneurship",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232407",
+    "name": "Management Accounting",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232409",
+    "name": "Auditing",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232411",
+    "name": "Islamic Banking",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232413",
+    "name": "Marketing of Financial Service",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232415",
+    "name": "Financial Management",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   800,
+   32
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Finance and Banking|y4": {
+  "courses": [
+   {
+    "code": "242401",
+    "name": "International Trade and Finance",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242403",
+    "name": "Public Finance and Taxation",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242405",
+    "name": "Financial Market and Institutions",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242407",
+    "name": "Comparative Financial System",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242409",
+    "name": "Human Resource Management",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242411",
+    "name": "Business Research Methodology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242413",
+    "name": "SME and Micro Finance",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242415",
+    "name": "E-Banking & E-Commerce",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242417",
+    "name": "Central Banking",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242418",
+    "name": "Viva-Voce",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   1000,
+   40
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Geography and Environment|y1": {
+  "courses": [
+   {
+    "code": "213201",
+    "name": "Introduction to Geography and Environment",
+    "marks": 75,
+    "credits": 3
+   },
+   {
+    "code": "213203",
+    "name": "Introduction to Physical Geography",
+    "marks": 75,
+    "credits": 3
+   },
+   {
+    "code": "213205",
+    "name": "Introduction to Human Geography",
+    "marks": 75,
+    "credits": 3
+   },
+   {
+    "code": "213206",
+    "name": "Practical-I",
+    "marks": 75,
+    "credits": 3
+   },
+   {
+    "code": "211501",
+    "name": "History of the Emergence of Independent Bangladesh",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "212807",
+    "name": "Chemistry-I Chemistry Practical",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "212808",
+    "name": "Chemistry-I Chemistry Practical",
+    "marks": 50,
+    "credits": 2
+   },
+   {
+    "code": "213709",
+    "name": "Fundamentals of Mathematics Calculus-I",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "213711",
+    "name": "Fundamentals of Mathematics Calculus-I",
+    "marks": 50,
+    "credits": 2
+   },
+   {
+    "code": "213007",
+    "name": "Botany-I Botany-I Practical",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "213008",
+    "name": "Botany-I Botany-I Practical",
+    "marks": 50,
+    "credits": 2
+   },
+   {
+    "code": "213105",
+    "name": "Zoology-I Zoology Practical - I",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "213106",
+    "name": "Zoology-I Zoology Practical - I",
+    "marks": 50,
+    "credits": 2
+   },
+   {
+    "code": "213607",
+    "name": "Introduction to Statistics Statistics Practical-I",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "213608",
+    "name": "Introduction to Statistics Statistics Practical-I",
+    "marks": 50,
+    "credits": 2
+   },
+   {
+    "code": "211909",
+    "name": "Introduction to Political Theory",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "213905",
+    "name": "Introduction to Psychology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "212209",
+    "name": "Principles of Economics",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   700,
+   28
+  ],
+  "issues": [
+   " | Group A (Any Two) |  | ",
+   " | Group B (Any Three) |  | ",
+   "212009 | Introductory Sociology Or Introduction to Social Work | 100 | 4",
+   "212111 | Introductory Sociology Or Introduction to Social Work | 100 | 4"
+  ],
+  "ok": false
+ },
+ "Geography and Environment|y2": {
+  "courses": [
+   {
+    "code": "223201",
+    "name": "Geomorphology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "223203",
+    "name": "Climatology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "223205",
+    "name": "Economic Geography",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "223206",
+    "name": "Practical-II",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222807",
+    "name": "General Chemistry-II Environmental Chemistry",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222809",
+    "name": "General Chemistry-II Environmental Chemistry",
+    "marks": 50,
+    "credits": 2
+   },
+   {
+    "code": "223707",
+    "name": "Calculus-II Math Lab (Practical)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "223708",
+    "name": "Calculus-II Math Lab (Practical)",
+    "marks": 50,
+    "credits": 2
+   },
+   {
+    "code": "223007",
+    "name": "Botany-II Botany Practical-II",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "223008",
+    "name": "Botany-II Botany Practical-II",
+    "marks": 50,
+    "credits": 2
+   },
+   {
+    "code": "223107",
+    "name": "Zoology-II Zoology Practical-II",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "223108",
+    "name": "Zoology-II Zoology Practical-II",
+    "marks": 50,
+    "credits": 2
+   },
+   {
+    "code": "223609",
+    "name": "Methods of Statistics Statistics Practical-II",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "223610",
+    "name": "Methods of Statistics Statistics Practical-II",
+    "marks": 50,
+    "credits": 2
+   },
+   {
+    "code": "221909",
+    "name": "Political Organization and The Political System of UK and USA",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222209",
+    "name": "Bangladesh Economy",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   700
+  ],
+  "issues": [
+   " | Group- A: Any two sets of the following : |  | ",
+   " | Group- B |  | ",
+   "222009 | Sociology of Bangladesh | or | 100 | 4",
+   "222115 | Bangladesh Society and Culture | or | 100 | 4",
+   "221109 | English (Compulsory) | 100 | Non-Credit"
+  ],
+  "ok": false
+ },
+ "Geography and Environment|y3": {
+  "courses": [
+   {
+    "code": "233201",
+    "name": "Environmental Geography",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233203",
+    "name": "Soil and Biogeography",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233205",
+    "name": "Geography of Bangladesh",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233207",
+    "name": "World Regional Geography",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233209",
+    "name": "Cultural Geography",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233211",
+    "name": "Population Geography",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233213",
+    "name": "Quantitative Geography",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233214",
+    "name": "Practical–III",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   800,
+   32
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Geography and Environment|y4": {
+  "courses": [
+   {
+    "code": "243201",
+    "name": "Geographical Thoughts and Concepts",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243203",
+    "name": "Oceanography",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243205",
+    "name": "Geography of Disasters",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243207",
+    "name": "Political Geography",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243209",
+    "name": "Agricultural Geography",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243211",
+    "name": "Geography of South Asia",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243213",
+    "name": "Urban Geography",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243215",
+    "name": "Principles of Remote Sensing and Geographic Information System",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243216",
+    "name": "Practical-IV",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243218",
+    "name": "Viva-voce",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   1000,
+   40
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "History|y1": {
+  "courses": [
+   {
+    "code": "211503",
+    "name": "Introduction to History",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "211505",
+    "name": "History of Bengal (from earliest times to 1204)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "211507",
+    "name": "History of South Asia upto 1526",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "211509",
+    "name": "Political and Cultural History of Islam upto 1258",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "211501",
+    "name": "History of the Emergence of Independent Bangladesh",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   600,
+   24
+  ],
+  "issues": [
+   "212009 | Introducing Sociology or Introduction to Social Work or Introduction to Political Theory | 100 | 4",
+   "212111 | Introducing Sociology or Introduction to Social Work or Introduction to Political Theory | 100 | 4",
+   "211909 | Introducing Sociology or Introduction to Social Work or Introduction to Political Theory | 100 | 4"
+  ],
+  "ok": false
+ },
+ "History|y2": {
+  "courses": [],
+  "total": [
+   24
+  ],
+  "issues": [
+   "221501 | History of South Asia, 1526-1757 | 4",
+   "221503 | History of Bengal, 1204-1765 | 4",
+   "221505 | History of Ancient Civilization | 4",
+   "221507 | History of Medieval Civilization | 4",
+   "222009 222109 | Sociology of Bangladesh Or Bangladesh Society and Culture | 4",
+   "222115 | Sociology of Bangladesh Or Bangladesh Society and Culture | 4",
+   "222209 | Bangladesh Economy | 4",
+   "221109 | English (Compulsory) | Non-credit"
+  ],
+  "ok": false
+ },
+ "History|y3": {
+  "courses": [
+   {
+    "code": "231501",
+    "name": "History of Bengal, 1765-1905",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231503",
+    "name": "History of South Asia, 1757-1857",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231505",
+    "name": "History of West Asia, 1560 hrs.-1914",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231507",
+    "name": "History of United States, 1776-1860 hrs.",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231509",
+    "name": "History of England, 1485 to 1945",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231511",
+    "name": "History of Africa Since Colonial Period",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231513",
+    "name": "History of Europe, 1453-1815",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231515",
+    "name": "Far East and South-East Asia in Modern Times",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   800,
+   32
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "History|y4": {
+  "courses": [
+   {
+    "code": "241501",
+    "name": "History of South Asia 1857-1947",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241503",
+    "name": "History of Bengal 1905-1947",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241505",
+    "name": "Constitutional History of India under British Colonial Rule 1773-1947",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241507",
+    "name": "West Asia in Modern Times upto 1945",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241509",
+    "name": "History of Russia and Soviet Union upto 1945",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241511",
+    "name": "History of United States 1861-1945",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241513",
+    "name": "History of Europe 1815-1939",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241515",
+    "name": "Bangladesh: National Culture and Heritage",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241517",
+    "name": "History of Resistance Movement and Subalterns (Selected Topics)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241518",
+    "name": "Viva-voce",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   1000,
+   40
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Home Economics|y1": {
+  "courses": [
+   {
+    "code": "213501",
+    "name": "Philosophy and Purpose of Home Management",
+    "marks": 75,
+    "credits": 3
+   },
+   {
+    "code": "213503",
+    "name": "Maternal - Child Health and Early childhood Education",
+    "marks": 75,
+    "credits": 3
+   },
+   {
+    "code": "213505",
+    "name": "Applied Art and Textile",
+    "marks": 75,
+    "credits": 3
+   },
+   {
+    "code": "213506",
+    "name": "Home Economics Practical",
+    "marks": 75,
+    "credits": 3
+   },
+   {
+    "code": "213507",
+    "name": "Introduction to Human Physiology Practical",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "213508",
+    "name": "Introduction to Human Physiology Practical",
+    "marks": 50,
+    "credits": 2
+   },
+   {
+    "code": "213509",
+    "name": "Elementary Biochemistry Practical",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "213510",
+    "name": "Elementary Biochemistry Practical",
+    "marks": 50,
+    "credits": 2
+   },
+   {
+    "code": "211501",
+    "name": "History of the Emergence of Independent Bangladesh",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   700,
+   28
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Home Economics|y2": {
+  "courses": [
+   {
+    "code": "223501",
+    "name": "Housing and Interior Decoration",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "223503",
+    "name": "Principles of Family Clothing",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "223505",
+    "name": "Household Physics Household Physics (Practical)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "223506",
+    "name": "Household Physics Household Physics (Practical)",
+    "marks": 50,
+    "credits": 2
+   },
+   {
+    "code": "223507",
+    "name": "Developmental Psychology Developmental Psychology (Practical)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "223508",
+    "name": "Developmental Psychology Developmental Psychology (Practical)",
+    "marks": 50,
+    "credits": 2
+   },
+   {
+    "code": "223409",
+    "name": "Basic Nutrition and Food Security, Safety",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "223410",
+    "name": "Practical",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   700,
+   28
+  ],
+  "issues": [
+   "221109 | English (Compulsory) | 100 | Non-credit"
+  ],
+  "ok": false
+ },
+ "Home Economics|y3": {
+  "courses": [
+   {
+    "code": "233501",
+    "name": "Meal Management",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233503",
+    "name": "Child Behaviour and Guidance",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233505",
+    "name": "History Art Culture of Bangladesh",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233507",
+    "name": "Textile Design and Weaving",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233509",
+    "name": "Human Nutrition and Dietetics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233511",
+    "name": "Environment, Ecology and Household Equipments",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233513",
+    "name": "Family and Child Welfare in Bangladesh",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233514",
+    "name": "Practical",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   800,
+   32
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Home Economics|y4": {
+  "courses": [
+   {
+    "code": "243501",
+    "name": "Food Science and Technology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243503",
+    "name": "Counselling in Family",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243505",
+    "name": "Family Resource Management",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243507",
+    "name": "Textile Manugacturing and Merchandising",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243509",
+    "name": "Community Nutrition and Public Health",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243511",
+    "name": "The Child with Special Needs",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243513",
+    "name": "Art and Craft: Income Generating Sources for Women",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243515",
+    "name": "Home Economics Education",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243516",
+    "name": "Practical",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243518",
+    "name": "Viva-voce",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   1000,
+   40
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Islamic History & Culture|y2": {
+  "courses": [
+   {
+    "code": "221601",
+    "name": "History of the Muslims in India (upto 1526)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "221605",
+    "name": "History of Ancient Bengal (upto 1204)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "221607",
+    "name": "History of Muslim rule in Bengal (1204 -1757)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "221909",
+    "name": "Political Organization and Political System of UK and USA",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   600,
+   24
+  ],
+  "issues": [
+   "221603 | History of the Muslims in India (1526-1858) | 100 | ",
+   "222009 222109 | Sociology of Bangladesh Or Bangladesh Society and Culture | 100 | 4",
+   "222115 | Sociology of Bangladesh Or Bangladesh Society and Culture | 100 | 4",
+   "221109 | English (Compulsory) | 100 | Non-credit"
+  ],
+  "ok": false
+ },
+ "Islamic History & Culture|y3": {
+  "courses": [
+   {
+    "code": "231601",
+    "name": "History of the Muslims in Persia and Central Asia (13th – 18th century)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231603",
+    "name": "History of the Ottomans (upto 1924)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231605",
+    "name": "History of Bengal (1757-1947)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231607",
+    "name": "History of Modern Europe (Since 1789)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231609",
+    "name": "Muslim Minorities in the Contemporary World",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231611",
+    "name": "History of Muslim Administration (570-1258)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231613",
+    "name": "History of World Civilizations",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231615",
+    "name": "Development of Religious Principles, Institutions, Literature and Science in Islam.",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   800,
+   32
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Islamic History & Culture|y4": {
+  "courses": [
+   {
+    "code": "241601",
+    "name": "Muslim Historiography (Khilafat; Sultanat and Mughal India)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241603",
+    "name": "Development of Philosophy and Sects in Islam",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241605",
+    "name": "Development of Muslim Art and Painting",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241607",
+    "name": "Development of Muslim Architecture and Archeology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241609",
+    "name": "History of Muslim Administration in India (Sultanat and Mughal)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241611",
+    "name": "Economic History of Islam",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241613",
+    "name": "History of the Muslims of Southeast Asia (upto 1824)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241615",
+    "name": "History of the Modern Muslim States",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241617",
+    "name": "Political History of Bangladesh since 1971",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241618",
+    "name": "Viva-voce",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   1000,
+   40
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Islamic History and Culture|y1": {
+  "courses": [
+   {
+    "code": "211601",
+    "name": "History of the Muslims (570-750, Prophet Muhammad (sm), Khulafa-i-Rashidun and the Umayyads)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "211603",
+    "name": "History of The Muslims (750-1258, The Abbasids and the Regional Dynasties)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "211605",
+    "name": "History of The Muslims in Spain (710-1492)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "211607",
+    "name": "History of The Muslim Rule in Syria, Egypt and North Africa (Fatimids, Ayyubids and Mamluks)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "211501",
+    "name": "History of the Emergence of Independent Bangladesh",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   600,
+   24
+  ],
+  "issues": [
+   "212009 | Introducing Sociology or Introduction to Social Work or Introduction to Political Theory | 100 | 4",
+   "212111 | Introducing Sociology or Introduction to Social Work or Introduction to Political Theory | 100 | 4",
+   "211909 | Introducing Sociology or Introduction to Social Work or Introduction to Political Theory | 100 | 4"
+  ],
+  "ok": false
+ },
+ "Islamic Studies|y1": {
+  "courses": [
+   {
+    "code": "211801",
+    "name": "Quranic Studies",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "211803",
+    "name": "Introduction to Islam",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "211805",
+    "name": "Introduction to Islamic Dawah",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "211807",
+    "name": "Al-Kalam",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "211501",
+    "name": "History of the Emergence of Independent Bangladesh",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   600,
+   24
+  ],
+  "issues": [
+   "212009 | Introducing Sociology Or Introduction to Social Work Or Introduction to Political Theory | 100 | 4",
+   "212111 | Introducing Sociology Or Introduction to Social Work Or Introduction to Political Theory | 100 | 4",
+   "211909 | Introducing Sociology Or Introduction to Social Work Or Introduction to Political Theory | 100 | 4"
+  ],
+  "ok": false
+ },
+ "Islamic Studies|y2": {
+  "courses": [
+   {
+    "code": "221801",
+    "name": "Introductory Knowledge of Quran",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "221803",
+    "name": "Study of Al-Hadith",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "221805",
+    "name": "Al-Sirat al-Nabawiyya",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "221807",
+    "name": "Social System and Family Welfare in Islam",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "221909",
+    "name": "Political Organization and Political System of UK and USA",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   600,
+   24
+  ],
+  "issues": [
+   "222009 | Sociology of Bangladesh Or Bangladesh Society and Culture | 100 | 4",
+   "222115 | Sociology of Bangladesh Or Bangladesh Society and Culture | 100 | 4",
+   "221109 | English (Compulsory) | 100 | Non-Credit"
+  ],
+  "ok": false
+ },
+ "Islamic Studies|y3": {
+  "courses": [
+   {
+    "code": "231801",
+    "name": "Study of al-Tafsir",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231803",
+    "name": "Principles and History of Tafsir Literature",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231805",
+    "name": "Muslim Philosophy and Philosophers",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231807",
+    "name": "Sufism and some Prominent Sufis and their Contribution",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231809",
+    "name": "Economic System in Islam",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231811",
+    "name": "Study of Islamic Law, Personal Law and Law of Inheritance in Islam",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231813",
+    "name": "Ethics and Values in Islam",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231815",
+    "name": "History of Muslim World",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   800,
+   32
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Islamic Studies|y4": {
+  "courses": [
+   {
+    "code": "241801",
+    "name": "Sayings of the Holy Prophet (SM.) In the Practical Life",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241803",
+    "name": "Principles and History of Hadith Literature",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241805",
+    "name": "Principles and History of Islamic Jurisprudence",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241807",
+    "name": "Political System in Islam",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241809",
+    "name": "Study of Major Religions of the World",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241811",
+    "name": "Banking and Insurance in Islam",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241813",
+    "name": "Muslims' Contribution to Science & Technology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241815",
+    "name": "Islamic Civilization",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241817",
+    "name": "Human Rights in Islam",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241818",
+    "name": "Viva-Voce",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   1000,
+   40
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Library and Information Science|y1": {
+  "courses": [
+   {
+    "code": "213801",
+    "name": "Foundations of Library and Information Science",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "213803",
+    "name": "Basics of Classification and Cataloguing",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "213805",
+    "name": "Introduction to Computer and Communication Technologies",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "213807",
+    "name": "Management of Library and Information Centre",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "211501",
+    "name": "History of the Emergence of Independent Bangladesh",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   600,
+   24
+  ],
+  "issues": [
+   "212009 | Introducing Sociology Or Introduction to Social Work Or Introduction to Political Theory | 100 | 4",
+   "212111 | Introducing Sociology Or Introduction to Social Work Or Introduction to Political Theory | 100 | 4",
+   "211909 | Introducing Sociology Or Introduction to Social Work Or Introduction to Political Theory | 100 | 4"
+  ],
+  "ok": false
+ },
+ "Library and Information Science|y2": {
+  "courses": [
+   {
+    "code": "223801",
+    "name": "Records and Archives Management",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "223803",
+    "name": "Information Sources and Services",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "223805",
+    "name": "Information Resources Development",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "223807",
+    "name": "Information Resource Sharing",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "221909",
+    "name": "Political Organization and The Political System of UK and USA",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   600,
+   24
+  ],
+  "issues": [
+   "222009 | Sociology of Bangladesh Or Bangladesh Society and Culture | 100 | 4",
+   "222115 | Sociology of Bangladesh Or Bangladesh Society and Culture | 100 | 4",
+   "221109 | English (Compulsory) | 100 | Non-Credit"
+  ],
+  "ok": false
+ },
+ "Library and Information Science|y3": {
+  "courses": [
+   {
+    "code": "233801",
+    "name": "Information Networking and Resource Sharing",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233803",
+    "name": "Database Design and Application",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233805",
+    "name": "Documentation",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233807",
+    "name": "International and Comparative Librarianship",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233809",
+    "name": "Research Methodology and User Studies",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233811",
+    "name": "Automation of Library and Information Centres",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233813",
+    "name": "Indexing and Abstracting",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233815",
+    "name": "Information and Communication",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   800,
+   32
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Library and Information Science|y4": {
+  "courses": [
+   {
+    "code": "243801",
+    "name": "Organization of Knowledge (Classification Theory)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243803",
+    "name": "Organization of Knowledge (Cataloguing Theory)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243805",
+    "name": "Systems Analysis and Design",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243807",
+    "name": "New Technologies Current Trends in Information Systems",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243809",
+    "name": "Information Production Marketing and Public Relation",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243811",
+    "name": "Information Retrieval Techniques",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243813",
+    "name": "Advanced Bibliography",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243814",
+    "name": "Organization of Knowledge ( Classification Practical)",
+    "marks": 75,
+    "credits": 3
+   },
+   {
+    "code": "243816",
+    "name": "Organization of Knowledge (Cataloguing Practical)",
+    "marks": 75,
+    "credits": 3
+   },
+   {
+    "code": "243820",
+    "name": "Computer Applications in Libraries (Practical)",
+    "marks": 50,
+    "credits": 2
+   },
+   {
+    "code": "243822",
+    "name": "Viva Voce",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   1000,
+   40
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Management|y1": {
+  "courses": [
+   {
+    "code": "212601",
+    "name": "Introduction to Business",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "212603",
+    "name": "Principles of Management",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "212605",
+    "name": "Principles of Accounting",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "212607",
+    "name": "Principles of Marketing",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "212609",
+    "name": "Micro-Economics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "211501",
+    "name": "History of the Emergence of Independent Bangladesh",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   600,
+   24
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Management|y2": {
+  "courses": [
+   {
+    "code": "222601",
+    "name": "Human Resource Management",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222603",
+    "name": "Business Communication (In English)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222605",
+    "name": "Legal Environment of Business",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222607",
+    "name": "Principles of Finance",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222609",
+    "name": "Business Mathematics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222611",
+    "name": "Computer and Information Technology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222613",
+    "name": "Macro Economics",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   700,
+   28
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Management|y3": {
+  "courses": [
+   {
+    "code": "232601",
+    "name": "Operations Management",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232603",
+    "name": "Business Statistics (In English)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232605",
+    "name": "Organizational Behavior",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232607",
+    "name": "Taxation in Bangladesh",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232609",
+    "name": "Insurance & Risk Management",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232611",
+    "name": "Company Law",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232613",
+    "name": "Management Accounting (In English)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232615",
+    "name": "Marketing Management",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   800,
+   32
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Managment|y4": {
+  "courses": [
+   {
+    "code": "242601",
+    "name": "Bank Management",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242603",
+    "name": "Financial Management (In English)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242605",
+    "name": "Supply Chain Management",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242607",
+    "name": "Industrial Relations",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242609",
+    "name": "Project Management",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242611",
+    "name": "International Trade",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242613",
+    "name": "Investment Management",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242615",
+    "name": "Bangladesh Economy",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242617",
+    "name": "Entrepreneurship",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242618",
+    "name": "Viva-voce",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   1000,
+   40
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Marketing|y1": {
+  "courses": [
+   {
+    "code": "212301",
+    "name": "Introduction to Business",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "212303",
+    "name": "Principles of Marketing-I",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "212305",
+    "name": "Financial Accounting",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "212307",
+    "name": "Principles of Management",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "212309",
+    "name": "Introduction to Computer",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "211501",
+    "name": "History of the Emergence Independent of Bangladesh",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   600,
+   24
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Marketing|y2": {
+  "courses": [
+   {
+    "code": "222301",
+    "name": "Business Communication (In English)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222303",
+    "name": "Fundamentals of Finance",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222305",
+    "name": "Business Statistics-I (In English)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222307",
+    "name": "Business Mathmetics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222309",
+    "name": "Insurance and Risk Management",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222311",
+    "name": "Micro Economics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222313",
+    "name": "Agricultural Marketing",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   700,
+   28
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Marketing|y3": {
+  "courses": [
+   {
+    "code": "232301",
+    "name": "Principles of Marketing-II",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232303",
+    "name": "Organizational Behavior",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232305",
+    "name": "Financial Management",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232307",
+    "name": "Business Statistics-II (In English)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232309",
+    "name": "Advertising & Promotion",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232311",
+    "name": "Legal Aspects of Marketing",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232313",
+    "name": "Macro Economics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232315",
+    "name": "Taxation in Bangladesh",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   800,
+   32
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Marketing|y4": {
+  "courses": [
+   {
+    "code": "242301",
+    "name": "Marketing Management",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242303",
+    "name": "Human Resource Management",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242305",
+    "name": "International Business",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242307",
+    "name": "Consumer Behavior",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242309",
+    "name": "Sales Management",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242311",
+    "name": "Brand Management",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242313",
+    "name": "Entrepreneurship Development",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242315",
+    "name": "Bangladesh Economics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242317",
+    "name": "Marketing Research",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242318",
+    "name": "Viva- voce",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   1000,
+   40
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Mathematics|y1": {
+  "courses": [
+   {
+    "code": "213701",
+    "name": "Fundamentals of Mathematics",
+    "marks": 75,
+    "credits": 3
+   },
+   {
+    "code": "213703",
+    "name": "Calculus – I",
+    "marks": 75,
+    "credits": 3
+   },
+   {
+    "code": "213705",
+    "name": "Linear Algebra",
+    "marks": 75,
+    "credits": 3
+   },
+   {
+    "code": "213707",
+    "name": "Analytic and Vector Geometry",
+    "marks": 75,
+    "credits": 3
+   },
+   {
+    "code": "212807",
+    "name": "Chemistry-I Chemistry-I Practical",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "212808",
+    "name": "Chemistry-I Chemistry-I Practical",
+    "marks": 50,
+    "credits": 2
+   },
+   {
+    "code": "213607",
+    "name": "Introduction to Statistics Statistics Practical-I",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "213608",
+    "name": "Introduction to Statistics Statistics Practical-I",
+    "marks": 50,
+    "credits": 2
+   },
+   {
+    "code": "212707",
+    "name": "Physics-I (Mechanics, Properties of Matter, Waves & Optics) Physics-II (Heat, Thermodynamics and Radiation)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "212709",
+    "name": "Physics-I (Mechanics, Properties of Matter, Waves & Optics) Physics-II (Heat, Thermodynamics and Radiation)",
+    "marks": 50,
+    "credits": 2
+   },
+   {
+    "code": "211501",
+    "name": "History of the Emergence of Independent Bangladesh",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   700,
+   28
+  ],
+  "issues": [
+   " | Any TWO of the following: |  | "
+  ],
+  "ok": false
+ },
+ "Mathematics|y2": {
+  "courses": [
+   {
+    "code": "223701",
+    "name": "Calculus –II",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "223703",
+    "name": "Ordinary Differential Equations",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "223705",
+    "name": "Computer Programming (Fortran)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "223706",
+    "name": "Math Lab (Practical)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222707",
+    "name": "Physics-III (Electricity and Modern Physics) Physics-IV (Physics Practical)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222708",
+    "name": "Physics-III (Electricity and Modern Physics) Physics-IV (Physics Practical)",
+    "marks": 50,
+    "credits": 2
+   },
+   {
+    "code": "222807",
+    "name": "General Chemistry-II Environmental Chemistry",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222809",
+    "name": "General Chemistry-II Environmental Chemistry",
+    "marks": 50,
+    "credits": 2
+   },
+   {
+    "code": "223609",
+    "name": "Methods of Statistics Statistics Practical-II",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "223610",
+    "name": "Methods of Statistics Statistics Practical-II",
+    "marks": 50,
+    "credits": 2
+   }
+  ],
+  "total": [
+   700,
+   28
+  ],
+  "issues": [
+   "Any two of the following :",
+   "221109 | English (Compulsory) | 100 | Non-credit"
+  ],
+  "ok": false
+ },
+ "Mathematics|y3": {
+  "courses": [
+   {
+    "code": "233701",
+    "name": "Abstract Algebra",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233703",
+    "name": "Real Analysis",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233705",
+    "name": "Numerical Analysis",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233707",
+    "name": "Complex Analysis",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233709",
+    "name": "Differential Geometry",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233711",
+    "name": "Mechanics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233713",
+    "name": "Linear Programming",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233714",
+    "name": "Math Lab (Practical)",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   800,
+   32
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Mathematics|y4": {
+  "courses": [
+   {
+    "code": "243701",
+    "name": "Theory of Numbers",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243703",
+    "name": "Topology & Functional Analysis",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243705",
+    "name": "Methods of Applied Mathematics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243707",
+    "name": "Tensor Analysis",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243709",
+    "name": "Partial Differential equations",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243711",
+    "name": "Hydrodynamics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243713",
+    "name": "Discrete Mathematics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243715",
+    "name": "Astronomy",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243717",
+    "name": "Mathematical Modeling in Biology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243718",
+    "name": "Math Lab (Practical)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243720",
+    "name": "Viva-Voce (Comprehensive)",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   1000,
+   40
+  ],
+  "issues": [
+   " | Any Two of the following"
+  ],
+  "ok": false
+ },
+ "Philosophy|y1": {
+  "courses": [
+   {
+    "code": "211701",
+    "name": "Problems of Philosophy",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "211703",
+    "name": "History of Western Philosophy : Ancient and Medieval",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "211705",
+    "name": "General Ethics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "211707",
+    "name": "Psychology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "212009",
+    "name": "Introducing Sociology Or, Introduction to Social Work Or, Introduction to Political Theory",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "212111",
+    "name": "Introducing Sociology Or, Introduction to Social Work Or, Introduction to Political Theory",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "211909",
+    "name": "Introducing Sociology Or, Introduction to Social Work Or, Introduction to Political Theory",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "211501",
+    "name": "History of the Emergence of Independent Bangladesh",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   600,
+   24
+  ],
+  "issues": [],
+  "ok": false
+ },
+ "Philosophy|y2": {
+  "courses": [
+   {
+    "code": "221701",
+    "name": "History of Western Philosophy: Modern",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "221703",
+    "name": "Muslim Philosophy",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "221705",
+    "name": "Indian Philosophy: Atheistic School",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "221707",
+    "name": "General Logic",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "221909",
+    "name": "Political Organization and Political System of UK and USA",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   600,
+   24
+  ],
+  "issues": [
+   "222009 | Sociology of Bangladesh Or Bangladesh Society and Culture | 100 | 4",
+   "222115 | Sociology of Bangladesh Or Bangladesh Society and Culture | 100 | 4",
+   "221109 | English (Compulsory) | 100 | Non-credit"
+  ],
+  "ok": false
+ },
+ "Philosophy|y3": {
+  "courses": [
+   {
+    "code": "231701",
+    "name": "Ancient Philosophical Classics : Plato and Aristotle",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231703",
+    "name": "Modern Philosophical Classics : Hume and Kant",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231705",
+    "name": "Symbolic Logic",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231707",
+    "name": "Moral Philosophy of Immanuel Kant and J.S. Nill",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231709",
+    "name": "Philosophy of the Bangalees : Ancient and Medieval",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231711",
+    "name": "Muslim Philosophers",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231713",
+    "name": "Indian Philosophy : Theistic School",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231715",
+    "name": "Philosophy of Education",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   800,
+   32
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Philosophy|y4": {
+  "courses": [
+   {
+    "code": "241701",
+    "name": "Contemporary Western Philosophy",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241703",
+    "name": "Marxist Philosophy",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241705",
+    "name": "Aesthetics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241707",
+    "name": "Political Philosophy: Ancient and Medieval",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241709",
+    "name": "Philosophy of the Bangalees: Modern and Contemporary",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241711",
+    "name": "Philosophy of Mind",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241713",
+    "name": "Social Philosophers",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241715",
+    "name": "Meta Ethics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241717",
+    "name": "Philosophy of Religion",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241718",
+    "name": "Viva-voce",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   1000,
+   40
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Phycology|y4": {
+  "courses": [
+   {
+    "code": "243401",
+    "name": "Theories of Motivation",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243403",
+    "name": "Theories of Learning",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243405",
+    "name": "Theories of Perception",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243407",
+    "name": "Theories of Personality",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243409",
+    "name": "Educational Psychology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243411",
+    "name": "Industrial-Organizational Psychology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243413",
+    "name": "Counseling Psychology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243415",
+    "name": "Clinical Psychology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243416",
+    "name": "Practical Research Project: (Marks Distribution)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243418",
+    "name": "Viva-Voce",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   1000,
+   40
+  ],
+  "issues": [
+   " | Research Report - 60 |  | ",
+   " | Viva - 40 |  | "
+  ],
+  "ok": false
+ },
+ "Physics|y1": {
+  "courses": [
+   {
+    "code": "212701",
+    "name": "Mechanics",
+    "marks": 75,
+    "credits": 3
+   },
+   {
+    "code": "212703",
+    "name": "Properties of Matter, Waves & Oscillations",
+    "marks": 75,
+    "credits": 3
+   },
+   {
+    "code": "212705",
+    "name": "Heat, Thermodynamics and Radiation",
+    "marks": 75,
+    "credits": 3
+   },
+   {
+    "code": "212706",
+    "name": "Physics Practical-I",
+    "marks": 75,
+    "credits": 3
+   },
+   {
+    "code": "213709",
+    "name": "Fundamentals of Mathematics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "213711",
+    "name": "Calculus-I",
+    "marks": 50,
+    "credits": 2
+   },
+   {
+    "code": "211501",
+    "name": "History of the Emergence of Independent Bangladesh",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   700,
+   28
+  ],
+  "issues": [
+   "212807 | Chemistry-I Chemistry-I Practical or Introduction to Statistics Statistics Practical-I Statistics Practical-I | 100 | 4",
+   "212808 | Chemistry-I Chemistry-I Practical or Introduction to Statistics Statistics Practical-I Statistics Practical-I | 50 | 2",
+   "213607 | Chemistry-I Chemistry-I Practical or Introduction to Statistics Statistics Practical-I Statistics Practical-I | 100 | 4",
+   "213608 | Chemistry-I Chemistry-I Practical or Introduction to Statistics Statistics Practical-I Statistics Practical-I | 50 | 2"
+  ],
+  "ok": false
+ },
+ "Physics|y2": {
+  "courses": [
+   {
+    "code": "222701",
+    "name": "Electricity & Magnetism",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222703",
+    "name": "Geometrical & Physical Optics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222705",
+    "name": "Classical Mechanics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222706",
+    "name": "Physics Practical-II",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "223707",
+    "name": "Calculus-II",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "223708",
+    "name": "Math Lab (Practical)",
+    "marks": 50,
+    "credits": 2
+   }
+  ],
+  "total": [
+   700,
+   28
+  ],
+  "issues": [
+   "222807 | General Chemistry-II Enviromental Chemistry Or Methods of Statistics Statistics Practical-II | 100 | 4",
+   "222809 | General Chemistry-II Enviromental Chemistry Or Methods of Statistics Statistics Practical-II | 50 | 2",
+   "223609 | General Chemistry-II Enviromental Chemistry Or Methods of Statistics Statistics Practical-II | 100 | 4",
+   "223610 | General Chemistry-II Enviromental Chemistry Or Methods of Statistics Statistics Practical-II | 50 | 2",
+   "221109 | English (Compulsory) | 100 | Non-Credit"
+  ],
+  "ok": false
+ },
+ "Physics|y3": {
+  "courses": [
+   {
+    "code": "232701",
+    "name": "Atomic & Molecular Physics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232703",
+    "name": "Quantum Mechanics-I",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232705",
+    "name": "Computer Fundamentals and Numerical Analysis",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232707",
+    "name": "Electronics-I",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232709",
+    "name": "Nuclear Physics-I",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232711",
+    "name": "Solid State Physics-I",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232713",
+    "name": "Mathematical Physics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232714",
+    "name": "Physics Practical-III",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   800,
+   32
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Physics|y4": {
+  "courses": [
+   {
+    "code": "242701",
+    "name": "Nuclear Physics-II",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242703",
+    "name": "Solid State Physics-II",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242705",
+    "name": "Quantum Mechanics-II",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242707",
+    "name": "Electronics-II",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242709",
+    "name": "Classical Electrodynamics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242711",
+    "name": "Statistical Mechanics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242713",
+    "name": "Computer Application and Programming",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242715",
+    "name": "Theory of Relativity and Cosmology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242716",
+    "name": "Physics Practical-IV",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242718",
+    "name": "Viva-Voce",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   1000,
+   40
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Political Science|y1": {
+  "courses": [
+   {
+    "code": "211901",
+    "name": "Political Institutions and Organizations",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "211903",
+    "name": "Western Political Thought",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "211905",
+    "name": "Major Foreign Governments: UK, USA & France",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "211907",
+    "name": "Introduction to Public Administration",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "211501",
+    "name": "History of the Emergence of Independent Bangladesh",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   600,
+   24
+  ],
+  "issues": [
+   "212009 | Introducing Sociology or Introduction to Social Work or Principles of Economics | 100 | 4",
+   "212111 | Introducing Sociology or Introduction to Social Work or Principles of Economics | 100 | 4",
+   "212209 | Introducing Sociology or Introduction to Social Work or Principles of Economics | 100 | 4"
+  ],
+  "ok": false
+ },
+ "Political Science|y2": {
+  "courses": [
+   {
+    "code": "221901",
+    "name": "Political and Constitutional Development in British India (1757 to 1947)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "221903",
+    "name": "Political Economy of Bangladesh",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "221905",
+    "name": "Women in Politics and Development",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "221907",
+    "name": "Oriental Political Thought",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222009",
+    "name": "Sociology of Bangladesh or, Bangladesh Society and Culture",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222115",
+    "name": "Sociology of Bangladesh or, Bangladesh Society and Culture",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222209",
+    "name": "Bangladesh Economy",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   600,
+   24
+  ],
+  "issues": [
+   "221109 | English (Compulsory) | 100 | Non-Credit"
+  ],
+  "ok": false
+ },
+ "Political Science|y3": {
+  "courses": [
+   {
+    "code": "231901",
+    "name": "Political and Constitutional Development in Bangladesh (1971 to date)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231903",
+    "name": "Fundamentals of International Politics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231905",
+    "name": "Government and Politics in South Asia: India, Pakistan, Nepal and SriLanka",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231907",
+    "name": "Approaches to the Study of Politics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231909",
+    "name": "Introduction to Peace and Conflict Studies",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231911",
+    "name": "Public Administration in Bangladesh",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231913",
+    "name": "Research Methodology and Statistics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231915",
+    "name": "Political Sociology",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   800,
+   32
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Political Science|y4": {
+  "courses": [
+   {
+    "code": "241901",
+    "name": "Political Theories: Changes and Continuities",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241903",
+    "name": "Local Government and Rural Development in Bangladesh",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241905",
+    "name": "Introduction to Public Policy",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241907",
+    "name": "Government and Politics in East Asia: China, Japan and South Korea",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241909",
+    "name": "Environment and Development",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241911",
+    "name": "Foreign Relations of Bangladesh",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241913",
+    "name": "Legislative Process in Bangladesh",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241915",
+    "name": "Globalization, Regionalism and International Financial Institutions",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241917",
+    "name": "Modern Political Thought",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241918",
+    "name": "Viva-voce",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   1000,
+   40
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Psychology|y1": {
+  "courses": [
+   {
+    "code": "213401",
+    "name": "General Psychology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "213403",
+    "name": "Experimental Psychology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "211501",
+    "name": "History of the Emergence of Independent Bangladesh",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "213404",
+    "name": "Practical: Experiment (Marks Distribution) (One day)",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   700,
+   28
+  ],
+  "issues": [
+   " | Laboratory Note Book - 20 |  | ",
+   " | Conduction - 20 |  | ",
+   " | Report/Script - 35 |  | ",
+   " | Viva - 25 |  | ",
+   "Any Three Subjects from the following",
+   "212009 | Introducing Sociology or Introduction to Social Work | 100×3 =300 | 4×3 =12",
+   "212111 | Introducing Sociology or Introduction to Social Work | 100×3 =300 | 4×3 =12",
+   "211909 | Introduction to Political Theory | 100×3 =300 | 4×3 =12",
+   "211709 | Introduction to Philosophy Or Principles of Economics | 100×3 =300 | 4×3 =12",
+   "212209 | Introduction to Philosophy Or Principles of Economics | 100×3 =300 | 4×3 =12",
+   "213709 | Fundamentals of Mathematics or Introduction to Statistics | 100×3 =300 | 4×3 =12",
+   "213607 | Fundamentals of Mathematics or Introduction to Statistics | 100×3 =300 | 4×3 =12",
+   "213105 | Zoology –I Or Introduction to Geography and Environment | 100×3 =300 | 4×3 =12",
+   "213207 | Zoology –I Or Introduction to Geography and Environment | 100×3 =300 | 4×3 =12",
+   "215021 | Introduction to Computer | 100×3 =300 | 4×3 =12"
+  ],
+  "ok": false
+ },
+ "Psychology|y2": {
+  "courses": [
+   {
+    "code": "223401",
+    "name": "Developmental Psychology-I",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "223403",
+    "name": "Statistics in Psychology-I",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "223405",
+    "name": "Psychological Testing",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "223406",
+    "name": "Practical Experiment: (Marks Distribution)",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   700,
+   28
+  ],
+  "issues": [
+   " | Laboratory Note Book - 20 |  | ",
+   " | Conduction - 20 |  | ",
+   " | Report/Script - 35 |  | ",
+   " | Viva - 25 |  | ",
+   "Any three subjects from the following",
+   "222009 | Sociology of Bangladesh Or Bangladesh Society and Culture | 100×3 =300 | 4×3 =12",
+   "222115 | Sociology of Bangladesh Or Bangladesh Society and Culture | 100×3 =300 | 4×3 =12",
+   "221909 | Political Organization and Political System of UK and USA | 100×3 =300 | 4×3 =12",
+   "221709 | Bangladesh Philosophy Or Bangladesh Economy | 100×3 =300 | 4×3 =12",
+   "222209 | Bangladesh Philosophy Or Bangladesh Economy | 100×3 =300 | 4×3 =12",
+   "223707 | Calculus-II Or Methods of Statistics | 100×3 =300 | 4×3 =12",
+   "223609 | Calculus-II Or Methods of Statistics | 100×3 =300 | 4×3 =12",
+   "223107 | Zoology-II Or Geomorphology | 100×3 =300 | 4×3 =12",
+   "223201 | Zoology-II Or Geomorphology | 100×3 =300 | 4×3 =12",
+   "225021 | Structured Programming Language |  | ",
+   "221109 | English (Compulsory) | 100 | Non-credit"
+  ],
+  "ok": false
+ },
+ "Psychology|y3": {
+  "courses": [
+   {
+    "code": "233401",
+    "name": "History of Psychology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233403",
+    "name": "Developmental Psychology-II",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233405",
+    "name": "Statistics in Psychology-II",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233407",
+    "name": "Social Psychology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233409",
+    "name": "Physiological Psychology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233411",
+    "name": "Research Methodology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233413",
+    "name": "Abnormal Psychology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233414",
+    "name": "Practical Test: (Marks Distribution)",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   800,
+   32
+  ],
+  "issues": [
+   " | Laboratory Note Book - 20 |  | ",
+   " | Conduction - 20 |  | ",
+   " | Report/Script - 35 |  | ",
+   " | Viva - 25 |  | "
+  ],
+  "ok": false
+ },
+ "Sanskrit|y1": {
+  "courses": [
+   {
+    "code": "211301",
+    "name": "Sanskrit Language -I",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "211303",
+    "name": "History of Vedic Literature",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "211305",
+    "name": "History of Sanskrit Literature",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "211307",
+    "name": "Sanskrit Story Literature",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "211501",
+    "name": "History of the Emergence of Independent Bangladesh",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   600,
+   24
+  ],
+  "issues": [
+   "212009 | Introducing Sociology or Introduction to Social Work or Introduction to Political Theory | 100 | 4",
+   "212111 | Introducing Sociology or Introduction to Social Work or Introduction to Political Theory | 100 | 4",
+   "211909 | Introducing Sociology or Introduction to Social Work or Introduction to Political Theory | 100 | 4"
+  ],
+  "ok": false
+ },
+ "Sanskrit|y2": {
+  "courses": [
+   {
+    "code": "221301",
+    "name": "Sanskrit Language-2",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "221303",
+    "name": "Sanskrit Poetry",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "221305",
+    "name": "Sanskrit Prose",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "221307",
+    "name": "Sanskrit Poetics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222209",
+    "name": "Bangladesh Economy",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   600,
+   24
+  ],
+  "issues": [
+   "222009 | Sociology of Bangladesh Or Bangladesh Society and Culture | 100 | 4",
+   "222115 | Sociology of Bangladesh Or Bangladesh Society and Culture | 100 | 4",
+   "221109 | English (Compulsory) | 100 | Non-credit"
+  ],
+  "ok": false
+ },
+ "Sanskrit|y3": {
+  "courses": [
+   {
+    "code": "231301",
+    "name": "Sanskrit Grammar- I",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231303",
+    "name": "Vedic Literature and Grammar",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231305",
+    "name": "Sanskrit Drama (Kalidasa and Pre-Kalidasa)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231307",
+    "name": "Vedic and Sanskrit Prosody",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231309",
+    "name": "Linguistics and Sanskrit Philology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231311",
+    "name": "Indian Philosophy",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231313",
+    "name": "Ancient Indian History and Culture",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "231315",
+    "name": "Manuscript Studies",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   800,
+   32
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Sanskrit|y4": {
+  "courses": [
+   {
+    "code": "241301",
+    "name": "Sanskrit Grammar-2",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241303",
+    "name": "Sanskrit Epic",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241305",
+    "name": "Purana and Philosophical Poem",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241307",
+    "name": "Post-Kalidasa Sanskrit Drama",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241309",
+    "name": "Sanskrit Ethical Poem",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241311",
+    "name": "Sanskrit Historical Poem",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241313",
+    "name": "Ancient Indian Politics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241315",
+    "name": "Archaeology of Bengal",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241317",
+    "name": "Essay, Composition and Translation",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "241318",
+    "name": "Viva-voce",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   1000,
+   40
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Social Work|y1": {
+  "courses": [
+   {
+    "code": "212101",
+    "name": "Introduction to Social Work",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "212103",
+    "name": "Bangladesh Studies: History, Culture And Heritage",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "212105",
+    "name": "History and Philosophy of Social Work",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "212107",
+    "name": "Human Psychology and Social Work",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "212109",
+    "name": "Economics and Development",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "211501",
+    "name": "History of the Emergence of Independent Bangladesh",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   600,
+   24
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Social Work|y2": {
+  "courses": [
+   {
+    "code": "222101",
+    "name": "Human Biology: Growth and Development",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222103",
+    "name": "Social Policy and Planning",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222105",
+    "name": "Social Problems Analysis",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222107",
+    "name": "Introduction to Anthropology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222109",
+    "name": "Computer and Information Technology",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   600,
+   24
+  ],
+  "issues": [
+   "222111 | Introduction to Sociology or Bangladesh Economy | 100 | 4",
+   "222113 | Introduction to Sociology or Bangladesh Economy | 100 | 4",
+   "221109 | English (Compulsory) | 100 | Non-Credit"
+  ],
+  "ok": false
+ },
+ "Social Work|y3": {
+  "courses": [
+   {
+    "code": "232101",
+    "name": "Social Work Methods: Case work and Group work",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232103",
+    "name": "Theories in Social Work Practice",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232105",
+    "name": "Voluntarism and NGOs in Bangladesh",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232107",
+    "name": "Working with the Poor: Policy and Practice",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232109",
+    "name": "Project Planning and Management",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232111",
+    "name": "Population Issues, Policy Planning and Services",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232113",
+    "name": "Human Rights, Social Justice and Social Work",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232115",
+    "name": "Crime and Society",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   800,
+   32
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Social Work|y4": {
+  "courses": [
+   {
+    "code": "242101",
+    "name": "Rural and Urban Community Development",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242103",
+    "name": "Climate Change: Issues and Disaster Management",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242105",
+    "name": "Human Resource Management",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242107",
+    "name": "Social Research and Statistics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242109",
+    "name": "Social Services in Bangladesh",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242111",
+    "name": "Social Work and Globalization",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242113",
+    "name": "Public Health and Social Work",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242115",
+    "name": "Social Action, Social Legislation and Social Work",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242117",
+    "name": "Field Work Education",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   1000,
+   40
+  ],
+  "issues": [
+   "242118 | Field Practicum+Viva-voce | (60+40)=100 | 4"
+  ],
+  "ok": false
+ },
+ "Sociology|y1": {
+  "courses": [
+   {
+    "code": "212001",
+    "name": "Introductory Sociology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "212003",
+    "name": "Social History & World Civilization",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "212005",
+    "name": "Political Sociology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "212007",
+    "name": "Social Problems",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "211501",
+    "name": "History of the Emergence of Independent Bangladesh",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   600,
+   24
+  ],
+  "issues": [
+   "211909 | Introduction to Political Theory or Principles of Economics | 100 | 4",
+   "212209 | Introduction to Political Theory or Principles of Economics | 100 | 4"
+  ],
+  "ok": false
+ },
+ "Sociology|y2": {
+  "courses": [
+   {
+    "code": "222001",
+    "name": "Introductory Anthropology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222003",
+    "name": "Classical Social Thought",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222005",
+    "name": "Social Statistics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222007",
+    "name": "Research Methodology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "221909",
+    "name": "Political Organization And Political System Of UK And USA",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222209",
+    "name": "Bangladesh Economy",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   600,
+   24
+  ],
+  "issues": [
+   "221109 | English (Compulsory) | 100 | Non-Credit"
+  ],
+  "ok": false
+ },
+ "Sociology|y3": {
+  "courses": [
+   {
+    "code": "232001",
+    "name": "Classical Sociological Theory",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232003",
+    "name": "Rural Sociology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232005",
+    "name": "Sociology of Religion",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232007",
+    "name": "Social Inequality",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232009",
+    "name": "Societies and Communities",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232011",
+    "name": "Social Structure of Bangladesh",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232013",
+    "name": "Urban Sociology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "232015",
+    "name": "Social Psychology",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   800,
+   32
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Sociology|y4": {
+  "courses": [
+   {
+    "code": "242001",
+    "name": "Gender, Society and Development",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242003",
+    "name": "Sociology of Development",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242005",
+    "name": "Social Demography",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242007",
+    "name": "Sociology of Environment",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242009",
+    "name": "Sociology of Bangladesh",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242011",
+    "name": "Social Change",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242013",
+    "name": "Deviance and Crime",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242015",
+    "name": "Industrial Sociology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242017",
+    "name": "Peasant Society",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "242018",
+    "name": "Viva-voce",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   1000,
+   40
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Soil Science|y1": {
+  "courses": [
+   {
+    "code": "213301",
+    "name": "Introductory Soils-I",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "213303",
+    "name": "Introductory Soils-II",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "213304",
+    "name": "Soil Science Practical",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "212807",
+    "name": "Chemistry-I Chemistry-I Practical",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "212808",
+    "name": "Chemistry-I Chemistry-I Practical",
+    "marks": 50,
+    "credits": 2
+   },
+   {
+    "code": "213007",
+    "name": "Botany-I Botany-I Practical",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "213008",
+    "name": "Botany-I Botany-I Practical",
+    "marks": 50,
+    "credits": 2
+   },
+   {
+    "code": "211501",
+    "name": "History of the Emergence of Independent Bangladesh",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   700,
+   28
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Soil Science|y2": {
+  "courses": [
+   {
+    "code": "223301",
+    "name": "Soil Physics-I",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "223303",
+    "name": "General Microbiology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "223305",
+    "name": "Soil Mineralogy and Colloids",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "223306",
+    "name": "Soil Science Practical",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222807",
+    "name": "General Chemistry-II Environmental Chemistry",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222809",
+    "name": "General Chemistry-II Environmental Chemistry",
+    "marks": 50,
+    "credits": 2
+   },
+   {
+    "code": "223007",
+    "name": "Botany-II Botany Practical-II",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "223008",
+    "name": "Botany-II Botany Practical-II",
+    "marks": 50,
+    "credits": 2
+   }
+  ],
+  "total": [
+   700,
+   28
+  ],
+  "issues": [
+   "221109 | English (Compulsory) | 100 | Non-Credit"
+  ],
+  "ok": false
+ },
+ "Soil Science|y3": {
+  "courses": [
+   {
+    "code": "233301",
+    "name": "Pedology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233303",
+    "name": "Soil Physics-II",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233305",
+    "name": "Soil Chemistry",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233307",
+    "name": "Soil Microbiology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233309",
+    "name": "Soil Fertility and Plant Nutrition",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233311",
+    "name": "Environmental Pollutions and Waste Management",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233313",
+    "name": "Soil and Plant Biochemistry",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233314",
+    "name": "Practical",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   800,
+   32
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Soil Science|y4": {
+  "courses": [
+   {
+    "code": "243301",
+    "name": "Soil Survey and Land Evaluation",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243303",
+    "name": "Soil Conservation and Soil Management",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243305",
+    "name": "Soil classification and Soils of Bangladesh",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243307",
+    "name": "Irrigation and Drainage",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243309",
+    "name": "Soil Ecology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243311",
+    "name": "Principles of Agronomy",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243313",
+    "name": "Fertilizers and Agricultural Statistics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243315",
+    "name": "Crops of Bangladesh",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243316",
+    "name": "Practical",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243318",
+    "name": "Viva-Voce",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   1000,
+   40
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Statistic|y2": {
+  "courses": [
+   {
+    "code": "223601",
+    "name": "Probability Distribution",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "223603",
+    "name": "Sampling Technique",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "223605",
+    "name": "Linear Algebra",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "223606",
+    "name": "Lab-3: Probability Distribution and Sampling Technique",
+    "marks": 50,
+    "credits": 2
+   },
+   {
+    "code": "223608",
+    "name": "Lab-4: Linear algebra",
+    "marks": 50,
+    "credits": 2
+   },
+   {
+    "code": "223707",
+    "name": "Calculus- II Math Lab (Practical)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "223708",
+    "name": "Calculus- II Math Lab (Practical)",
+    "marks": 50,
+    "credits": 2
+   },
+   {
+    "code": "222211",
+    "name": "Money, Banking and Public finance",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "222213",
+    "name": "Bangladesh Economy",
+    "marks": 50,
+    "credits": 2
+   }
+  ],
+  "total": [
+   700,
+   28
+  ],
+  "issues": [
+   "221109 | English (Compulsory) | 100 | Non-credit"
+  ],
+  "ok": false
+ },
+ "Statistic|y4": {
+  "courses": [
+   {
+    "code": "243601",
+    "name": "Multivariate Analysis",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243603",
+    "name": "Advance Sampling Technique",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243605",
+    "name": "Demography",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243607",
+    "name": "Computer Programming (FORTRAN & R)",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243609",
+    "name": "Stochastic Process",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243611",
+    "name": "Econometrics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243613",
+    "name": "Operational Research and Research Methodology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243615",
+    "name": "Epidemiology & Biostatistics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243616",
+    "name": "Lab: 9 Multivariate Analysis",
+    "marks": 50,
+    "credits": 2
+   },
+   {
+    "code": "243618",
+    "name": "Lab: 10 Advance Sampling Technique",
+    "marks": 50,
+    "credits": 2
+   },
+   {
+    "code": "243620",
+    "name": "Lab: 11 Econometrics",
+    "marks": 50,
+    "credits": 2
+   },
+   {
+    "code": "243622",
+    "name": "Lab: 12 Operational Research & Demography",
+    "marks": 50,
+    "credits": 2
+   },
+   {
+    "code": "243624",
+    "name": "Lab: 13 Epidemiology & Biostatistics",
+    "marks": 50,
+    "credits": 2
+   },
+   {
+    "code": "243626",
+    "name": "Viva-voce",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   1000,
+   40
+  ],
+  "issues": [
+   " | Optional Papers (Any two) |  | ",
+   " | Optional Practical Papers (Any two) |  | "
+  ],
+  "ok": false
+ },
+ "Statistics|y1": {
+  "courses": [
+   {
+    "code": "213601",
+    "name": "Introductory Statistics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "213603",
+    "name": "Introductory Probability & Numerical Mathematics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "213604",
+    "name": "Lab 1: Descriptive Statistics",
+    "marks": 50,
+    "credits": 2
+   },
+   {
+    "code": "213606",
+    "name": "Lab 2: Numerical Mathematics",
+    "marks": 50,
+    "credits": 2
+   },
+   {
+    "code": "213709",
+    "name": "Fundamentals of Mathematics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "213711",
+    "name": "Calculus-I",
+    "marks": 50,
+    "credits": 2
+   },
+   {
+    "code": "212209",
+    "name": "Principles of Economics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "212211",
+    "name": "Bangladesh Agricultural Economics",
+    "marks": 50,
+    "credits": 2
+   },
+   {
+    "code": "211501",
+    "name": "History of the Emergence of Independent Bangladesh",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   700,
+   28
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Statistics|y3": {
+  "courses": [
+   {
+    "code": "233601",
+    "name": "Sampling Distribution",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233603",
+    "name": "Statistical Inference",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233605",
+    "name": "Regression Analysis",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233607",
+    "name": "Design of Experiments",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233609",
+    "name": "Applied Statistics",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233611",
+    "name": "Introduction to computer and SPSS",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233612",
+    "name": "Lab 5: Statistical Inference",
+    "marks": 50,
+    "credits": 2
+   },
+   {
+    "code": "233614",
+    "name": "Lab 6: Regression Analysis",
+    "marks": 50,
+    "credits": 2
+   },
+   {
+    "code": "233616",
+    "name": "Lab 7: Design of Experiments",
+    "marks": 50,
+    "credits": 2
+   },
+   {
+    "code": "233618",
+    "name": "Lab 8: Applied Statistics",
+    "marks": 50,
+    "credits": 2
+   }
+  ],
+  "total": [
+   800,
+   32
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Zoology|y2": {
+  "courses": [
+   {
+    "code": "223101",
+    "name": "Animal Diversity –II: Lower chordates and Chordates",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "223103",
+    "name": "Comparative Anatomy: Protozoa, Non-chordates and Chordates",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "223105",
+    "name": "Environmental Biology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "223106",
+    "name": "Zoology Practical -II",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "223007",
+    "name": "Botany-II Botany Practical-II",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "223008",
+    "name": "Botany-II Botany Practical-II",
+    "marks": 50,
+    "credits": 2
+   }
+  ],
+  "total": [
+   700,
+   28
+  ],
+  "issues": [
+   " | Any two of the following: |  | ",
+   "222807 | General Chemistry-II Environmental Chemistry Or Biochemistry-II Biochemistry Practical –II | 100 | 4",
+   "222809 | General Chemistry-II Environmental Chemistry Or Biochemistry-II Biochemistry Practical –II | 50 | 2",
+   " | General Chemistry-II Environmental Chemistry Or Biochemistry-II Biochemistry Practical –II | ",
+   "222909 | General Chemistry-II Environmental Chemistry Or Biochemistry-II Biochemistry Practical –II | 100 | 4",
+   "222910 | General Chemistry-II Environmental Chemistry Or Biochemistry-II Biochemistry Practical –II | 50 | 2",
+   "221109 | English (Non-Credit) | 100 | Non-Credit"
+  ],
+  "ok": false
+ },
+ "Zoology|y3": {
+  "courses": [
+   {
+    "code": "233101",
+    "name": "Evolution, Palaeontology and Zoogeography",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233103",
+    "name": "Ecology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233105",
+    "name": "Genetics and Animal Breeding",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233107",
+    "name": "Developmental Biology and Ethology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233109",
+    "name": "Human Physiology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233111",
+    "name": "Systematics, Demography and Family Planning",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233113",
+    "name": "Cell and Molecular Biology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "233114",
+    "name": "Zoology Practical-III",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   800,
+   32
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Zoology|y4": {
+  "courses": [
+   {
+    "code": "243101",
+    "name": "Applied and Economic Zoology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243103",
+    "name": "Genetic Engineering and Biotechnology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243105",
+    "name": "Biostatistics and Research Methodology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243107",
+    "name": "Microbiology and Radiation Biology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243109",
+    "name": "Parasitology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243111",
+    "name": "Entomology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243113",
+    "name": "Fisheries Biology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243115",
+    "name": "Wildlife Biology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243116",
+    "name": "Zoology Practical-IV",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "243118",
+    "name": "Viva-voce",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   1000,
+   40
+  ],
+  "issues": [],
+  "ok": true
+ },
+ "Zoology-1H|y1": {
+  "courses": [
+   {
+    "code": "213101",
+    "name": "Introduction to Zoology",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "213103",
+    "name": "Animal diversity-1: Protozoa and Non-chordates",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "213104",
+    "name": "Zoology Practical-I",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "213007",
+    "name": "Botany-I Botany-I Practical",
+    "marks": 100,
+    "credits": 4
+   },
+   {
+    "code": "213008",
+    "name": "Botany-I Botany-I Practical",
+    "marks": 50,
+    "credits": 2
+   },
+   {
+    "code": "211501",
+    "name": "History of the Emergence of Independent Bangladesh",
+    "marks": 100,
+    "credits": 4
+   }
+  ],
+  "total": [
+   700,
+   28
+  ],
+  "issues": [
+   " | Any Two of the following : |  | ",
+   "212807 | Chemistry-I Chemistry Practical-I Or Biochemistry-I Biochemistry-I Practical | 100 | 4",
+   "212808 | Chemistry-I Chemistry Practical-I Or Biochemistry-I Biochemistry-I Practical | 50 | 2",
+   " | Chemistry-I Chemistry Practical-I Or Biochemistry-I Biochemistry-I Practical |  | ",
+   "212905 | Chemistry-I Chemistry Practical-I Or Biochemistry-I Biochemistry-I Practical | 100 | 4",
+   "212906 | Chemistry-I Chemistry Practical-I Or Biochemistry-I Biochemistry-I Practical | 50 | 2"
+  ],
+  "ok": false
+ }
+}

@@ -1,0 +1,16 @@
+node_modules/
+.DS_Store
+# raw downloads from nu.ac.bd (re-download with research/tools/fetch.sh)
+research/hons1314/y1/
+research/hons1314/y2/
+research/hons1314/y3/
+research/hons1314/y4/
+research/hons1314/docx/
+research/hons1314/txt/
+research/masters/final/
+research/masters/src/
+research/masters/docx/
+research/**/*.zip
+research/**/*.pdf
+research/**/*.html
+research/new2024/raw/

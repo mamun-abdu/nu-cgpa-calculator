@@ -1,0 +1,295 @@
+### Anthropology|y2 total [600, 24] parsed 700 28
+  ! 221109 | English (Compulsory) | 100 | Non-Credit
+### Arabic|y2 total [600, 24] parsed 600 24
+  ! 221109 | English (Compulsory) | 100 | Non-credit
+### Bangla|y1 total [600, 24] parsed 500 20
+  ! 212009 | Introducing Sociology or Introduction to Social Work or Introduction to Political Theory | 100 | 4
+  ! 212111 | Introducing Sociology or Introduction to Social Work or Introduction to Political Theory | 100 | 4
+  ! 211909 | Introducing Sociology or Introduction to Social Work or Introduction to Political Theory | 100 | 4
+### Bangla|y2 total [600, 24] parsed 500 20
+  ! 222009 222109 | Sociology of Bangladesh Or Bangladesh Society and Culture | 100 | 4
+  ! 222115 | Sociology of Bangladesh Or Bangladesh Society and Culture | 100 | 4
+  ! 221109 | English (Compulsory) | 100 | Non-credit
+### Biochemistry and Molecular Biology|y2 total [700, 28] parsed 400 16
+  ! 222907 | Computer Fundamentals | 50 50 | 2
+  ! 223007 | Botany-II Botany Practical-II | 100 50 | 4 2
+  ! 223107 | Zoology-II Zoology Practical-II | 100 50 | 4 2
+  ! 223108 | Zoology-II Zoology Practical-II | 50 50 50 | 2
+  ! 221109 | English (Compulsory) | 100 | Non-Credit
+### Botany - New|y2 total [28] parsed 0 0
+  ! 223001 | Higher Cryptogams | 4
+  ! 223003 | Taxonomy of Angiosperms | 4
+  ! 223005 | Plant Anatomy and Embryology | 4
+  ! 223006 | Practical- II | 4
+  ! 222807 | General Chemistry-II | 4
+  ! 222809 | Environmental Chemistry | 2
+  ! 223107 | Zoology- II Zoology Practical- II | 4
+  ! 223108 | Zoology- II Zoology Practical- II | 2
+  ! 221109 | English (Compulsory) | Non-Credit
+### Botany - Old|y2 total [700, 28] parsed 700 28
+  ! 221109 | English (Compulsory) | 100 | Non-Credit
+### Chemistry-2H|y2 total [700, 28] parsed 700 28
+  ! 221109 | English (Compulsory) | 100 | Non-Credit
+### Computer Science-1st Year|y1 total [18] parsed 0 0
+  ! Semester I | 
+  !  | Major Theory Courses | 
+  ! 510201 | Computer Fundamentals | 3.0
+  ! 510203 | Structured Programming Language | 3.0
+  !  | Major Lab Courses | 
+  ! 510204 | Computer Programming Lab I | 1.5
+  !  | Minor Theory Courses | 
+  ! 510205 | Physics | 3.0
+  ! 510207 | Calculus | 3.0
+  !  | Minor Lab Courses | 
+  ! 510209 | English | 3.0
+  ! Semester II | 
+  !  | Major Theory Course | 
+  ! 510211 | Discrete Mathematics | 3.0
+  !  | Minor Theory Courses | 
+  ! 510213 | Digital Systems Design | 3.0
+  ! 510215 | Electrical & Electronic Circuit | 3.0
+  ! 510217 | Linear Algebra | 3.0
+  ! 510219 | Introduction to Statistics and Probability | 3.0
+  !  | Minor Lab Courses | 
+  ! 510220 | Digital Systems and VHDL Lab | 1.5
+  ! 510222 | Electrical & Electronic Circuit Lab | 1.5
+### Computer Science-2nd Year|y2 total [16] parsed 0 0
+  ! Semester III | 
+  !  | Major Theory Courses | 
+  ! 520201 | Data Structure | 3.0
+  ! 520203 | Object Oriented Programming | 3.0
+  ! 520205 | Computer Architecture | 3.0
+  !  | Major Lab Courses | 
+  ! 520206 | Data Structure Lab | 1.5
+  ! 520208 | Object Oriented Programming Lab | 1.5
+  !  | Minor Theory Courses | 
+  ! 520209 | Ordinary Differential Equation | 3.0
+  ! 520211 | Fundament of Business Studies | 3.0
+  ! Semester IV | 
+  !  | Major Theory Courses | 
+  ! 520213 | Database Management System | 3.0
+  ! 520215 | Microprocessor and Assembly Language | 3.0
+  ! 520217 | Design and Analysis of Algorithms | 3.0
+  !  | Major Lab Courses | 
+  ! 520218 | Database Management System Lab | 1.5
+  ! 520220 | Microprocessor and Assembly Language Lab | 1.5
+  ! 520222 | Design and Analysis of Algorithms Lab | 1.5
+  !  | Minor Theory Courses | 
+  ! 520223 | Numerical Analysis | 3.0
+### Computer Science-3rd Year|y3 total [16] parsed 0 0
+  ! Semester V | 
+  !  | Major Theory Courses | 
+  ! 530201 | Peripheral and Interfacing | 3.0
+  ! 530203 | Data and Telecommunications | 3.0
+  ! 530205 | Operating System | 3.0
+  !  | Major Lab Courses | 
+  ! 530206 | Peripheral and Interfacing Lab | 1.5
+  ! 530208 | Data and Telecommunications Lab | 1.5
+  ! 530210 | Operating System Lab | 1.5
+  !  | Minor Theory Course | 
+  ! 530211 | Economics | 3.0
+  ! Semester VI | 
+  !  | Major Theory Courses | 
+  ! 530213 | Software Engineering | 3.0
+  ! 530215 | Computer Networking | 3.0
+  ! 530217 | Theory of Computation | 3.0
+  ! 530219 | Embedded System Programming | 3.0
+  !  | Major Lab Courses | 
+  ! 530220 | Software Engineering Lab | 1.5
+  ! 530222 | Computer Networking Lab | 1.5
+  ! 530224 | System programming Lab | 1.5
+### Computer Science-4th Year|y4 total [18] parsed 0 0
+  ! Semester VII | 
+  !  | Major Theory Courses | 
+  ! 540201 | Artificial Intelligence | 3.0
+  ! 540203 | Compiler Design and Construction | 3.0
+  ! 540205 | Computer Graphics | 3.0
+  ! 540207 | E-Commerce and Web Engineering | 3.0
+  !  | Major Lab Courses | 
+  ! 540208 | Artificial Intelligent Lab | 1.5
+  ! 540210 | Compiler Lab | 1.5
+  ! 540212 | Computer Graphics Lab | 1.5
+  ! 540214 | E-Commerce and Web Engineering Lab | 1.5
+### Economics|y1 total [600, 24] parsed 500 20
+  ! 212009 | Introducing Sociology or Introduction to Social Work | 100 | 4
+  ! 212111 | Introducing Sociology or Introduction to Social Work | 100 | 4
+### Economics|y2 total [600, 24] parsed 500 20
+  ! 222009 | Sociology of Bangladesh or Bangladesh Society an Culture | 100 | 4
+  ! 222115 | Sociology of Bangladesh or Bangladesh Society an Culture | 100 | 4
+  ! 221109 | English (Compulsory) | 100 | Non-Credit
+### Economics|y4 total [1000, 40] parsed 1200 48
+  ! Optional (Any Two)
+### English|y1 total [600, 24] parsed 500 20
+  ! 212009 | Introducing Sociology or Introduction to Social Work or Introduction to Political Theory | 100 | 4
+  ! 212111 | Introducing Sociology or Introduction to Social Work or Introduction to Political Theory | 100 | 4
+  ! 211909 | Introducing Sociology or Introduction to Social Work or Introduction to Political Theory | 100 | 4
+### English|y2 total [600, 24] parsed 500 20
+  ! 222009 | Sociology of Bangladesh Or Bangladesh Society and Culture | 100 | 4
+  ! 222115 | Sociology of Bangladesh Or Bangladesh Society and Culture | 100 | 4
+### English|y4 total [1000, 40] parsed 900 36
+  ! 241117 | Continental Literature Or Approaches and Methods of Language Teaching | 100 | 4
+  ! 241119 | Continental Literature Or Approaches and Methods of Language Teaching | 100 | 4
+### Environment Science|y2 total [700, 28] parsed 700 28
+  ! 221109 | English (Compulsory) | 100 | Non-credit
+### Geography and Environment|y1 total [700, 28] parsed 1450 58
+  !  | Group A (Any Two) |  | 
+  !  | Group B (Any Three) |  | 
+  ! 212009 | Introductory Sociology Or Introduction to Social Work | 100 | 4
+  ! 212111 | Introductory Sociology Or Introduction to Social Work | 100 | 4
+### Geography and Environment|y2 total [700] parsed 1350 54
+  !  | Group- A: Any two sets of the following : |  | 
+  !  | Group- B |  | 
+  ! 222009 | Sociology of Bangladesh | or | 100 | 4
+  ! 222115 | Bangladesh Society and Culture | or | 100 | 4
+  ! 221109 | English (Compulsory) | 100 | Non-Credit
+### History|y1 total [600, 24] parsed 500 20
+  ! 212009 | Introducing Sociology or Introduction to Social Work or Introduction to Political Theory | 100 | 4
+  ! 212111 | Introducing Sociology or Introduction to Social Work or Introduction to Political Theory | 100 | 4
+  ! 211909 | Introducing Sociology or Introduction to Social Work or Introduction to Political Theory | 100 | 4
+### History|y2 total [24] parsed 0 0
+  ! 221501 | History of South Asia, 1526-1757 | 4
+  ! 221503 | History of Bengal, 1204-1765 | 4
+  ! 221505 | History of Ancient Civilization | 4
+  ! 221507 | History of Medieval Civilization | 4
+  ! 222009 222109 | Sociology of Bangladesh Or Bangladesh Society and Culture | 4
+  ! 222115 | Sociology of Bangladesh Or Bangladesh Society and Culture | 4
+  ! 222209 | Bangladesh Economy | 4
+  ! 221109 | English (Compulsory) | Non-credit
+### Home Economics|y2 total [700, 28] parsed 700 28
+  ! 221109 | English (Compulsory) | 100 | Non-credit
+### Islamic History & Culture|y2 total [600, 24] parsed 400 16
+  ! 221603 | History of the Muslims in India (1526-1858) | 100 | 
+  ! 222009 222109 | Sociology of Bangladesh Or Bangladesh Society and Culture | 100 | 4
+  ! 222115 | Sociology of Bangladesh Or Bangladesh Society and Culture | 100 | 4
+  ! 221109 | English (Compulsory) | 100 | Non-credit
+### Islamic History and Culture|y1 total [600, 24] parsed 500 20
+  ! 212009 | Introducing Sociology or Introduction to Social Work or Introduction to Political Theory | 100 | 4
+  ! 212111 | Introducing Sociology or Introduction to Social Work or Introduction to Political Theory | 100 | 4
+  ! 211909 | Introducing Sociology or Introduction to Social Work or Introduction to Political Theory | 100 | 4
+### Islamic Studies|y1 total [600, 24] parsed 500 20
+  ! 212009 | Introducing Sociology Or Introduction to Social Work Or Introduction to Political Theory | 100 | 4
+  ! 212111 | Introducing Sociology Or Introduction to Social Work Or Introduction to Political Theory | 100 | 4
+  ! 211909 | Introducing Sociology Or Introduction to Social Work Or Introduction to Political Theory | 100 | 4
+### Islamic Studies|y2 total [600, 24] parsed 500 20
+  ! 222009 | Sociology of Bangladesh Or Bangladesh Society and Culture | 100 | 4
+  ! 222115 | Sociology of Bangladesh Or Bangladesh Society and Culture | 100 | 4
+  ! 221109 | English (Compulsory) | 100 | Non-Credit
+### Library and Information Science|y1 total [600, 24] parsed 500 20
+  ! 212009 | Introducing Sociology Or Introduction to Social Work Or Introduction to Political Theory | 100 | 4
+  ! 212111 | Introducing Sociology Or Introduction to Social Work Or Introduction to Political Theory | 100 | 4
+  ! 211909 | Introducing Sociology Or Introduction to Social Work Or Introduction to Political Theory | 100 | 4
+### Library and Information Science|y2 total [600, 24] parsed 500 20
+  ! 222009 | Sociology of Bangladesh Or Bangladesh Society and Culture | 100 | 4
+  ! 222115 | Sociology of Bangladesh Or Bangladesh Society and Culture | 100 | 4
+  ! 221109 | English (Compulsory) | 100 | Non-Credit
+### Mathematics|y1 total [700, 28] parsed 850 34
+  !  | Any TWO of the following: |  | 
+### Mathematics|y2 total [700, 28] parsed 850 34
+  ! Any two of the following :
+  ! 221109 | English (Compulsory) | 100 | Non-credit
+### Mathematics|y4 total [1000, 40] parsed 1100 44
+  !  | Any Two of the following
+### Philosophy|y1 total [600, 24] parsed 800 32
+### Philosophy|y2 total [600, 24] parsed 500 20
+  ! 222009 | Sociology of Bangladesh Or Bangladesh Society and Culture | 100 | 4
+  ! 222115 | Sociology of Bangladesh Or Bangladesh Society and Culture | 100 | 4
+  ! 221109 | English (Compulsory) | 100 | Non-credit
+### Phycology|y4 total [1000, 40] parsed 1000 40
+  !  | Research Report - 60 |  | 
+  !  | Viva - 40 |  | 
+### Physics|y1 total [700, 28] parsed 550 22
+  ! 212807 | Chemistry-I Chemistry-I Practical or Introduction to Statistics Statistics Practical-I Statistics Practical-I | 100 | 4
+  ! 212808 | Chemistry-I Chemistry-I Practical or Introduction to Statistics Statistics Practical-I Statistics Practical-I | 50 | 2
+  ! 213607 | Chemistry-I Chemistry-I Practical or Introduction to Statistics Statistics Practical-I Statistics Practical-I | 100 | 4
+  ! 213608 | Chemistry-I Chemistry-I Practical or Introduction to Statistics Statistics Practical-I Statistics Practical-I | 50 | 2
+### Physics|y2 total [700, 28] parsed 550 22
+  ! 222807 | General Chemistry-II Enviromental Chemistry Or Methods of Statistics Statistics Practical-II | 100 | 4
+  ! 222809 | General Chemistry-II Enviromental Chemistry Or Methods of Statistics Statistics Practical-II | 50 | 2
+  ! 223609 | General Chemistry-II Enviromental Chemistry Or Methods of Statistics Statistics Practical-II | 100 | 4
+  ! 223610 | General Chemistry-II Enviromental Chemistry Or Methods of Statistics Statistics Practical-II | 50 | 2
+  ! 221109 | English (Compulsory) | 100 | Non-Credit
+### Political Science|y1 total [600, 24] parsed 500 20
+  ! 212009 | Introducing Sociology or Introduction to Social Work or Principles of Economics | 100 | 4
+  ! 212111 | Introducing Sociology or Introduction to Social Work or Principles of Economics | 100 | 4
+  ! 212209 | Introducing Sociology or Introduction to Social Work or Principles of Economics | 100 | 4
+### Political Science|y2 total [600, 24] parsed 700 28
+  ! 221109 | English (Compulsory) | 100 | Non-Credit
+### Psychology|y1 total [700, 28] parsed 400 16
+  !  | Laboratory Note Book - 20 |  | 
+  !  | Conduction - 20 |  | 
+  !  | Report/Script - 35 |  | 
+  !  | Viva - 25 |  | 
+  ! Any Three Subjects from the following
+  ! 212009 | Introducing Sociology or Introduction to Social Work | 100×3 =300 | 4×3 =12
+  ! 212111 | Introducing Sociology or Introduction to Social Work | 100×3 =300 | 4×3 =12
+  ! 211909 | Introduction to Political Theory | 100×3 =300 | 4×3 =12
+  ! 211709 | Introduction to Philosophy Or Principles of Economics | 100×3 =300 | 4×3 =12
+  ! 212209 | Introduction to Philosophy Or Principles of Economics | 100×3 =300 | 4×3 =12
+  ! 213709 | Fundamentals of Mathematics or Introduction to Statistics | 100×3 =300 | 4×3 =12
+  ! 213607 | Fundamentals of Mathematics or Introduction to Statistics | 100×3 =300 | 4×3 =12
+  ! 213105 | Zoology –I Or Introduction to Geography and Environment | 100×3 =300 | 4×3 =12
+  ! 213207 | Zoology –I Or Introduction to Geography and Environment | 100×3 =300 | 4×3 =12
+  ! 215021 | Introduction to Computer | 100×3 =300 | 4×3 =12
+### Psychology|y2 total [700, 28] parsed 400 16
+  !  | Laboratory Note Book - 20 |  | 
+  !  | Conduction - 20 |  | 
+  !  | Report/Script - 35 |  | 
+  !  | Viva - 25 |  | 
+  ! Any three subjects from the following
+  ! 222009 | Sociology of Bangladesh Or Bangladesh Society and Culture | 100×3 =300 | 4×3 =12
+  ! 222115 | Sociology of Bangladesh Or Bangladesh Society and Culture | 100×3 =300 | 4×3 =12
+  ! 221909 | Political Organization and Political System of UK and USA | 100×3 =300 | 4×3 =12
+  ! 221709 | Bangladesh Philosophy Or Bangladesh Economy | 100×3 =300 | 4×3 =12
+  ! 222209 | Bangladesh Philosophy Or Bangladesh Economy | 100×3 =300 | 4×3 =12
+  ! 223707 | Calculus-II Or Methods of Statistics | 100×3 =300 | 4×3 =12
+  ! 223609 | Calculus-II Or Methods of Statistics | 100×3 =300 | 4×3 =12
+  ! 223107 | Zoology-II Or Geomorphology | 100×3 =300 | 4×3 =12
+  ! 223201 | Zoology-II Or Geomorphology | 100×3 =300 | 4×3 =12
+  ! 225021 | Structured Programming Language |  | 
+  ! 221109 | English (Compulsory) | 100 | Non-credit
+### Psychology|y3 total [800, 32] parsed 800 32
+  !  | Laboratory Note Book - 20 |  | 
+  !  | Conduction - 20 |  | 
+  !  | Report/Script - 35 |  | 
+  !  | Viva - 25 |  | 
+### Sanskrit|y1 total [600, 24] parsed 500 20
+  ! 212009 | Introducing Sociology or Introduction to Social Work or Introduction to Political Theory | 100 | 4
+  ! 212111 | Introducing Sociology or Introduction to Social Work or Introduction to Political Theory | 100 | 4
+  ! 211909 | Introducing Sociology or Introduction to Social Work or Introduction to Political Theory | 100 | 4
+### Sanskrit|y2 total [600, 24] parsed 500 20
+  ! 222009 | Sociology of Bangladesh Or Bangladesh Society and Culture | 100 | 4
+  ! 222115 | Sociology of Bangladesh Or Bangladesh Society and Culture | 100 | 4
+  ! 221109 | English (Compulsory) | 100 | Non-credit
+### Social Work|y2 total [600, 24] parsed 500 20
+  ! 222111 | Introduction to Sociology or Bangladesh Economy | 100 | 4
+  ! 222113 | Introduction to Sociology or Bangladesh Economy | 100 | 4
+  ! 221109 | English (Compulsory) | 100 | Non-Credit
+### Social Work|y4 total [1000, 40] parsed 900 36
+  ! 242118 | Field Practicum+Viva-voce | (60+40)=100 | 4
+### Sociology|y1 total [600, 24] parsed 500 20
+  ! 211909 | Introduction to Political Theory or Principles of Economics | 100 | 4
+  ! 212209 | Introduction to Political Theory or Principles of Economics | 100 | 4
+### Sociology|y2 total [600, 24] parsed 600 24
+  ! 221109 | English (Compulsory) | 100 | Non-Credit
+### Soil Science|y2 total [700, 28] parsed 700 28
+  ! 221109 | English (Compulsory) | 100 | Non-Credit
+### Statistic|y2 total [700, 28] parsed 700 28
+  ! 221109 | English (Compulsory) | 100 | Non-credit
+### Statistic|y4 total [1000, 40] parsed 1150 46
+  !  | Optional Papers (Any two) |  | 
+  !  | Optional Practical Papers (Any two) |  | 
+### Zoology|y2 total [700, 28] parsed 550 22
+  !  | Any two of the following: |  | 
+  ! 222807 | General Chemistry-II Environmental Chemistry Or Biochemistry-II Biochemistry Practical –II | 100 | 4
+  ! 222809 | General Chemistry-II Environmental Chemistry Or Biochemistry-II Biochemistry Practical –II | 50 | 2
+  !  | General Chemistry-II Environmental Chemistry Or Biochemistry-II Biochemistry Practical –II | 
+  ! 222909 | General Chemistry-II Environmental Chemistry Or Biochemistry-II Biochemistry Practical –II | 100 | 4
+  ! 222910 | General Chemistry-II Environmental Chemistry Or Biochemistry-II Biochemistry Practical –II | 50 | 2
+  ! 221109 | English (Non-Credit) | 100 | Non-Credit
+### Zoology-1H|y1 total [700, 28] parsed 550 22
+  !  | Any Two of the following : |  | 
+  ! 212807 | Chemistry-I Chemistry Practical-I Or Biochemistry-I Biochemistry-I Practical | 100 | 4
+  ! 212808 | Chemistry-I Chemistry Practical-I Or Biochemistry-I Biochemistry-I Practical | 50 | 2
+  !  | Chemistry-I Chemistry Practical-I Or Biochemistry-I Biochemistry-I Practical |  | 
+  ! 212905 | Chemistry-I Chemistry Practical-I Or Biochemistry-I Biochemistry-I Practical | 100 | 4
+  ! 212906 | Chemistry-I Chemistry Practical-I Or Biochemistry-I Biochemistry-I Practical | 50 | 2

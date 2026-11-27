@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NU CGPA Calculator · All departments · Honours & Masters</title>
+  <meta name="description" content="Free GPA and CGPA calculator for National University Bangladesh students. Pick your department and year, the official courses and credits load for you, add your grades.">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // set the theme before paint so dark mode doesn't flash
+    (function () { try { var t = localStorage.getItem('nu-cgpa-theme'); if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.dataset.theme = 'dark'; } catch (e) {} })();
+  </script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-row">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">NU</span>
+        <div>
+          <h1>CGPA Calculator</h1>
+          <p class="sub">National University, Bangladesh · <span lang="bn">জাতীয় বিশ্ববিদ্যালয়</span></p>
+        </div>
+      </div>
+      <button id="themeBtn" class="icon-btn" type="button" aria-label="Switch dark mode">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card setup" aria-label="Your programme">
+      <div class="seg" role="radiogroup" aria-label="Programme" id="levelSeg"></div>
+      <div class="fields">
+        <label class="field">
+          <span>Department <span lang="bn" class="bn">বিভাগ</span></span>
+          <select id="deptSel"></select>
+        </label>
+        <label class="field" id="sylField">
+          <span>Your session <span lang="bn" class="bn">সেশন</span></span>
+          <select id="sylSel">
+            <option value="2013">2013-14 to 2023-24 (2013-14 syllabus)</option>
+            <option value="2024">2024-25 or later (new syllabus)</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <nav class="tabs" id="yearTabs" aria-label="Year"></nav>
+
+    <section class="card" id="yearCard" aria-live="polite"></section>
+
+    <section class="card result" id="resultCard" aria-label="Result"></section>
+
+    <details class="card extras" id="extras">
+      <summary>Extras <span class="muted">target CGPA, marks entry, grade table</span></summary>
+      <div class="extras-body">
+        <div class="extra">
+          <h3>What GPA do I need?</h3>
+          <p class="muted small">For Honours CGPA. Uses the years you have filled in, and the official credits of the years left.</p>
+          <div class="row-inline">
+            <label class="field small-field"><span>Target CGPA</span><input id="targetIn" inputmode="decimal" placeholder="3.50"></label>
+            <div id="targetOut" class="target-out"></div>
+          </div>
+        </div>
+        <div class="extra">
+          <h3>Enter marks instead of grades</h3>
+          <p class="muted small">Type the marks you got in each paper. The grade is worked out from that paper's full marks (for example 40 out of 50 is 80%, an A+).</p>
+          <label class="switch"><input type="checkbox" id="marksToggle"> <span>Use marks</span></label>
+        </div>
+        <div class="extra">
+          <h3>NU grading scale</h3>
+          <table class="scale" id="scaleTable"></table>
+        </div>
+        <div class="extra">
+          <h3>Start over</h3>
+          <p class="muted small">Clears everything saved for the department and programme you have open now.</p>
+          <button class="btn ghost danger" type="button" id="resetBtn">Clear this department</button>
+        </div>
+      </div>
+    </details>
+
+    <footer class="foot">
+      <p>Course lists come from NU's official syllabus files. Every year is checked against the official total credits. <a href="https://www.nu.ac.bd/syllabus-honours.php" target="_blank" rel="noopener">NU syllabus page</a></p>
+      <p class="muted">Not an official National University tool. Your official marksheet is always final. Everything you type stays in this browser.</p>
+    </footer>
+  </main>
+
+  <div class="sticky" id="sticky" aria-live="polite"></div>
+  <div id="printArea" class="print-only"></div>
+
+  <script src="js/calc.js"></script>
+  <script src="js/syllabus.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "nu-cgpa-calculator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GPA and CGPA calculator for National University Bangladesh Honours and Masters students, all departments",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "build:data": "python3 research/tools/build_data.py",
+    "start": "python3 -m http.server 8080"
+  },
+  "license": "MIT"
+}
