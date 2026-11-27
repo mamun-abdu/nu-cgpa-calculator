@@ -16,3 +16,9 @@ research/**/*.html
 research/new2024/raw/
 research/new2024/txt/
 __pycache__/
+research/prelim/ex/
+research/prelim/pdf/
+research/prelim/txt/
+research/prelim/*.txt
+research/cse/pdf/
+research/pali0910/

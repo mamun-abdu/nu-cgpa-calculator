@@ -1,0 +1,1766 @@
+{
+ "Arts__Arabic": {
+  "rows": [
+   {
+    "code": "411201",
+    "title": "Classical Prose",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411203",
+    "title": "Classical Poetry",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411205",
+    "title": "Communicative Arabic-1",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411207",
+    "title": "Communicative Arabic-2",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411209",
+    "title": "History of Islam ( 570-1258 AD.)",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411211",
+    "title": "Muslim philosophy",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411213",
+    "title": "Arabic Grammar (Sarf)",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411215",
+    "title": "Arabic Grammar (Nahu)",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411216",
+    "title": "Viva-voce",
+    "credits": 4,
+    "cell": "4"
+   }
+  ],
+  "total": 36
+ },
+ "Arts__Bangla": {
+  "rows": [
+   {
+    "code": "411001",
+    "title": "evsjv mvwn‡Z¨i BwZnvm (cÖvPxb I ga¨hyM)",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411003",
+    "title": "evsjv mvwn‡Z¨i BwZnvm (AvaywbK hyM)",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411005",
+    "title": "cÖvPxb I ga¨hy‡Mi mvwnZ¨",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411007",
+    "title": "†jvKmvwnZ¨ZË¡ I †jvKmvwnZ¨",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411009",
+    "title": "AvaywbK mvwnZ¨",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411011",
+    "title": "mvwnZ¨ZË¡, iƒcZË¡, Q›` I AjsKvi",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411013",
+    "title": "aŸwbZË¡, fvlvZË¡ I evsjv e¨vKiY",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411015",
+    "title": "evsjv fvlvi BwZnvm I wjwc",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411016",
+    "title": "†gŠwLK",
+    "credits": 4,
+    "cell": "4"
+   }
+  ],
+  "total": 36
+ },
+ "Arts__English": {
+  "rows": [
+   {
+    "code": "411101",
+    "title": "Language: Grammar, Reading, Writing And",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411103",
+    "title": "Romantic Poetry",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411105",
+    "title": "Drama",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411107",
+    "title": "Introduction To Prose",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411109",
+    "title": "Victorian Literature",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411111",
+    "title": "Novel And Short Story",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411113",
+    "title": "Classics In Translation",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411115",
+    "title": "American Literature",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411116",
+    "title": "Viva And Tutorial",
+    "credits": 4,
+    "cell": "2+2"
+   }
+  ],
+  "total": 36
+ },
+ "Arts__History": {
+  "rows": [
+   {
+    "code": "411501",
+    "title": "History of Bengal 1204-1857",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411503",
+    "title": "History of South Asia 1765-1947",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411505",
+    "title": "History of Europe 1789-1919",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411507",
+    "title": "History of Russia and USA (1776-1917)",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411509",
+    "title": "History of Civilization (Selected topics)",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411511",
+    "title": "Bangladesh: National Culture and Heritage",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411513",
+    "title": "History of the Subaltern and Protest Movements",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411515",
+    "title": "Far East and South-East Asia in Modern Times",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411516",
+    "title": "Tutorial + Viva-voce",
+    "credits": 4,
+    "cell": "4"
+   }
+  ],
+  "total": 36
+ },
+ "Arts__Islamic History & Culture": {
+  "rows": [
+   {
+    "code": "411601",
+    "title": "History of the Muslim Rule in North Africa and Spain (712-",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411603",
+    "title": "Development of Muslim Administration (Prophet (s), Khulafa",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411605",
+    "title": "Muslim Administration in India",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411607",
+    "title": "Development of Muslim Art and Architecture",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411609",
+    "title": "History of Ancient and Medieval Civilizations",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411611",
+    "title": "History of the Middle East (From 1919 AD to Present time)",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411613",
+    "title": "Development of Muslim Historiography",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411615",
+    "title": "History of the Muslims in Bengal (1200-1765)",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411616",
+    "title": "Tutorial + Viva-voce",
+    "credits": 4,
+    "cell": "4"
+   }
+  ],
+  "total": 36
+ },
+ "Arts__Islamic Studies": {
+  "rows": [
+   {
+    "code": "411801",
+    "title": "Study of al-Hadith, Usul al-Hadith and Tarikh al-Hadith",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411803",
+    "title": "Study of al-Tafsir and al-Kalam",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411805",
+    "title": "Study of al-Fiqh, Usul al-Fiqh and Tarikh al-Hadith",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411807",
+    "title": "Sufism and Some Prominent Sufis and their Contribution",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411809",
+    "title": "Muslim Philosophy and Philosophers",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411811",
+    "title": "Muslim`s Contribution to Science and Technology",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411813",
+    "title": "Banking and Insurance in Islam",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411815",
+    "title": "History of The Muslim World",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411816",
+    "title": "Viva-Voce",
+    "credits": 4,
+    "cell": "4"
+   }
+  ],
+  "total": 36
+ },
+ "Arts__Librry and Information Science": {
+  "rows": [
+   {
+    "code": "413801",
+    "title": "History of Books & Libraries",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413803",
+    "title": "Management of Libraries & Archives",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413805",
+    "title": "Information Sources & Services",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413807",
+    "title": "Computer Application in Libraries; Information Science;",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413809",
+    "title": "Organization of Knowledge",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413811",
+    "title": "Organization of Knowledge",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413813",
+    "title": "Research Methodology user studies",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413814",
+    "title": "Organization of Knowledge",
+    "credits": 2,
+    "cell": "2"
+   },
+   {
+    "code": "413816",
+    "title": "Organization of Knowledge",
+    "credits": 2,
+    "cell": "2"
+   },
+   {
+    "code": "413820",
+    "title": "Class Tutorial + Viva-Voce",
+    "credits": 4,
+    "cell": "2+2=4"
+   }
+  ],
+  "total": 36
+ },
+ "Arts__Pali": {
+  "rows": [
+   {
+    "code": "411401",
+    "title": "Pali Canonical Texts : Sutta Pitaka",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411403",
+    "title": "Pali Canonical Text : Vinaya Pitaka",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411405",
+    "title": "Pali Canonical Text : Abhidhamma Pitaka",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411407",
+    "title": "Pali Non-canonical Texts",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411409",
+    "title": "Jataka and Fables",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411411",
+    "title": "History of Pali Language and Literature",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411413",
+    "title": "Buddhist Sanskrit Literature",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411415",
+    "title": "Comparative Philology",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411416",
+    "title": "Tutorial & Viva-Voce",
+    "credits": 4,
+    "cell": "4"
+   }
+  ],
+  "total": 36
+ },
+ "Arts__Philosophy": {
+  "rows": [
+   {
+    "code": "411701",
+    "title": "History of Western Philosophy : Ancient and Medieval",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411703",
+    "title": "History of Western Philosophy : Modern",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411705",
+    "title": "Introduction to Psychology",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411707",
+    "title": "Symbolic Logic",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411709",
+    "title": "Aesthetics",
+    "credits": null,
+    "cell": null
+   },
+   {
+    "code": "411711",
+    "title": "Philosophy of Mind",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411713",
+    "title": "Philosophy of Religion",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411715",
+    "title": "Social Philosophy",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411717",
+    "title": "Philosophy of Education",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411718",
+    "title": "Viva-voce",
+    "credits": 4,
+    "cell": "4"
+   }
+  ],
+  "total": 36
+ },
+ "Arts__Sanskrit": {
+  "rows": [
+   {
+    "code": "411301",
+    "title": "Vedic Literature and Grammar",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411303",
+    "title": "Sanskrit Poetics",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411305",
+    "title": "Sanskrit Drama",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411307",
+    "title": "Linguistics and Sanskrit Philology",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411309",
+    "title": "Sanskrit Grammar",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411311",
+    "title": "Indian Philosophy",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411313",
+    "title": "Sanskrit Ethical Poem",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411315",
+    "title": "Ancient Indian Politics",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411316",
+    "title": "Tutorial+ Viva-Voce",
+    "credits": 4,
+    "cell": "2+2 = 4"
+   }
+  ],
+  "total": 36
+ },
+ "Business_Administration__Accounting": {
+  "rows": [
+   {
+    "code": "412501",
+    "title": "Accounting for Public & NGO",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412503",
+    "title": "Management Accounting",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412505",
+    "title": "Business Finance",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412507",
+    "title": "Business Statistics",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412509",
+    "title": "Mathematics for Business Decision",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412511",
+    "title": "Computer & Information Technology (Accounting)",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412513",
+    "title": "Corporate Law & Practices",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412301",
+    "title": "Principles of Marketing",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412217",
+    "title": "Managerial Economics",
+    "credits": null,
+    "cell": null
+   },
+   {
+    "code": "412514",
+    "title": "Term Paper",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412516",
+    "title": "Viva-voce",
+    "credits": 4,
+    "cell": "4"
+   }
+  ],
+  "total": 40
+ },
+ "Business_Administration__Finance and Banking": {
+  "rows": [
+   {
+    "code": "412401",
+    "title": "Financial Management",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412403",
+    "title": "Business Mathematics",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412405",
+    "title": "Business Statistics",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412407",
+    "title": "Financial Analysis and Control",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412409",
+    "title": "Bank and Insurance Fund Management",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412411",
+    "title": "Organizational Behavior",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412413",
+    "title": "E-Banking & E-Commerce",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412415",
+    "title": "Financial Market and Institutions",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412416",
+    "title": "Term Paper/Presentation",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412418",
+    "title": "Viva-Voce",
+    "credits": 4,
+    "cell": "4"
+   }
+  ],
+  "total": 40
+ },
+ "Business_Administration__Management": {
+  "rows": [
+   {
+    "code": "412601",
+    "title": "Human Resource Management",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412603",
+    "title": "Operations Management",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412605",
+    "title": "Business Statistics (In English)",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412607",
+    "title": "Management Accounting (In English)",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412609",
+    "title": "Entrepreneurship",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412611",
+    "title": "Economics and Economy of Bangladesh",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412613",
+    "title": "Industrial Relations",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412615",
+    "title": "International Trade",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412616",
+    "title": "Term Paper/Presentation",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412618",
+    "title": "Viva-Voce",
+    "credits": 4,
+    "cell": "4"
+   }
+  ],
+  "total": 40
+ },
+ "Business_Administration__Marketing": {
+  "rows": [
+   {
+    "code": "412301",
+    "title": "Principles of Marketing",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412303",
+    "title": "Entrepreneurship Development",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412305",
+    "title": "Integrated Marketing Communication",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412307",
+    "title": "Business Statistics",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412309",
+    "title": "Sales Management",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412311",
+    "title": "Consumer Behavior",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412313",
+    "title": "International Business",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412315",
+    "title": "Marketing Research",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412316",
+    "title": "Term Paper/Presentation",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412318",
+    "title": "Viva-Voce",
+    "credits": 4,
+    "cell": "4"
+   }
+  ],
+  "total": 40
+ },
+ "Science__Biochemistry and Molecular Biology": {
+  "rows": [
+   {
+    "code": "412901",
+    "title": "Enzymes & Bioenergetics",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412903",
+    "title": "Molecular Biology",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412905",
+    "title": "Immunology",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412907",
+    "title": "Microbiology & Industrial Biotechnology",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412909",
+    "title": "Cell Biology",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412911",
+    "title": "Human Nutrition",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412913",
+    "title": "Metabolic Disorder & Clinical Biochemistry",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412914",
+    "title": "Practical + Viva-Voce",
+    "credits": 4,
+    "cell": "4"
+   }
+  ],
+  "total": 32
+ },
+ "Science__Botany": {
+  "rows": [
+   {
+    "code": "413001",
+    "title": "Microbiology and Mycology",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413003",
+    "title": "Plant Pathology, Phycology and Limnology",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413005",
+    "title": "Bryophyta and Pteridophyta, Gymnosperms and",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413007",
+    "title": "Taxonomy of Angiosperms,",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413009",
+    "title": "Plant Ecology, Environment Science,",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413011",
+    "title": "Plant Physiology and Biochemistry",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413013",
+    "title": "Cytology and Cytogenetics, Genetics,",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413014",
+    "title": "Practical:",
+    "credits": 4,
+    "cell": "4"
+   }
+  ],
+  "total": 32
+ },
+ "Science__Chemistry": {
+  "rows": [
+   {
+    "code": "412801",
+    "title": "Physical Chemistry",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412803",
+    "title": "Organic Chemistry",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412805",
+    "title": "Inorganic Chemistry",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412807",
+    "title": "Agricultural Chemistry",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412809",
+    "title": "Nuclear Chemistry",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412811",
+    "title": "Chemical Spectroscopy",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412813",
+    "title": "Coordination and Organometallic Chemistry",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412814",
+    "title": "Practical: (Any 3 Experiments: 30×3=90,",
+    "credits": 4,
+    "cell": "4"
+   }
+  ],
+  "total": 32
+ },
+ "Science__Computer Science": {
+  "rows": [
+   {
+    "code": "410201",
+    "title": "Digital Systems Design",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "410203",
+    "title": "Object Oriented Programming",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "410205",
+    "title": "Computer Organization and Architecture",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "410207",
+    "title": "Microprocessor, Peripheral and Interfacing",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "410209",
+    "title": "Software Engineering",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "410211",
+    "title": "Computer Graphics",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "410213",
+    "title": "Compiler Design",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "410215",
+    "title": "Artificial Intelligence and Expert System",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "410216",
+    "title": "Practical:",
+    "credits": 7,
+    "cell": "7"
+   }
+  ],
+  "total": 39
+ },
+ "Science__Geography and Environment": {
+  "rows": [
+   {
+    "code": "413201",
+    "title": "Development of Geographical Thoughts and",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413203",
+    "title": "Geomorphology",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413205",
+    "title": "Climatology",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413207",
+    "title": "Oceanography",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413209",
+    "title": "Soil and Biogeography",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413211",
+    "title": "Agricultural Geography",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413213",
+    "title": "Disaster Geography",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413214",
+    "title": "Practical and Viva-Voce",
+    "credits": 4,
+    "cell": "4"
+   }
+  ],
+  "total": 32
+ },
+ "Science__Home Economics": {
+  "rows": [
+   {
+    "code": "413501",
+    "title": "Basic Nutrition and Food Security, Safety",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413503",
+    "title": "Small Business Management",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413505",
+    "title": "Textile Manufacturing and Merchandising",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413507",
+    "title": "Applied Nutrition",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413509",
+    "title": "History of Art and Culture of Bangladesh",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413511",
+    "title": "Child Developmental Stages and Guidance",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413513",
+    "title": "Home Economics Education",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413514",
+    "title": "Practical + Viva-voce",
+    "credits": 4,
+    "cell": "4"
+   }
+  ],
+  "total": 32
+ },
+ "Science__Mathematics": {
+  "rows": [
+   {
+    "code": "413701",
+    "title": "Real and Complex Analysis",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413703",
+    "title": "Abstract Algebra",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413705",
+    "title": "Theory of Numbers",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413707",
+    "title": "Partial Differential Equations",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413709",
+    "title": "Hydrodynamics",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413710",
+    "title": "Math Lab",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413711",
+    "title": "Linear Programming",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413713",
+    "title": "Tensor Analysis",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413715",
+    "title": "Mechanics",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413717",
+    "title": "Discrete Mathematics",
+    "credits": 4,
+    "cell": "4"
+   }
+  ],
+  "total": 32
+ },
+ "Science__Physics": {
+  "rows": [
+   {
+    "code": "412701",
+    "title": "Classical Mechanics",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412703",
+    "title": "Quantum Mechanics",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412705",
+    "title": "Solid State Physics",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412707",
+    "title": "Nuclear Physics",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412709",
+    "title": "Electronics",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412711",
+    "title": "Statistical Mechanics",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412713",
+    "title": "Mathematical Physics",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412714",
+    "title": "Practical + Viva-voce",
+    "credits": 4,
+    "cell": "4"
+   }
+  ],
+  "total": 32
+ },
+ "Science__Psychology": {
+  "rows": [
+   {
+    "code": "413401",
+    "title": "History of Psychology",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413403",
+    "title": "Developmental Psychology",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413405",
+    "title": "Abnormal Psychology",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413407",
+    "title": "Educational Psychology",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413409",
+    "title": "Psychological Testing",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413411",
+    "title": "Statistics in Psychology",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413413",
+    "title": "Research Methodology",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413414",
+    "title": "Practical (Experiment + Test) & Viva-Voce",
+    "credits": 4,
+    "cell": "4"
+   }
+  ],
+  "total": 32
+ },
+ "Science__Soil Science": {
+  "rows": [
+   {
+    "code": "413301",
+    "title": "Pedology and Soil Mineralogy",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413303",
+    "title": "Soil Physics and Soil Survey",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413305",
+    "title": "Soil Chemistry and Plant Nutrition",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413307",
+    "title": "Soil Microbiology and Plant Biochemistry",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413309",
+    "title": "Agronomy , Irrigation and Drainage",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413311",
+    "title": "Soil Fertility and Agricultural Statistics",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413313",
+    "title": "Soil Ecology and Environmental Pollution",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413314",
+    "title": "Practical + Viva-Voce",
+    "credits": 4,
+    "cell": "4"
+   }
+  ],
+  "total": 32
+ },
+ "Science__Statistics": {
+  "rows": [
+   {
+    "code": "413601",
+    "title": "Multivariate Analysis",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413603",
+    "title": "",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413605",
+    "title": "",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413607",
+    "title": "",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413609",
+    "title": "",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413611",
+    "title": "",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413613",
+    "title": "Introduction to Computer and SPSS",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413615",
+    "title": "Stochastic Process",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413616",
+    "title": "Practical + Viva-Voce",
+    "credits": 4,
+    "cell": "4"
+   }
+  ],
+  "total": 32
+ },
+ "Science__Zoology": {
+  "rows": [
+   {
+    "code": "413101",
+    "title": "Environmental Biology and Radiation Biology",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413103",
+    "title": "Biostatistics and Research Methodology",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413105",
+    "title": "Microbiology Parasitology and Economic Zoology",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413107",
+    "title": "Genetic Engineering, Biotechnology, Demography and Family",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413109",
+    "title": "Fundamentals of Entomology",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413111",
+    "title": "Fundamentals of Wildlife Biology",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413113",
+    "title": "Fundamentals of Fish and Fisheries",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "413114",
+    "title": "Practical and Laboratory Work with Viva-Voce",
+    "credits": 4,
+    "cell": "4"
+   }
+  ],
+  "total": 32
+ },
+ "Social_Science__Economics": {
+  "rows": [
+   {
+    "code": "412201",
+    "title": "Microeconomics",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412203",
+    "title": "Macroeconomics",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412205",
+    "title": "Basic Mathematics",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412207",
+    "title": "Basic Statistics",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412209",
+    "title": "Economic History of UK, USA, China, Japan",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412211",
+    "title": "Development Economics",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412213",
+    "title": "Industrial Economics",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412215",
+    "title": "Environmental and Resource Economics",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412216",
+    "title": "Viva-Voce",
+    "credits": 4,
+    "cell": "4"
+   }
+  ],
+  "total": 36
+ },
+ "Social_Science__Political Science": {
+  "rows": [
+   {
+    "code": "411901",
+    "title": "Western Political Thought",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411903",
+    "title": "Research Methodology and Statistics",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411905",
+    "title": "Introduction to International Politics",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411907",
+    "title": "Public Administration in Bangladesh",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411909",
+    "title": "Politics and Government in South Asia",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411911",
+    "title": "Bangladesh Constitution and Government",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411913",
+    "title": "Environment: Issues and Problems",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411915",
+    "title": "Public Policy Analysis",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "411916",
+    "title": "Viva-Voce",
+    "credits": 4,
+    "cell": "4"
+   }
+  ],
+  "total": 36
+ },
+ "Social_Science__Social Work": {
+  "rows": [
+   {
+    "code": "412101",
+    "title": "History and Philosophy of Social Work",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412103",
+    "title": "Society and Culture",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412105",
+    "title": "Human Behaviour in Social Environment",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412107",
+    "title": "Human Psychology and Social Work",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412109",
+    "title": "Social Work: Concepts and Methods",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412111",
+    "title": "Social Problem Analysis",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412113",
+    "title": "Social Development: Policy, Planning and Services",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412115",
+    "title": "Social Research and Statistics",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412116",
+    "title": "Field Practicum & Viva-voce",
+    "credits": 4,
+    "cell": "4"
+   }
+  ],
+  "total": 36
+ },
+ "Social_Science__Sociology": {
+  "rows": [
+   {
+    "code": "412001",
+    "title": "Classical Sociological Theory",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412003",
+    "title": "Rural and Urban Sociology",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412005",
+    "title": "Research Methods and Statistics",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412007",
+    "title": "Social Problems",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412009",
+    "title": "Political Sociology",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412011",
+    "title": "Population Studies",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412013",
+    "title": "Social Structure of Bangladesh",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412015",
+    "title": "Sociology of Development",
+    "credits": 4,
+    "cell": "4"
+   },
+   {
+    "code": "412016",
+    "title": "Viva-Voce",
+    "credits": 4,
+    "cell": "4"
+   }
+  ],
+  "total": 36
+ }
+}

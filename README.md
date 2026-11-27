@@ -9,8 +9,9 @@ It grew out of my Statistics-only calculator ([nu-stats-cgpa-calculator](https:/
 ## What it does
 
 - **Honours (4 years), Masters, and Preliminary to Masters.**
-- **Official course lists for 31 Honours departments** on the 2013-14 syllabus (sessions 2013-14 to 2023-24), and 28 Masters departments.
-- **The new syllabus (2024-25 onward)** for the 1st and 2nd year tables that match NU's official totals: 26 departments so far. NU hasn't published 3rd and 4th year yet, so those are manual entry.
+- **Official course lists for 31 Honours departments** on the 2013-14 syllabus (sessions 2013-14 to 2023-24), plus CSE's own 2017-18 syllabus for sessions 2017-18 onward.
+- **The new syllabus (2024-25 onward)** for the 1st and 2nd year tables that match NU's official totals: 31 departments so far. NU hasn't published 3rd and 4th year yet, so those are manual entry.
+- **Masters for 31 departments and Preliminary to Masters for 30**, including the "General or Thesis group" choice where a department has one.
 - **Optional papers and "choose one" allied subjects** work the way the syllabus says. If your year is "any two of these three", you tap your two, and the credits still come out right.
 - **Grades or marks.** Grades are the default, since that's what your marksheet shows. You can turn on marks in Extras. A mark is turned into a grade using that paper's own full marks (so 40 out of 50 counts as 80%, an A+).
 - **Know your GPA but not every grade?** Type the year's GPA in the result table and it still counts toward your CGPA.

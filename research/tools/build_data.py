@@ -348,10 +348,49 @@ M["psychology"] = ([r[x] for x in ["313401","313403","313405","313407"]] + [grou
 k="MSc__Statistic"; r=mr(k)
 M["statistics"] = ([r[x] for x in ["313601","313603","313605","313607"]] + [pick_of(k,["313609","313611","313613","313615","313617"],"Optional papers (any three)",3), r["313618"], r["313620"]], 36, k)
 
-for did, (items, tot, key) in M.items():
-    cr, _, _ = walk_min(items)
+# Science departments whose table lists both a practical route and a thesis route.
+# Each is read from the same file's own text (group rules / "Or" rows) and total-checked.
+k="MSc__Chemistry-MF"; r=mr(k)
+M["chemistry"] = ([group("General or Thesis group (choose one)", 1, [
+    opt("Group A: General group", *[r[x] for x in ["312801","312803","312805","312807","312809","312811","312813"]], r["312814"], r["312816"]),
+    opt("Group B: Thesis group", *[r[x] for x in ["312801","312803","312805","312809","312811"]],
+        group("Sixth theory paper (choose one)", 1, single(r["312807"], r["312813"]),
+              note="Thesis students take 24 theory credits (six papers). Five are compulsory, so the sixth is one of the other two."),
+        r["312818"], r["312816"], r["312820"])],
+    note="From the file's own rules: Group A = 28 theory + 6 practical + 2 viva; Group B (thesis) = 24 theory + 8 thesis + 2 paper viva + 2 thesis defence. Both are 36 credits.")], 36, k)
+k="MSc__Geography and Environment"
+GEOM = [("313201","Hydrology and River Morphology"),("313203","Urban and Regional Planning"),("313205","Disaster Management"),("313207","World Regional Geography"),
+        ("313209","Climate Change-Mitigation and Adaptation"),("313211","Coastal and Marine Studies"),("313213","Medical Geography"),("313215","Transportation Geography"),
+        ("313217","Migration and Refugee Studies"),("313219","Gender, Development and Environment"),("313221","Agriculture Dynamics and Food Security"),
+        ("313223","Geography of Settlement and Housing"),("313225","Rural Development")]
+assert [x[0] for x in GEOM] == [x["code"] for x in mrows(k)][:13]
+M["geography"] = ([group("Theory papers (any seven)", 7, single(*[c(a, b, 100, 4) for a, b in GEOM])),
+    group("General or Thesis group (choose one)", 1, [
+      opt("Group A: General group", c("313228","Practical",100,4), c("313226","Research Project",50,2)),
+      opt("Group B: Thesis group", c("313230","Thesis",100,4), c("313232","Thesis Defense/Thesis Viva",50,2))],
+      note="The file says Group B (thesis) is for selected students with at least 55% in Honours, and the thesis is taken 'in lieu of practical'. Group A takes Practical + Research Project."),
+    c("313234","Viva-Voce",50,2)], 36, k, 900)
+k="MSc__Zoology"
+def ztable(i):  # the Zoology file has one course table per branch (tables 0, 12 and 24)
+    return {x[0]: c(x[0], x[1], None, int(x[-1])) for x in MT[k][i] if len(x) >= 3 and re.fullmatch(r"\d{6}", x[0]) and re.fullmatch(r"\d", x[-1])}
+ZT = {"313103": 0, "313115": 12, "313127": 24}
+def zbranch(label, papers, th, thv, pr, prv):
+    r = ztable(ZT[papers[1]])
+    return opt(label, *[r[x] for x in papers], group("Practical or Thesis group (choose one)", 1, [
+        opt("Group A: Practical", r[pr], c(prv, "Viva-Voce (Field record and practical note book)", None, 2)),
+        opt("Group B: Thesis", c(th, "Thesis", None, 6), r[thv])]))
+M["zoology"] = ([group("Branch (choose one)", 1, [
+    zbranch("Wildlife Biology", ["313101","313103","313105","313107","313109","313111","313113"], "313114","313116","313118","313120"),
+    zbranch("Fisheries", ["313101","313115","313117","313119","313121","313123","313125"], "313122","313124","313126","313128"),
+    zbranch("Entomology", ["313101","313127","313129","313131","313133","313135","313137"], "313130","313132","313134","313136")],
+    note="The file has one table per branch. Each prints Thesis + Viva-Voce 'Or' Practical + Viva-Voce (Practical Group = A, Thesis Group = B); either way the year is 36 credits. The thesis row is printed as 'Thesis/Theory'.")], 36, k)
+
+for did, v in M.items():
+    items, tot, key = v[:3]; tmarks = v[3] if len(v) > 3 else None
+    cr, mk, known = walk_min(items)
     if abs(cr - tot) > 1e-9: errors.append(f"masters {did}: {cr} vs {tot}"); continue
-    out["masters"][did] = {"final": {"source": MZIP, "file": key.split("__")[1] + ".doc", "totalCredits": tot, "totalMarks": None, "items": items}}
+    if tmarks is not None and (not known or mk != tmarks): errors.append(f"masters {did}: marks {mk} vs {tmarks}"); continue
+    out["masters"][did] = {"final": {"source": MZIP, "file": key.split("__")[1] + ".doc", "totalCredits": tot, "totalMarks": tmarks, "items": items}}
 
 # ---------- 2024-25 syllabus (1st and 2nd year only; NU has not published 3rd/4th yet) ----------
 import sys, urllib.parse
@@ -427,6 +466,94 @@ HAND2024 = {
  ('political-science','y2'): ('honours-second-year-2024–2025-Political_Science', [c("8221951","Political and Constitutional Development in British India (1757 to 1947)",100,4), c("8221953","Oriental Political Thought",100,4),
     c("8221955","Geopolitics and Bangladesh",100,4), c("8221957","International Politics",100,4), SOC2N, c("8222259","Bangladesh Economy",100,4)] + COMMON2(c("8221960","Viva-voce (Political Science)",50,2)), (850,34)),
 }
+# ---- added in the "more-departments" pass: tables with "any two/three", Group A/B routes or merged cells ----
+GEO_NOTE24 = "The table says 'Students follow either Group-A or Group-B'. Group A is any two science sets (theory + practical), Group B is any three social-science papers. Both give the 12 allied credits the total needs."
+HAND2024.update({
+ ('chemistry','y1'): ('Chemistry_First_Year_Pub_Date_12112025', [c("212801","Physical Chemistry-I",100,4), c("212803","Fundamentals of Organic Chemistry",100,4),
+    c("212805","Fundamentals of Inorganic Chemistry",100,4),
+    c("212806","Chemistry Practical (Part A: Qualitative Inorganic Analysis; Part B: Inorganic Purification & Preparations, Elementary Crystal Chemistry)",100,4,
+      creditNote="One course code with two printed parts of 50 marks / 2 credits each."),
+    c("213709","Foundations of Mathematics",100,4), c("213711","Calculus-I",50,2),
+    c("212707","Physics-I (Mechanics, Properties of Matter, Waves and Optics)",100,4), c("212709","Physics-II (Heat, Thermodynamics and Radiation)",50,2)] + COMMON1, (900,36)),
+ ('chemistry','y2'): ('Second-Year-Syllabus_Chemistry_Session-2024–2025', [c("8222851","Physical Chemistry-II",100,4), c("8222853","Organic Chemistry",100,4),
+    c("8222855","Chemistry of the Representative Elements & Its Applications",100,4), c("8222856","Quantitative Inorganic Analysis (Practical)",100,4),
+    c("8223757","Calculus II and Ordinary Differential Equations",100,4), c("8223758","Math Lab (Mathematica)",50,2),
+    c("8222757","Physics-III (Electricity and Modern Physics)",100,4), c("8222758","Physics-IV (Physics Practical)",50,2)]
+    + COMMON2(c("8222858","Viva-Voce (Chemistry)",50,2)), (None,38),
+    "Credits match the official 38. The table's Total row says 900 marks, but its own rows add up to 950 (the Mathematics and Physics 2nd-year tables with the same layout say 950), so no marks total is shown."),
+ ('mathematics','y1'): ('Mathematics_Frist_Year_Pub_Date_12112025', [c("213701","Fundamentals of Mathematics",100,4), c("213703","Fundamentals of Calculus",100,4),
+    c("213705","Linear Algebra and Analytic Geometry",100,4), c("213706","Math Lab-Practical I (Mathematica)",100,4),
+    sets("Allied subjects (any two sets)", 2,
+      ("Physics", c("212707","Physics-I (Mechanics, Properties of Matter, Waves and Optics)",100,4), c("212709","Physics-II (Heat, Thermodynamics and Radiation)",50,2)),
+      ("Statistics", c("213607","Fundamentals of Statistics",100,4), c("213610","Lab-1: Fundamentals of Statistics",50,2)),
+      ("Economics", c("212209","Principles of Economics",100,4), c("212211","Bangladesh Agricultural Economics",50,2)),
+      ("Chemistry", c("212807","Chemistry-I",100,4), c("212808","Chemistry-I Practical",50,2)))] + COMMON1, (900,36)),
+ ('mathematics','y2'): ('Second-Year-Syllabus_Mathematics_Session-2024–2025', [c("8223751","Advanced Calculus",100,4), c("8223753","Ordinary Differential Equations",100,4),
+    c("8223755","Programming Fundamentals (FORTRAN)",100,4), c("8223756","Math Lab-Practical II (Mathematica and FORTRAN)",100,4),
+    sets("Allied subjects (any two sets)", 2,
+      ("Physics", c("8222757","Physics-III (Electricity and Modern Physics)",100,4), c("8222758","Physics-IV (Physics Practical)",50,2)),
+      ("Statistics", c("8223659","Methods of Statistics",100,4), c("8223660","Lab: Methods of Statistics",50,2)),
+      ("Economics", c("8222259","Bangladesh Economy",100,4), c("8222267","Mathematical Economics",50,2)),
+      ("Chemistry", c("8222859","General Chemistry-II",100,4), c("8222861","Environmental Chemistry",50,2)))]
+    + COMMON2(c("8223760","Viva-Voce (Mathematics)",50,2)), (950,38)),
+ ('psychology','y1'): ('Psychology_First_Year_Pub_Date_12112025', [c("213401","Introduction to Psychology",100,4), c("213403","Experimental Psychology",100,4),
+    c("213405","Statistics in Psychology I",100,4), c("213406","Practical: Introduction to Psychology",100,4)] + COMMON1 + [
+    group("Allied subjects (any three)", 3, [
+      opt("Sociology or Social Work", group("Choose one", 1, single(c("212009","Introducing Sociology",100,4), c("212109","Introduction to Social Work",100,4)))),
+      opt("Introduction to Political Science", c("211909","Introduction to Political Science",100,4)),
+      opt("Introduction to Philosophy", c("211709","Introduction to Philosophy",100,4)),
+      opt("Introduction to Geography and Environment", c("213207","Introduction to Geography and Environment",100,4)),
+      opt("Zoology-I", c("213107","Zoology-I",100,4))],
+      note="The table prints one merged cell (100 x 3 marks, 3 x 4 credits) beside these papers, so each is 100 marks and 4 credits.")], (900,36)),
+ ('psychology','y2'): ('Second-Year-Syllabus_Psychology_Session-2024–2025', [c("8223451","Child and Adolescent Psychology",100,4), c("8223453","Psychological Test and Measurement",100,4),
+    c("8223455","Social Psychology",100,4), c("8223456","Practical: Experimentation",100,4),
+    c("8221171","Functional English",100,4), c("8226601","Applied Information and Communication Technology (Applied ICT)",75,3), c("8226602","Practical: Applied ICT",25,1),
+    group("Allied subjects (any three)", 3, [
+      opt("Sociology of Bangladesh or Bangladesh Society and Culture", group("Choose one", 1, single(c("8222059","Sociology of Bangladesh",100,4), c("8222165","Bangladesh Society and Culture",100,4)))),
+      opt("Political Organization and Political System of UK and USA", c("8221959","Political Organization and Political System of UK and USA",100,4)),
+      opt("Bangladesh Philosophy", c("8221759","Bangladesh Philosophy",100,4)),
+      opt("Geography of Landforms", c("8223257","Geography of Landforms",100,4)),
+      opt("Chordates, Evolutionary and Applied Zoology", c("8223157","Chordates, Evolutionary and Applied Zoology",100,4))],
+      note="The table prints one merged cell (100 x 3 marks, 3 x 4 credits) beside these papers, so each is 100 marks and 4 credits."),
+    c("8223460","Viva Voce (Psychology)",50,2)], (950,38)),
+ ('geography','y1'): ('Geography_and_Environment_First_Year_Pub_Date_12112025', [c("213201","Introduction to Geography and Environment",100,4),
+    c("213203","Introduction to Physical Geography and Environment",100,4), c("213205","Introduction to Human Geography and Environment",100,4),
+    c("213206","Practical-I",100,4)] + COMMON1 + [
+    group("Allied subjects: choose a route", 1, [
+      opt("Group A: any two science sets", sets("Group A (any two)", 2,
+          ("Chemistry", c("212807","Chemistry-I",100,4), c("212808","Chemistry-I Practical",50,2)),
+          ("Mathematics", c("213709","Foundations of Mathematics",100,4), c("213711","Calculus-I",50,2)),
+          ("Botany", c("213007","Botany-I",100,4), c("213008","Botany Practical-I",50,2)),
+          ("Zoology", c("213107","Zoology-I",100,4), c("213108","Zoology Practical-I",50,2)),
+          ("Statistics", c("213607","Fundamentals of Statistics",100,4), c("213610","Lab-I: Fundamentals of Statistics",50,2)))),
+      opt("Group B: any three social-science papers", group("Group B (any three)", 3, single(
+          c("212009","Introducing Sociology",100,4), c("212109","Introduction to Social Work",100,4), c("211909","Introduction to Political Science",100,4),
+          c("213407","Basic Psychology",100,4), c("212209","Principles of Economics",100,4))))], note=GEO_NOTE24)], (900,36)),
+ ('geography','y2'): ('bachelor-of-science-honours-second-year-2024–2025-geography-and-environment', [c("8223251","Geomorphology",100,4), c("8223253","Climatology",100,4),
+    c("8223255","Economic Geography",100,4), c("8223256","Practical-II",100,4),
+    c("8221171","Functional English",100,4), c("8226601","Applied Information and Communication Technology (Applied ICT)",75,3), c("8226602","Practical: Applied ICT",25,1),
+    c("8223258","Viva-voce (Geography and Environment)",50,2),
+    group("Allied subjects: choose a route", 1, [
+      opt("Group A: any two science sets", sets("Group A (any two)", 2,
+          ("Chemistry", c("8222859","General Chemistry-II",100,4), c("8222861","Environmental Chemistry",50,2)),
+          ("Mathematics", c("8223757","Calculus-II and Differential Equations",100,4), c("8223758","Math Lab (Mathematica)",50,2)),
+          ("Botany", c("8223057","Botany-II",100,4), c("8223058","Botany Practical-II",50,2)),
+          ("Zoology", c("8223157","Zoology-II",100,4), c("8223158","Zoology Practical-II",50,2)),
+          ("Statistics", c("8223659","Methods of Statistics",100,4), c("8223660","Statistics Practical-II",50,2)))),
+      opt("Group B: three social-science papers", group("Choose one", 1, single(c("8222059","Sociology of Bangladesh",100,4), c("8222165","Bangladesh Society and Culture",100,4))),
+          c("8221959","Political Organization and The Political System of UK and USA",100,4), c("8222259","Bangladesh Economy",100,4))], note=GEO_NOTE24)], (950,38)),
+ ('social-work','y1'): ('Social_Work_First_Year_Pub_Date_12112025', [c("212101","Induction of Social Work",100,4), c("212103","Bangladesh Studies: Society, Governance and Politics",100,4),
+    c("212105","History and Philosophy of Social Welfare",100,4), c("212107","Social Problem Analysis and Interventions",100,4),
+    SOC1N(c("213407","Basic Psychology",100,4), c("212009","Introducing Sociology",100,4)),
+    c("219903","Information and Communication Technology (ICT)",75,3), c("219904","Lab-Information and Communication Technology (ICT)",25,1),
+    c("219901","History of Bangladesh: Language, Culture and Identity",100,4)], (700,28)),
+ ('social-work','y2'): ('bachelor-of-social-sciences-honours-second-year-2024–2025-social-work', [c("8222151","Mental Health and Psychiatric Social Work",100,4),
+    c("8222153","Social Policy Analysis and Planning",100,4), c("8222155","Gender Studies and Social Development",100,4), c("8222157","Green Social Work and Climate Justice",100,4),
+    c("8221061","History of Bangla Language and Functional Bangla (বাংলা ভাষার ইতিহাস ও ব্যবহারিক বাংলা)",100,4),
+    SOC1N(c("8222269","Fundamentals of Economics",100,4), c("8221969","Fundamentals of Political Science",100,4)),
+    c("8226601","Applied Information and Communication Technology (Applied ICT)",75,3), c("8226602","Practical: Applied ICT",25,1),
+    c("8221171","Functional English",100,4), c("8221064","Viva-voce (Social Work)",50,2)], (850,34)),
+})
 out["honours2024"] = {}
 for (did, y), fname in FILE2024.items():
     v = N[fname]
@@ -447,11 +574,135 @@ for (did, y), fname in FILE2024.items():
     if cr != tot[1] or mk != tot[0]: errors.append(f'2024 {did} {y}: {mk}/{cr} vs {tot}'); continue
     out["honours2024"].setdefault(did, {})[y] = {"source": link_for(fname), "file": os.path.basename(link_for(fname)).replace('%E2%80%93','–'), "totalCredits": tot[1], "totalMarks": tot[0], "items": items}
 
-for (did, y), (fname, items, tot) in HAND2024.items():
+for (did, y), v in HAND2024.items():
+    fname, items, tot = v[:3]; note = v[3] if len(v) > 3 else None
     cr, mk, known = walk_min(items)
-    if cr != tot[1] or mk != tot[0] or tot != tuple(N[fname]['total']): errors.append(f'2024 hand {did} {y}: {mk}/{cr} vs {tot} / pdf {N[fname]["total"]}'); continue
+    if tot[0] is None:  # marks total printed wrong in the PDF: credits must still match the PDF's Total row
+        if cr != tot[1] or tot[1] != N[fname]['total'][1] or not note: errors.append(f'2024 hand {did} {y}: {cr} vs {tot} / pdf {N[fname]["total"]}'); continue
+    elif cr != tot[1] or mk != tot[0] or tot != tuple(N[fname]['total']): errors.append(f'2024 hand {did} {y}: {mk}/{cr} vs {tot} / pdf {N[fname]["total"]}'); continue
     out["honours2024"].setdefault(did, {})[y] = {"source": link_for(fname), "file": os.path.basename(link_for(fname)).replace('%E2%80%93','–'), "totalCredits": tot[1], "totalMarks": tot[0], "items": items}
+    if note: out["honours2024"][did][y]["note"] = note
 
+# ---------- Preliminary to Masters (syllabus effective from session 2016-17) ----------
+# Rows (code, credits) come from research/prelim/parsed.json (parse_prelim.py reads each PDF's course table).
+# Titles that the PDF splits over two lines, and the Bangla department's titles (printed in the Bijoy font with
+# an English line under each), are written out below from the same table.
+PZIP = "https://www.nu.ac.bd/uploads/2018/01/Preliminary-to-Masters-Syllabus-2016-2017-20-04-16.zip"
+PP = json.load(open(ROOT + '/research/prelim/parsed.json'))
+PFILE = {"arabic": "Arts__Arabic", "bangla": "Arts__Bangla", "english": "Arts__English", "history": "Arts__History", "ihc": "Arts__Islamic History & Culture",
+  "islamic-studies": "Arts__Islamic Studies", "lis": "Arts__Librry and Information Science", "pali": "Arts__Pali", "philosophy": "Arts__Philosophy",
+  "sanskrit": "Arts__Sanskrit", "accounting": "Business_Administration__Accounting", "finance": "Business_Administration__Finance and Banking",
+  "management": "Business_Administration__Management", "marketing": "Business_Administration__Marketing",
+  "biochemistry": "Science__Biochemistry and Molecular Biology", "botany": "Science__Botany", "chemistry": "Science__Chemistry",
+  "cse": "Science__Computer Science", "geography": "Science__Geography and Environment", "home-economics": "Science__Home Economics",
+  "mathematics": "Science__Mathematics", "physics": "Science__Physics", "psychology": "Science__Psychology", "soil-science": "Science__Soil Science",
+  "statistics": "Science__Statistics", "zoology": "Science__Zoology", "economics": "Social_Science__Economics",
+  "political-science": "Social_Science__Political Science", "social-work": "Social_Science__Social Work", "sociology": "Social_Science__Sociology"}
+PTITLE = {
+  "411001": "History of Bengali Literature (Ancient & Medieval Era)", "411003": "History of Bengali Literature (Modern Era)",
+  "411005": "Ancient & Medieval Literature", "411007": "Bengali Folk Literature & Theory", "411009": "Modern Literature",
+  "411011": "Literary Theory, Morphology, Poetical Metre and Adornments", "411013": "Phonetics, Linguistics and Bengali Grammar",
+  "411015": "History of Bengali Language and Script/Epigraphs", "411016": "Viva-Voce",
+  "411101": "Language: Grammar, Reading, Writing and Comprehension", "411116": "Viva and Tutorial",
+  "411507": "History of Russia and USA (1776-1917) (Selected topics)",
+  "411601": "History of the Muslim Rule in North Africa and Spain (712-1492)",
+  "411603": "Development of Muslim Administration (Prophet (s), Khulafa i Rashidun, Umayyad and Abbasids)",
+  "411605": "Muslim Administration in India (Sultanat and Mugal)", "411613": "Development of Muslim Historiography (Arab Khilafat and India)",
+  "413807": "Computer Application in Libraries; Information Science; Documentation and Information Retrieval",
+  "413809": "Organization of Knowledge (Classification-theory)", "413811": "Organization of Knowledge (Cataloguing-theory)",
+  "413814": "Organization of Knowledge (Classification-Practical)", "413816": "Organization of Knowledge (Cataloguing-Practical)",
+  "413005": "Bryophyta and Pteridophyta, Gymnosperms and Palaeobotany and Palynology",
+  "413007": "Taxonomy of Angiosperms, Economic Botany, Plant Anatomy, Embryology of Angiosperms",
+  "413009": "Plant Ecology, Environment Science, Soil and Plant Nutrition",
+  "413013": "Cytology and Cytogenetics, Genetics, Plant Breeding and Evolution", "413014": "Practical (with Viva-Voce)",
+  "412814": "Practical (any 3 experiments, lab note book + viva-voce)",
+  "410216": "Practical (seven labs of 1 credit each)",
+  "413201": "Development of Geographical Thoughts and Concepts",
+  "413603": "Methods of Statistics-II", "413605": "Sampling Technique", "413607": "Design of Experiments", "413609": "Regression Analysis", "413611": "Research Methodology",
+  "413107": "Genetic Engineering, Biotechnology, Demography and Family Planning",
+  "412209": "Economic History of UK, USA, China, Japan and Russia",
+}
+PNOTE = {"410216": "One 7-credit practical code: Digital System, OOP, Microprocessor, Software Engineering, Computer Graphics, Compiler and AI labs (1 credit each)."}
+def prow(code, r):
+    x = c(code, PTITLE.get(code) or r["title"], None, int(r["credits"]) if r["credits"] == int(r["credits"]) else r["credits"])
+    if code in PNOTE: x["creditNote"] = PNOTE[code]
+    return x
+PGROUP = {  # rows that the table prints as "A or B" / "any two" / "any one"
+  "philosophy": [("411707", "411709", "Symbolic Logic or Aesthetics (choose one)", 1)],
+  "accounting": [("412301", "412217", "Principles of Marketing or Managerial Economics (choose one)", 1)],
+  "mathematics": [("413711", "413717", "Optional courses (any two)", 2)],
+  "statistics": [("413613", "413615", "Optional papers (any one)", 1)],
+}
+PGNOTE = {"accounting": "The table says students who did not study Economics or Marketing at degree level take one of these; those who studied Economics take Marketing, and those who studied Marketing take Economics."}
+out["prelim"] = {}
+for did, key in PFILE.items():
+    rows = PP[key]["rows"]; tot = PP[key]["total"]; items = []; i = 0
+    spans = {a: (b, t, n) for a, b, t, n in PGROUP.get(did, [])}
+    codes = [r["code"] for r in rows]
+    while i < len(rows):
+        r = rows[i]
+        if r["code"] in spans:
+            b, t, n = spans[r["code"]]; j = codes.index(b)
+            opts = [c(x["code"], PTITLE.get(x["code"]) or x["title"], None, 4) for x in rows[i:j + 1]]
+            if any(x["credits"] not in (None, 4) for x in rows[i:j + 1]): errors.append(f"prelim {did}: group credits"); break
+            items.append(group(t, n, single(*opts), note=PGNOTE.get(did))); i = j + 1; continue
+        if r["credits"] is None: errors.append(f"prelim {did}: no credits for {r['code']}"); break
+        items.append(prow(r["code"], r)); i += 1
+    cr, mk, known = walk_min(items)
+    if cr != tot: errors.append(f"prelim {did}: {cr} vs {tot}"); continue
+    out["prelim"][did] = {"prelim": {"source": PZIP, "file": key.split("__")[1].replace("Librry", "Library") + ".pdf", "totalCredits": tot, "totalMarks": None, "items": items}}
+
+# ---------- CSE Honours, 2017-18 syllabus (semester based, credit hours only) ----------
+CZIP = "https://www.nu.ac.bd/uploads/2018/Computer%20Science%20and%20Engineering,%20CSE%20(Hon's)%20Syllabus%202017-2018.zip"
+C17 = {}
+C17["y1"] = [cs("510201","Structured Programming Language",3,1), cs("510202","Structured Programming Language Lab",1.5,1), cs("510203","Electrical and Electronic Circuit",3,1),
+  cs("510204","Electrical and Electronic Circuit Lab",1.5,1), cs("510205","Calculus",3,1), cs("510207","Physics",3,1), cs("510209","English",3,1),
+  cs("510221","Digital Systems Design",3,2), cs("510222","Digital Systems Lab",1.5,2), cs("510223","Discrete Mathematics",3,2), cs("510225","Linear Algebra",3,2),
+  cs("510227","Statistics and Probability",3,2), cs("510229","History of the Emergence of Independent Bangladesh",3,2)]
+C17["y2"] = [cs("520201","Data Structure",3,3), cs("520202","Data Structure Lab",1.5,3), cs("520203","Object Oriented Programming",3,3), cs("520204","Object Oriented Programming Lab",1.5,3),
+  cs("520205","Computer Architecture",3,3), cs("520207","Ordinary Differential Equation",3,3), cs("520209","Fundamental of Business Studies",3,3),
+  cs("520221","Database Management System",3,4), cs("520222","Database Management System Lab",1.5,4), cs("520223","Microprocessor and Assembly Language",3,4),
+  cs("520224","Microprocessor and Assembly Language Lab",1.5,4), cs("520225","Design and Analysis of Algorithms",3,4), cs("520226","Design and Analysis of Algorithms Lab",1.5,4),
+  cs("520227","Numerical Analysis",3,4)]
+C17["y3"] = [cs("530201","Peripheral and Interfacing",3,5), cs("530202","Peripheral and Interfacing Lab",1.5,5), cs("530203","Data and Telecommunications",3,5),
+  cs("530204","Data and Telecommunications Lab",1.5,5), cs("530205","Operating System",3,5), cs("530206","Operating System Lab",1.5,5), cs("530207","Economics",3,5),
+  cs("530219","Software Engineering",3,6), cs("530220","Software Engineering Lab",1.5,6), cs("530221","Computer Networking",3,6), cs("530222","Computer Networking Lab",1.5,6),
+  cs("530223","Embedded System Programming",3,6), cs("530224","Embedded System Programming Lab",1.5,6), cs("530225","Theory of Computation",3,6)]
+C17OPT = [("540223","Simulation and Modeling"),("540225","Parallel and Distributed Systems"),("540227","Digital Signal Processing"),("540229","Digital Image Processing"),
+  ("540231","Multimedia"),("540233","Pattern Recognition"),("540235","Design and Analysis of VLSI Systems"),("540237","Micro-controller and Embedded System"),
+  ("540239","Cyber Law and Computer Forensic"),("540241","Natural Language Processing"),("540243","System Analysis and Design"),("540245","Optical Fiber Communication"),
+  ("540247","Human Computer Interaction"),("540249","Graph Theory")]
+C17LAB = [("540224","Simulation and Modeling Lab"),("540226","Parallel and Distributed Systems Lab"),("540228","Digital Signal Processing Lab"),("540230","Digital Image Processing Lab"),
+  ("540232","Multimedia Lab"),("245034","Pattern Recognition Lab"),("540236","Design and Testing of VLSI Systems Lab"),("540238","Micro-controller and Embedded System Lab"),
+  ("540240","Cyber Law and Computer Forensics Lab"),("540242","Natural Language Processing Lab"),("540244","System Analysis and Design Lab"),("540246","Optical Fiber Communication Lab"),
+  ("540248","Human Computer Interaction Lab"),("540250","Graph Theory Lab")]
+C17["y4"] = [cs("540201","Artificial Intelligence",3,7), cs("540202","Artificial Intelligence Lab",1.5,7), cs("540203","Compiler Design and Construction",3,7), cs("540204","Compiler Design Lab",1.5,7),
+  cs("540205","Computer Graphics",3,7), cs("540206","Computer Graphics Lab",1.5,7), cs("540207","E-Commerce and Web Engineering",3,7), cs("540208","E-Commerce and Web Engineering Lab",1.5,7),
+  cs("540219","Network and Information Security",3,8), cs("540220","Network and Information Security Lab",1.5,8), cs("540221","Information System Management",3,8),
+  cs("540222","Project/Industry Attachment",6,8),
+  group("Semester 8 optional course (any one)",1,single(*[cs(a,b,3,8) for a,b in C17OPT])),
+  group("Semester 8 optional lab (any one)",1,single(*[cs(a,b,1.5,8) for a,b in C17LAB]),
+        note="Printed as 'any one'. The Pattern Recognition Lab code is printed as 245034, unlike the other 5402xx lab codes; it is kept as printed.")]
+C17TOT = {"y1": (18.0, 16.5), "y2": (18.0, 16.5), "y3": (16.5, 16.5), "y4": (18.0, 18.0)}  # the PDFs' "Total Credits in ... Semester" rows
+C17FILE = {"y1": "1st", "y2": "2nd", "y3": "3rd", "y4": "4th"}
+out["honours2017"] = {"cse": {}}
+for y, items in C17.items():
+    def sem_sum(items):
+        acc = {}
+        for it in items:
+            if "group" in it:
+                for k2, v2 in sem_sum(it["options"][0]["items"]).items(): acc[k2] = acc.get(k2, 0) + v2 * it["pick"]
+            else: acc[it["semester"]] = acc.get(it["semester"], 0) + it["credits"]
+        return acc
+    ss = sem_sum(items); want = C17TOT[y]; got = tuple(ss[k] for k in sorted(ss))
+    cr, _, _ = walk_min(items)
+    if got != want or abs(cr - sum(want)) > 1e-9: errors.append(f"cse 2017 {y}: {got} vs {want}"); continue
+    out["honours2017"]["cse"][y] = {"source": CZIP, "file": f"Computer Science and Engineering {C17FILE[y]} Year_Pub_Date_15092019.pdf", "totalCredits": sum(want), "totalMarks": None, "items": items,
+        "note": "CSE 2017-18 syllabus (effective from session 2017-18). Credit hours only."}
+
+CSE_NEWER = "NU published a newer CSE syllabus effective from session 2017-18. If your session is 2017-18 or later, pick the '2017-18 to 2023-24 (CSE)' syllabus above."
+for y in out["honours"].get("cse", {}).values():
+    y["note"] = (y["note"] + " " if y.get("note") else "") + CSE_NEWER
 # cosmetic: one spelling per shared course code (official tables spell a few slightly differently)
 NAME_FIX = {"211501": "History of the Emergence of Independent Bangladesh", "221109": "English (Compulsory)",
             "312720": "Practical (three experiments, lab note book, viva on experiments)"}

@@ -3921,6 +3921,74 @@
    38.0
   ]
  },
+ "Social_Work_First_Year_Pub_Date_12112025": {
+  "items": [
+   {
+    "code": "212101",
+    "name": "Induction of Social Work",
+    "marks": 100,
+    "credits": 4.0
+   },
+   {
+    "code": "212103",
+    "name": "Bangladesh Studies: Society, Governance and Politics",
+    "marks": 100,
+    "credits": 4.0
+   },
+   {
+    "code": "212105",
+    "name": "History and Philosophy of Social Welfare",
+    "marks": 100,
+    "credits": 4.0
+   },
+   {
+    "code": "212107",
+    "name": "Social Problem Analysis and Interventions",
+    "marks": 100,
+    "credits": 4.0
+   },
+   {
+    "code": "213407",
+    "name": "Basic Psychology or",
+    "marks": 100,
+    "credits": 4.0
+   },
+   {
+    "code": "212009",
+    "name": "Introducing Sociology",
+    "marks": null,
+    "credits": null
+   },
+   {
+    "code": "219903",
+    "name": "Information and Communication Technology (ICT)",
+    "marks": 75,
+    "credits": 3.0
+   },
+   {
+    "code": "219904",
+    "name": "Lab-Information and Communication Technology (ICT)",
+    "marks": 25,
+    "credits": 1.0
+   },
+   {
+    "code": "219901",
+    "name": "History of Bangladesh: Language, Culture and Identity (evsjv‡`‡ki BwZnvm: fvlv, ms¯‹…wZ I cwiPq)",
+    "marks": 100,
+    "credits": 4.0
+   }
+  ],
+  "total": [
+   700,
+   28
+  ],
+  "flags": [],
+  "ok": false,
+  "sum": [
+   700,
+   28.0
+  ]
+ },
  "Soil_Science_First_Year_Pub_Date_12112025": {
   "items": [
    {

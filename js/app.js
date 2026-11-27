@@ -38,12 +38,20 @@
   function officialYear(lv, dept, syl, y) {
     if (!dept) return null;
     if (lv === 'honours') {
-      var src = syl === '2024' ? (S.honours2024 || {}) : S.honours;
+      var src = syl === '2024' ? (S.honours2024 || {}) : syl === '2017' ? (S.honours2017 || {}) : S.honours;
       return (src[dept] && src[dept][y]) || null;
     }
     if (lv === 'masters') return (S.masters[dept] && S.masters[dept].final) || null;
+    if (lv === 'prelim') return (S.prelim && S.prelim[dept] && S.prelim[dept].prelim) || null;
     return null;
   }
+  // Session choices. Only CSE has a syllabus between 2013-14 and 2024-25 (its 2017-18 syllabus).
+  function hasSyl2017(dept) { return !!(S.honours2017 && S.honours2017[dept]); }
+  function sylOptions(dept) {
+    if (hasSyl2017(dept)) return [['2013', '2013-14 to 2016-17 (2013-14 syllabus)'], ['2017', '2017-18 to 2023-24 (CSE 2017-18 syllabus)'], ['2024', '2024-25 or later (new syllabus)']];
+    return [['2013', '2013-14 to 2023-24 (2013-14 syllabus)'], ['2024', '2024-25 or later (new syllabus)']];
+  }
+  function sylLabel(syl) { return syl === '2024' ? 'new syllabus (2024-25 on)' : syl === '2017' ? 'CSE 2017-18 syllabus' : '2013-14 syllabus'; }
   function hasAnyOfficial(lv, dept, syl) {
     var ys = LEVELS.filter(function (l) { return l.id === lv; })[0].years;
     return ys.some(function (y) { return !!officialYear(lv, dept, syl, y[0]); });
@@ -79,6 +87,7 @@
 
   /* ---------- setup controls ---------- */
   function renderSetup() {
+    if (state.syl === '2017' && !hasSyl2017(state.dept)) state.syl = '2013';
     $('levelSeg').innerHTML = LEVELS.map(function (l) {
       return '<button type="button" role="radio" data-level="' + l.id + '" aria-checked="' + (l.id === state.level) + '">' + l.label + '</button>';
     }).join('');
@@ -91,6 +100,7 @@
       }).join('') + '</optgroup>';
     });
     $('deptSel').innerHTML = html;
+    $('sylSel').innerHTML = sylOptions(state.dept).map(function (o) { return '<option value="' + o[0] + '">' + esc(o[1]) + '</option>'; }).join('');
     $('sylSel').value = state.syl;
     $('sylField').style.display = state.level === 'honours' ? '' : 'none';
     $('marksToggle').checked = !!state.useMarks;
@@ -166,7 +176,7 @@
     var d = deptInfo(state.dept), lv = level(), yl = lv.years.filter(function (y) { return y[0] === state.year; })[0];
     var off = officialYear(state.level, state.dept, state.syl, state.year), st = yearStore(state.year);
     var head = '<div class="card-head"><div><h2>' + esc(yl[1]) + '</h2><div class="muted small">' + esc(d.name) +
-      (state.level === 'honours' ? ' · ' + (state.syl === '2024' ? 'new syllabus (2024-25 on)' : '2013-14 syllabus') : '') + '</div></div>' +
+      (state.level === 'honours' ? ' · ' + sylLabel(state.syl) : '') + '</div></div>' +
       (off ? '<span class="pill">Official courses</span>' : '<span class="pill manual">Manual entry</span>') + '</div>';
     var body = '';
     if (off) {
@@ -176,7 +186,7 @@
       body += renderItems(off.items, 'g', st);
     } else {
       var why;
-      if (state.level === 'prelim') why = 'NU has not published a Preliminary to Masters course list we could check, so add your own courses and credits from your marksheet or syllabus.';
+      if (state.level === 'prelim') why = 'NU\'s Preliminary to Masters syllabus (2016-17) has no course list for this department, so add your own courses and credits from your marksheet.';
       else if (state.level === 'masters') why = 'We could not confirm an official Masters course list for this department from NU\'s files, so add your courses and credits yourself.';
       else if (state.syl === '2024') why = 'NU has not published this year of the new syllabus yet, or we have not checked it. Add your courses and credits from your marksheet.';
       else why = 'We could not confirm the official course list for this year from NU\'s files, so add your courses and credits yourself.';
@@ -255,7 +265,7 @@
   /* ---------- print ---------- */
   function buildPrint() {
     var d = deptInfo(state.dept), lv = level(), ov = overall();
-    var h = '<h1>' + esc(d.name) + ' · ' + esc(lv.label) + '</h1><div>National University, Bangladesh' + (state.level === 'honours' ? ' · ' + (state.syl === '2024' ? 'new syllabus (2024-25 on)' : '2013-14 syllabus') : '') + ' · printed ' + new Date().toLocaleDateString('en-GB') + '</div>';
+    var h = '<h1>' + esc(d.name) + ' · ' + esc(lv.label) + '</h1><div>National University, Bangladesh' + (state.level === 'honours' ? ' · ' + sylLabel(state.syl) : '') + ' · printed ' + new Date().toLocaleDateString('en-GB') + '</div>';
     h += '<div class="p-sum">CGPA ' + fmt(ov.cgpa) + (ov.letter ? ' (' + ov.letter + ')' : '') + ' · ' + (ov.credits || 0) + ' credits counted</div>';
     lv.years.forEach(function (y) {
       var r = yearResult(y[0]); if (r.gpa === null) return;

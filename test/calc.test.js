@@ -84,7 +84,7 @@ test('parseNum understands Bangla digits and comma decimals', () => {
 
 function walk(items, fn) { for (const it of items) { if (it.group) it.options.forEach(o => walk(o.items, fn)); else fn(it); } }
 function everyYear(fn) {
-  for (const lv of ['honours', 'honours2024', 'masters']) for (const d of Object.keys(S[lv])) for (const y of Object.keys(S[lv][d])) fn(lv, d, y, S[lv][d][y]);
+  for (const lv of ['honours', 'honours2024', 'honours2017', 'masters', 'prelim']) for (const d of Object.keys(S[lv])) for (const y of Object.keys(S[lv][d])) fn(lv, d, y, S[lv][d][y]);
 }
 
 test('every year adds up to the official total credits whatever options you choose', () => {
@@ -162,6 +162,6 @@ test('2024-25 Statistics matches the official new-syllabus tables (36 + 38 credi
 
 test('every department has a name and faculty, and data only uses known department ids', () => {
   const ids = new Set(S.departments.map(d => d.id));
-  for (const lv of ['honours', 'honours2024', 'masters']) for (const d of Object.keys(S[lv])) assert.ok(ids.has(d), d);
+  for (const lv of ['honours', 'honours2024', 'honours2017', 'masters', 'prelim']) for (const d of Object.keys(S[lv])) assert.ok(ids.has(d), d);
   for (const d of S.departments) assert.ok(['BA', 'BSS', 'BSc', 'BBA'].includes(d.faculty));
 });
