@@ -1,5 +1,6 @@
+import os as _os; ROOT = _os.path.abspath(_os.path.join(_os.path.dirname(__file__), '..', '..'))
 import json, re
-d=json.load(open('/workspace/nu-cgpa/research/hons1314/tables.json'))
+d=json.load(open(ROOT + '/research/hons1314/tables.json'))
 res={}; flagged=[]
 for k in sorted(d):
   for y in sorted(d[k]):
@@ -20,5 +21,5 @@ for k in sorted(d):
     ok = not issues and total and len(total)==2 and total==[sm,sc]
     res[f'{k}|{y}']={'courses':courses,'total':total,'issues':issues,'ok':bool(ok)}
     if not ok: flagged.append(k+' '+y)
-json.dump(res,open('/workspace/nu-cgpa/research/hons1314/parsed.json','w'),ensure_ascii=False,indent=1)
+json.dump(res,open(ROOT + '/research/hons1314/parsed.json','w'),ensure_ascii=False,indent=1)
 print(len(res),'ok',sum(v['ok'] for v in res.values())); print('\n'.join(flagged))

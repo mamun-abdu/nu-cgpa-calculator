@@ -14,3 +14,5 @@ research/**/*.zip
 research/**/*.pdf
 research/**/*.html
 research/new2024/raw/
+research/new2024/txt/
+__pycache__/

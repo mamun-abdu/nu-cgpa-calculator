@@ -84,7 +84,7 @@ test('parseNum understands Bangla digits and comma decimals', () => {
 
 function walk(items, fn) { for (const it of items) { if (it.group) it.options.forEach(o => walk(o.items, fn)); else fn(it); } }
 function everyYear(fn) {
-  for (const lv of ['honours', 'masters']) for (const d of Object.keys(S[lv])) for (const y of Object.keys(S[lv][d])) fn(lv, d, y, S[lv][d][y]);
+  for (const lv of ['honours', 'honours2024', 'masters']) for (const d of Object.keys(S[lv])) for (const y of Object.keys(S[lv][d])) fn(lv, d, y, S[lv][d][y]);
 }
 
 test('every year adds up to the official total credits whatever options you choose', () => {
@@ -117,7 +117,7 @@ test('course records are well formed and every year points at an nu.ac.bd source
   everyYear((lv, d, y, yr) => {
     assert.match(yr.source, /^https:\/\/www\.nu\.ac\.bd\//);
     walk(yr.items, c => {
-      assert.match(c.code, /^\d{6}$/, `${d} ${y} ${c.code}`);
+      assert.match(c.code, /^\d{6,7}$/, `${d} ${y} ${c.code}`);
       assert.ok(c.name && c.name.length > 2);
       assert.ok(c.nonCredit ? c.credits === 0 : c.credits > 0);
     });
@@ -148,4 +148,20 @@ test('toggleOption keeps exactly N picks and drops the oldest', () => {
   assert.deepEqual(C.toggleOption(g, 'g0', { g0: [1, 2] }, 0), [2, 0]);
   assert.deepEqual(C.toggleOption(g, 'g0', { g0: [1, 2] }, 1), [1, 2]);
   assert.deepEqual(C.toggleOption({ pick: 1, options: [{}, {}] }, 'g0', {}, 1), [1]);
+});
+
+test('2024-25 Statistics matches the official new-syllabus tables (36 + 38 credits)', () => {
+  const y1 = C.resolveCourses(S.honours2024.statistics.y1.items, {});
+  assert.deepEqual(y1.map(c => c.code), ['213601', '213603', '213605', '213606', '213608', '213709', '213711', '212209', '212211', '219901', '219903', '219904']);
+  assert.equal(S.honours2024.statistics.y1.totalCredits, 36);
+  const y2 = C.resolveCourses(S.honours2024.statistics.y2.items, {});
+  assert.equal(S.honours2024.statistics.y2.totalCredits, 38);
+  assert.ok(y2.some(c => c.code === '8221171' && c.credits === 4)); // Functional English counts now
+  assert.equal(S.honours2024.statistics.y3, undefined); // not published by NU yet
+});
+
+test('every department has a name and faculty, and data only uses known department ids', () => {
+  const ids = new Set(S.departments.map(d => d.id));
+  for (const lv of ['honours', 'honours2024', 'masters']) for (const d of Object.keys(S[lv])) assert.ok(ids.has(d), d);
+  for (const d of S.departments) assert.ok(['BA', 'BSS', 'BSc', 'BBA'].includes(d.faculty));
 });

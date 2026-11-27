@@ -2,8 +2,9 @@
 Simple rows are taken straight from the parsed .doc tables (parsed.json).
 Rows with merged cells ("or" choices, "any two" groups) are written out by hand below,
 and every year is checked against the official 'Total =' row before it is accepted."""
-import json, re, sys
-P = json.load(open('/workspace/nu-cgpa/research/hons1314/parsed.json'))
+import os as _os; ROOT = _os.path.abspath(_os.path.join(_os.path.dirname(__file__), '..', '..'))
+import json, re, sys, os
+P = json.load(open(ROOT + '/research/hons1314/parsed.json'))
 
 def c(code, name, marks, credits, **kw):
     d = {"code": code, "name": name, "marks": marks, "credits": credits}; d.update(kw); return d
@@ -281,7 +282,7 @@ for did, name, fac, files in DEPTS:
     out["honours"][did] = years
 
 # ---------- Masters (Final), 2013-14 syllabus, credits only ----------
-MT = json.load(open('/workspace/nu-cgpa/research/masters/tables.json'))
+MT = json.load(open(ROOT + '/research/masters/tables.json'))
 MZIP = "https://www.nu.ac.bd/uploads/2018/01/2-Masters-Final-2013-14pub_date_14122015.zip"
 def mrows(key):
     rows = []
@@ -352,6 +353,60 @@ for did, (items, tot, key) in M.items():
     if abs(cr - tot) > 1e-9: errors.append(f"masters {did}: {cr} vs {tot}"); continue
     out["masters"][did] = {"final": {"source": MZIP, "file": key.split("__")[1] + ".doc", "totalCredits": tot, "totalMarks": None, "items": items}}
 
+# ---------- 2024-25 syllabus (1st and 2nd year only; NU has not published 3rd/4th yet) ----------
+import sys, urllib.parse
+sys.path.insert(0, ROOT + '/research/tools')
+from clean2024 import clean
+N = json.load(open(ROOT + '/research/new2024/parsed.json'))
+LINKS = [l.strip() for l in open(ROOT + '/research/new2024/links.txt') if l.strip()]
+def link_for(fname):
+    for l in LINKS:
+        if os.path.basename(l).rsplit('.', 1)[0] == fname: return 'https://www.nu.ac.bd/' + urllib.parse.quote(l)
+    raise SystemExit('no link for ' + fname)
+FILE2024 = {
+ ('accounting','y1'):'Accounting_First_Year_Pub_Date_12112025', ('anthropology','y1'):'Anthropology_First_Year_Pub_Date_12112025',
+ ('arabic','y1'):'Arabic_First_Year_Pub_Date_12112025', ('biochemistry','y1'):'Biochemistry_and_Molecular_Biology_First_Year_Pub_Date_12112025',
+ ('botany','y1'):'Botany_First_Year_Pub_Date_12112025', ('economics','y1'):'Economics_First_Year_Pub_Date_12112025',
+ ('finance','y1'):'Finance_and_Banking_First_Year_Pub_Date_12112025', ('history','y1'):'History_First_Year_Pub_Date_12112025',
+ ('home-economics','y1'):'Home_Economics_First_Year_Pub_Date_12112025', ('lis','y1'):'Library_Science_First_Year_Pub_Date_12112025',
+ ('management','y1'):'Management_First_Year_Pub_Date_12112025', ('marketing','y1'):'Marketing_First_Year_Pub_Date_12112025',
+ ('soil-science','y1'):'Soil_Science_First_Year_Pub_Date_12112025', ('statistics','y1'):'Statistics_First_Year_Pub_Date_12112025',
+ ('zoology','y1'):'Zoology_First_Year_Pub_Date_12112025',
+ ('accounting','y2'):'Second-Year-Syllabus_Accounting_Session-2024–2025', ('bangla','y2'):'Second-Year-Syllabus_Bangla_Session-2024–2025',
+ ('biochemistry','y2'):'Second-Year-Syllabus_Biochemistry_Session-2024–2025', ('economics','y2'):'Second-Year-Syllabus_Economics_Session-2024–2025',
+ ('english','y2'):'Second-Year-Syllabus_English_Session-2024–2025', ('finance','y2'):'Second-Year-Syllabus_Finance-and-Banking_Session-2024–2025',
+ ('history','y2'):'Second-Year-Syllabus_History_Session-2024–2025', ('management','y2'):'Second-Year-Syllabus_Management_Session-2024–2025',
+ ('marketing','y2'):'Second-Year-Syllabus_Marketing_Session-2024–2025', ('philosophy','y2'):'Second-Year-Syllabus_Philosophy_Session-2024–2025',
+ ('soil-science','y2'):'Second-Year-Syllabus_Soil_Science_Session-2024–2025', ('statistics','y2'):'Second-Year-Syllabus_Statistics_Session-2024–2025',
+ ('zoology','y2'):'Second-Year-Syllabus_Zoology_Session-2024–2025', ('ihc','y2'):'honours-second-year-2024–2025-Islamic-History-and-Culture',
+}
+# names that the PDF layout splits across lines; fixed from the same table / detailed syllabus
+NAME2024 = {"219901": "History of Bangladesh: Language, Culture and Identity", "219903": "Information and Communication Technology",
+  "219904": "Lab: Information and Communication Technology", "8221171": "Functional English",
+  "8226601": "Applied Information and Communication Technology (Applied ICT)", "8226602": "Practical: Applied ICT",
+  "8223655": "Mathematical Methods", "8223656": "Lab-3: Numerical Analysis, Probability Distribution, and Sampling Technique",
+  "8222263@statistics": "Bangladesh Economy", "8221557": "History of Europe, 1453-1815", "8221565": "Bangla Language and Literature",
+  "8222651": "Principles of Accounting", "212807": "Chemistry-I", "212808": "Chemistry-I Practical"}
+out["honours2024"] = {}
+for (did, y), fname in FILE2024.items():
+    v = N[fname]
+    if not v.get('ok'): errors.append(f'2024 {did} {y}: parser did not accept {fname}'); continue
+    items = []
+    for x in v['items']:
+        def nm(code, name):
+            return NAME2024.get(f'{code}@{did}') or NAME2024.get(code) or clean(name)
+        if 'choice' in x:
+            items.append(group("Choose one", 1, single(*[c(o['code'], nm(o['code'], o['name']), x['marks'], int(x['credits']) if x['credits'] == int(x['credits']) else x['credits']) for o in x['choice']])))
+        else:
+            cr = x['credits']; cr = int(cr) if cr == int(cr) else cr
+            items.append(c(x['code'], nm(x['code'], x['name']), x['marks'], cr))
+    if (did, y) == ('bangla', 'y2'):
+        items = [it for it in items if it.get('code') != '8222159'] 
+        items.insert(4, group("Allied paper (choose one)", 1, single(c("8222059", "Sociology of Bangladesh", 100, 4), c("8222159", "Social Work Practice", 100, 4))))
+    tot = v['total']; cr, mk, known = walk_min(items)
+    if cr != tot[1] or mk != tot[0]: errors.append(f'2024 {did} {y}: {mk}/{cr} vs {tot}'); continue
+    out["honours2024"].setdefault(did, {})[y] = {"source": link_for(fname), "file": os.path.basename(link_for(fname)).replace('%E2%80%93','–'), "totalCredits": tot[1], "totalMarks": tot[0], "items": items}
+
 # cosmetic: one spelling per shared course code (official tables spell a few slightly differently)
 NAME_FIX = {"211501": "History of the Emergence of Independent Bangladesh", "221109": "English (Compulsory)",
             "312720": "Practical (three experiments, lab note book, viva on experiments)"}
@@ -369,7 +424,7 @@ if errors:
 js = "/* Generated by research/tools/build_data.py from NU's official syllabus files. Do not edit by hand. */\n"
 js += "(function (root) {\n  var SYLLABUS = " + json.dumps({"departments": meta, **out}, ensure_ascii=False, separators=(",",":")) + ";\n"
 js += "  if (typeof module !== 'undefined' && module.exports) module.exports = SYLLABUS; else root.NU_SYLLABUS = SYLLABUS;\n})(this);\n"
-import os; os.makedirs('/workspace/nu-cgpa/js', exist_ok=True)
-open('/workspace/nu-cgpa/js/syllabus.js','w').write(js)
+import os; os.makedirs(ROOT + '/js', exist_ok=True)
+open(ROOT + '/js/syllabus.js','w').write(js)
 print("honours years:", sum(len(v) for v in out["honours"].values()), "masters:", len(out["masters"]))
 print({d: sorted(v) for d, v in out["honours"].items() if len(v) < 4})

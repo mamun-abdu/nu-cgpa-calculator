@@ -255,7 +255,7 @@
   /* ---------- print ---------- */
   function buildPrint() {
     var d = deptInfo(state.dept), lv = level(), ov = overall();
-    var h = '<h1>' + esc(d.name) + ' · ' + esc(lv.label) + '</h1><div>National University, Bangladesh' + (state.level === 'honours' ? ' · ' + (state.syl === '2024' ? 'new syllabus (2024-25 on)' : '2013-14 syllabus') : '') + ' · printed ' + new Date().toLocaleDateString() + '</div>';
+    var h = '<h1>' + esc(d.name) + ' · ' + esc(lv.label) + '</h1><div>National University, Bangladesh' + (state.level === 'honours' ? ' · ' + (state.syl === '2024' ? 'new syllabus (2024-25 on)' : '2013-14 syllabus') : '') + ' · printed ' + new Date().toLocaleDateString('en-GB') + '</div>';
     h += '<div class="p-sum">CGPA ' + fmt(ov.cgpa) + (ov.letter ? ' (' + ov.letter + ')' : '') + ' · ' + (ov.credits || 0) + ' credits counted</div>';
     lv.years.forEach(function (y) {
       var r = yearResult(y[0]); if (r.gpa === null) return;
