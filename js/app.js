@@ -1,4 +1,4 @@
-/* NU CGPA Calculator — Main UI Controller (vanilla ES5/ES6, zero external deps, strict CSP safe) */
+/* NU CGPA Calculator v3.0.0 — Guided Mobile-First PWA Controller */
 (function () {
   'use strict';
 
@@ -6,9 +6,10 @@
   var C = window.NUCalc;
   if (!S || !C) return;
 
-  var STORAGE_KEY = 'nu-cgpa-v2';
+  var STORAGE_KEY = 'nu-cgpa-v3';
   var THEME_KEY = 'nu-cgpa-theme';
-  var RING_CIRC = 2 * Math.PI * 19.5; // ~122.52
+  var RING_CIRC = 2 * Math.PI * 26; // ~163.36
+  var deferredPrompt = null;
 
   var FACULTY_NAMES = {
     BSc: 'Science (B.Sc.)',
@@ -18,14 +19,14 @@
   };
 
   var HONOURS_YEARS = [
-    { id: 'y1', label: '1st Year', short: '1st Yr', defaultCr: 28 },
-    { id: 'y2', label: '2nd Year', short: '2nd Yr', defaultCr: 28 },
-    { id: 'y3', label: '3rd Year', short: '3rd Yr', defaultCr: 32 },
-    { id: 'y4', label: '4th Year', short: '4th Yr', defaultCr: 40 }
+    { id: 'y1', label: '1st Year', defaultCr: 28 },
+    { id: 'y2', label: '2nd Year', defaultCr: 28 },
+    { id: 'y3', label: '3rd Year', defaultCr: 32 },
+    { id: 'y4', label: '4th Year', defaultCr: 40 }
   ];
 
   var SINGLE_YEARS = [
-    { id: 'final', label: 'Courses', short: 'Courses', defaultCr: 36 }
+    { id: 'final', label: 'Final Year', defaultCr: 36 }
   ];
 
   var TARGET_PRESETS = [
@@ -39,17 +40,14 @@
 
   function defaultState() {
     return {
-      dept: 'statistics',       // dept id, '__quick__', or '__custom__'
-      session: 'honours:2013',  // 'honours:2013' | 'honours:2024' | 'honours:2017' | 'masters:final' | 'prelim:final'
-      tab: 'y1',                // 'y1'..'y4' | 'final' | 'overview'
-      inputMode: 'grade',       // 'grade' | 'marks'
+      programme: 'honours',   // 'honours' | 'masters' | 'prelim' | 'custom'
+      dept: 'statistics',     // official dept id or '__custom__'
+      session: '2023-24',     // real NU session string e.g. '2024-25'
+      nav: 'year',            // 'year' | 'cumulative' | 'target' | 'scale'
+      activeYear: 'y1',       // 'y1'..'y4' | 'final'
+      inputMode: 'grade',     // 'grade' | 'marks'
+      knowYearlyGpa: false,   // Cumulative toggle: true = fast yearly GPA input, false = from courses
       customTarget: '3.50',
-      quick: {
-        y1: { gpa: '', credits: '28' },
-        y2: { gpa: '', credits: '28' },
-        y3: { gpa: '', credits: '32' },
-        y4: { gpa: '', credits: '40' }
-      },
       plans: {}
     };
   }
@@ -57,24 +55,16 @@
   function loadState() {
     var base = defaultState();
     try {
-      var raw = localStorage.getItem(STORAGE_KEY);
-      var parsed = C.safeJsonParse(raw);
+      var parsed = C.safeJsonParse(localStorage.getItem(STORAGE_KEY));
       if (parsed) {
+        if (['honours', 'masters', 'prelim', 'custom'].indexOf(parsed.programme) >= 0) base.programme = parsed.programme;
         if (typeof parsed.dept === 'string') base.dept = parsed.dept;
         if (typeof parsed.session === 'string') base.session = parsed.session;
-        if (typeof parsed.tab === 'string') base.tab = parsed.tab;
+        if (['year', 'cumulative', 'target', 'scale'].indexOf(parsed.nav) >= 0) base.nav = parsed.nav;
+        if (typeof parsed.activeYear === 'string') base.activeYear = parsed.activeYear;
         if (parsed.inputMode === 'marks' || parsed.inputMode === 'grade') base.inputMode = parsed.inputMode;
+        if (typeof parsed.knowYearlyGpa === 'boolean') base.knowYearlyGpa = parsed.knowYearlyGpa;
         if (typeof parsed.customTarget === 'string') base.customTarget = parsed.customTarget;
-        if (parsed.quick && typeof parsed.quick === 'object') {
-          HONOURS_YEARS.forEach(function (y) {
-            if (parsed.quick[y.id]) {
-              base.quick[y.id] = {
-                gpa: String(parsed.quick[y.id].gpa || ''),
-                credits: String(parsed.quick[y.id].credits || y.defaultCr)
-              };
-            }
-          });
-        }
         if (parsed.plans && typeof parsed.plans === 'object') base.plans = parsed.plans;
       }
     } catch (e) {}
@@ -96,7 +86,6 @@
         if (v == null || v === false) return;
         if (k === 'className') node.className = v;
         else if (k === 'text') node.textContent = v;
-        else if (k === 'dataset') Object.keys(v).forEach(function (dk) { node.dataset[dk] = v[dk]; });
         else if (k.indexOf('on') === 0 && typeof v === 'function') node.addEventListener(k.slice(2).toLowerCase(), v);
         else if (v === true) node.setAttribute(k, '');
         else node.setAttribute(k, String(v));
@@ -111,46 +100,40 @@
     return node;
   }
 
-  function clearNode(node) {
-    while (node.firstChild) node.removeChild(node.firstChild);
-  }
+  function clearNode(node) { while (node.firstChild) node.removeChild(node.firstChild); }
 
-  /* ---------- Session & Syllabus helpers ---------- */
-  function parseSession() {
-    var parts = String(state.session || 'honours:2013').split(':');
-    return { level: parts[0] || 'honours', syl: parts[1] || '2013' };
+  /* ---------- Syllabus Resolution ---------- */
+  function resolvedSyl() {
+    return C.resolveSyllabusForSession(state.programme, state.dept, state.session);
   }
 
   function currentYears() {
-    if (state.dept === '__quick__' || state.dept === '__custom__') return HONOURS_YEARS;
-    var ps = parseSession();
-    return ps.level === 'honours' ? HONOURS_YEARS : SINGLE_YEARS;
+    var r = resolvedSyl();
+    return (r.level === 'honours' || r.level === 'custom') ? HONOURS_YEARS : SINGLE_YEARS;
   }
 
   function deptInfo(id) {
-    for (var i = 0; i < S.departments.length; i++) {
-      if (S.departments[i].id === id) return S.departments[i];
-    }
+    for (var i = 0; i < S.departments.length; i++) if (S.departments[i].id === id) return S.departments[i];
     return null;
   }
 
-  function officialYear(dept, sessionStr, yId) {
-    if (!dept || dept === '__quick__' || dept === '__custom__') return null;
-    var parts = String(sessionStr || 'honours:2013').split(':');
-    var lv = parts[0], syl = parts[1];
-    if (lv === 'honours') {
-      var src = syl === '2024' ? (S.honours2024 || {})
-              : syl === '2017' ? (S.honours2017 || {})
+  function officialYear(yId) {
+    if (state.dept === '__custom__' || state.programme === 'custom') return null;
+    var r = resolvedSyl();
+    if (r.level === 'honours') {
+      var src = r.syl === '2024' ? (S.honours2024 || {})
+              : r.syl === '2017' ? (S.honours2017 || {})
               : (S.honours || {});
-      return (src[dept] && src[dept][yId]) || null;
+      return (src[state.dept] && src[state.dept][yId]) || null;
     }
-    if (lv === 'masters') return (S.masters && S.masters[dept] && S.masters[dept].final) || null;
-    if (lv === 'prelim') return (S.prelim && S.prelim[dept] && S.prelim[dept].final) || null;
+    if (r.level === 'masters') return (S.masters && S.masters[state.dept] && S.masters[state.dept].final) || null;
+    if (r.level === 'prelim') return (S.prelim && S.prelim[state.dept] && S.prelim[state.dept].final) || null;
     return null;
   }
 
   function planKey() {
-    return state.dept + '|' + state.session;
+    var r = resolvedSyl();
+    return state.dept + '|' + r.level + ':' + r.syl;
   }
 
   function yearStore(yId) {
@@ -166,58 +149,47 @@
 
   /* ---------- Calculations ---------- */
   function computeYearResult(yMeta) {
-    if (state.dept === '__quick__') {
-      var q = state.quick[yMeta.id] || { gpa: '', credits: String(yMeta.defaultCr) };
-      var g = C.parseNum(q.gpa);
-      var cr = C.parseNum(q.credits);
-      var valid = !isNaN(g) && g >= 0 && g <= 4 && !isNaN(cr) && cr > 0;
-      return {
-        id: yMeta.id,
-        label: yMeta.label,
-        gpa: valid ? C.round2(g) : null,
-        credits: valid ? cr : 0,
-        points: valid ? g * cr : 0,
-        total: !isNaN(cr) && cr > 0 ? cr : yMeta.defaultCr,
-        graded: valid ? 1 : 0,
-        failed: 0,
-        source: valid ? 'quick' : null,
-        official: null
-      };
+    var off = officialYear(yMeta.id);
+    var st = yearStore(yMeta.id);
+    var defaultCr = off ? off.totalCredits : (C.parseNum(st.typedCr) > 0 ? C.parseNum(st.typedCr) : yMeta.defaultCr);
+
+    // If user explicitly chose "Yes, enter yearly GPAs" in Cumulative view, prioritize typed GPA when present
+    if (state.knowYearlyGpa && st.typedGpa) {
+      var yg = C.parseNum(st.typedGpa);
+      if (!isNaN(yg) && yg >= 0 && yg <= 4 && defaultCr > 0) {
+        return {
+          id: yMeta.id, label: yMeta.label, gpa: C.round2(yg), credits: defaultCr,
+          points: yg * defaultCr, total: defaultCr, graded: 1, failed: 0, source: 'typed', official: off
+        };
+      }
     }
 
-    var off = officialYear(state.dept, state.session, yMeta.id);
-    var st = yearStore(yMeta.id);
     var entries = [];
-    var totalCr = null;
-
     if (off) {
       C.resolveCourses(off.items, st.sel).forEach(function (c) {
         if (!c.nonCredit) entries.push({ credits: c.credits, letter: st.g[c.code] || '' });
       });
-      totalCr = off.totalCredits;
     } else {
       st.custom.forEach(function (r) {
         var cr = C.parseNum(r.credits);
         if (cr > 0) entries.push({ credits: cr, letter: r.letter || '' });
       });
-      var sumCustom = entries.reduce(function (s, e) { return s + e.credits; }, 0);
-      totalCr = sumCustom > 0 ? sumCustom : (C.parseNum(st.typedCr) > 0 ? C.parseNum(st.typedCr) : yMeta.defaultCr);
     }
 
     var r = C.computeGPA(entries);
+    var customSum = entries.reduce(function (s, e) { return s + e.credits; }, 0);
     r.id = yMeta.id;
     r.label = yMeta.label;
-    r.total = totalCr;
+    r.total = off ? off.totalCredits : (customSum > 0 ? customSum : defaultCr);
     r.official = off;
     r.source = r.graded > 0 ? 'courses' : null;
 
     if (!r.graded && st.typedGpa) {
       var tg = C.parseNum(st.typedGpa);
-      var tcr = off ? off.totalCredits : (C.parseNum(st.typedCr) > 0 ? C.parseNum(st.typedCr) : totalCr);
-      if (!isNaN(tg) && tg >= 0 && tg <= 4 && tcr > 0) {
+      if (!isNaN(tg) && tg >= 0 && tg <= 4 && r.total > 0) {
         r.gpa = C.round2(tg);
-        r.credits = tcr;
-        r.points = tg * tcr;
+        r.credits = r.total;
+        r.points = tg * r.total;
         r.source = 'typed';
       }
     }
@@ -231,7 +203,6 @@
       return { credits: r.credits, points: r.points, failed: r.failed };
     }));
     var totalProgramCredits = results.reduce(function (s, r) { return s + (r.total || 0); }, 0);
-    var remainingCredits = Math.max(0, totalProgramCredits - cg.credits);
     return {
       years: results,
       cgpa: cg.cgpa,
@@ -239,395 +210,229 @@
       points: cg.points,
       failed: cg.failed,
       totalCredits: totalProgramCredits,
-      remainingCredits: remainingCredits
+      remainingCredits: Math.max(0, totalProgramCredits - cg.credits)
     };
   }
 
-  /* ---------- Controls Population ---------- */
-  function populateDeptSelect() {
-    var sel = $('dept-select');
-    clearNode(sel);
-
-    var modeGroup = el('optgroup', { label: 'Any Department Modes' }, [
-      el('option', { value: '__quick__', text: 'Quick Year-by-Year GPA (Any Department)' }),
-      el('option', { value: '__custom__', text: 'Custom Courses (Any Department)' })
-    ]);
-    sel.appendChild(modeGroup);
-
-    var byFac = { BSc: [], BA: [], BSS: [], BBA: [] };
-    S.departments.forEach(function (d) {
-      (byFac[d.faculty] || (byFac[d.faculty] = [])).push(d);
+  /* ---------- Controls ---------- */
+  function populateSelectors() {
+    // Programme pills
+    document.querySelectorAll('#prog-pills .prog-pill').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', String(btn.dataset.prog === state.programme));
     });
 
+    // Departments
+    var dSel = $('dept-select');
+    clearNode(dSel);
+    dSel.appendChild(el('option', { value: '__custom__', text: 'Custom Department (Manual Courses)' }));
+    var byFac = { BSc: [], BA: [], BSS: [], BBA: [] };
+    S.departments.forEach(function (d) { (byFac[d.faculty] || (byFac[d.faculty] = [])).push(d); });
     ['BSc', 'BA', 'BSS', 'BBA'].forEach(function (fk) {
       if (!byFac[fk] || !byFac[fk].length) return;
       var grp = el('optgroup', { label: FACULTY_NAMES[fk] || fk });
       byFac[fk].slice().sort(function (a, b) { return a.name.localeCompare(b.name); }).forEach(function (d) {
         grp.appendChild(el('option', { value: d.id, text: d.name }));
       });
-      sel.appendChild(grp);
+      dSel.appendChild(grp);
     });
+    if (state.programme === 'custom') dSel.value = '__custom__';
+    else dSel.value = state.dept;
 
-    sel.value = state.dept;
-  }
-
-  function populateSessionSelect() {
-    var field = $('session-field');
-    var sel = $('session-select');
-    clearNode(sel);
-
-    if (state.dept === '__quick__') {
-      field.style.opacity = '0.55';
-      sel.disabled = true;
-      sel.appendChild(el('option', { value: 'honours:2013', text: 'All Sessions · Weighted 4-Year CGPA' }));
-      return;
-    }
-
-    field.style.opacity = '1';
-    sel.disabled = false;
-
-    var opts = [
-      { value: 'honours:2013', text: 'Honours · 2013–14 to 2023–24 (Old Syllabus)' },
-      { value: 'honours:2024', text: 'Honours · 2024–25+ (New Syllabus)' }
-    ];
-    if (state.dept === 'cse') {
-      opts.splice(1, 0, { value: 'honours:2017', text: 'Honours · 2017–18+ (CSE Syllabus)' });
-    }
-    if (state.dept !== '__custom__') {
-      opts.push({ value: 'masters:final', text: 'Masters (Final Year)' });
-      opts.push({ value: 'prelim:final', text: 'Preliminary to Masters' });
-    }
-
-    opts.forEach(function (o) {
-      sel.appendChild(el('option', { value: o.value, text: o.text }));
+    // Sessions
+    var sSel = $('session-select');
+    clearNode(sSel);
+    C.NU_SESSIONS.forEach(function (ses) {
+      var tag = parseInt(ses.slice(0, 4), 10) >= 2024 ? ' (New Syllabus)' : '';
+      sSel.appendChild(el('option', { value: ses, text: 'Session ' + ses + tag }));
     });
+    sSel.value = state.session;
+    $('session-field').style.opacity = state.programme === 'honours' ? '1' : '0.6';
+    sSel.disabled = state.programme !== 'honours';
 
-    var validVals = opts.map(function (o) { return o.value; });
-    if (validVals.indexOf(state.session) < 0) state.session = 'honours:2013';
-    sel.value = state.session;
+    // Update active syllabus badge in top appbar
+    $('syl-pill').textContent = resolvedSyl().badge;
   }
 
-  function ensureValidTab() {
-    if (state.dept === '__quick__') {
-      if (state.tab !== 'quick' && state.tab !== 'overview') state.tab = 'quick';
-      return;
-    }
-    var valid = currentYears().map(function (y) { return y.id; }).concat(['overview']);
-    if (valid.indexOf(state.tab) < 0) state.tab = valid[0];
+  function ensureValidYear() {
+    var ys = currentYears().map(function (y) { return y.id; });
+    if (ys.indexOf(state.activeYear) < 0) state.activeYear = ys[0];
   }
 
-  /* ---------- Summary Bar & Tabs ---------- */
-  function renderSummary(ov) {
-    var cgpaEl = $('sum-cgpa');
-    var letterEl = $('sum-letter');
-    var classEl = $('sum-class');
-    var metaEl = $('sum-meta');
-    var ringFill = $('ring-fill');
-    var ringPct = $('ring-pct');
+  /* ---------- Hero & Nav ---------- */
+  function renderHero(ov) {
+    var activeYr = null;
+    for (var i = 0; i < ov.years.length; i++) if (ov.years[i].id === state.activeYear) activeYr = ov.years[i];
 
-    var pct = ov.totalCredits > 0 ? Math.min(100, Math.round((ov.credits / ov.totalCredits) * 100)) : 0;
-    ringFill.setAttribute('stroke-dashoffset', (RING_CIRC * (1 - pct / 100)).toFixed(2));
-    ringPct.textContent = pct + '%';
+    var showYearFocus = state.nav === 'year' && activeYr && ov.years.length > 1;
+    var score = showYearFocus ? activeYr.gpa : ov.cgpa;
+    var earnedCr = showYearFocus ? activeYr.credits : ov.credits;
+    var totalCr = showYearFocus ? activeYr.total : ov.totalCredits;
+    var dInfo = deptInfo(state.dept);
+    var deptName = dInfo ? dInfo.name : 'Custom';
 
-    if (ov.cgpa != null) {
-      cgpaEl.textContent = ov.cgpa.toFixed(2);
-      var letter = C.letterFromGPA(ov.cgpa);
-      letterEl.textContent = letter;
-      letterEl.hidden = false;
+    $('hero-kicker').textContent = showYearFocus
+      ? activeYr.label + ' GPA · ' + deptName + ' (' + state.session + ')'
+      : 'Cumulative CGPA · ' + deptName + ' (' + resolvedSyl().badge + ')';
 
-      var cls = C.nuClassFromCGPA(ov.cgpa);
+    var pct = totalCr > 0 ? Math.min(100, Math.round((earnedCr / totalCr) * 100)) : 0;
+    $('ring-fill').setAttribute('stroke-dashoffset', (RING_CIRC * (1 - pct / 100)).toFixed(2));
+    $('ring-pct').textContent = pct + '%';
+
+    var valEl = $('sum-cgpa');
+    var letEl = $('sum-letter');
+    var clsEl = $('sum-class');
+    if (score != null) {
+      valEl.textContent = score.toFixed(2);
+      letEl.textContent = C.letterFromGPA(score);
+      letEl.hidden = false;
+      var cls = C.nuClassFromCGPA(score);
       if (cls) {
-        classEl.textContent = cls.label;
-        classEl.className = 'class-badge cls-' + cls.id;
-        classEl.hidden = false;
+        clsEl.textContent = cls.label;
+        clsEl.className = 'hero-pill pill-class cls-' + cls.id;
+        clsEl.hidden = false;
       }
-      var failNote = ov.failed > 0 ? ' · ' + ov.failed + ' F grade' + (ov.failed > 1 ? 's' : '') : '';
-      metaEl.textContent = ov.credits + ' / ' + ov.totalCredits + ' credits counted' + failNote;
     } else {
-      cgpaEl.textContent = '0.00';
-      letterEl.hidden = true;
-      classEl.hidden = true;
-      metaEl.textContent = '0 / ' + ov.totalCredits + ' credits graded · Select grades or enter yearly GPA';
+      valEl.textContent = '0.00';
+      letEl.hidden = true;
+      clsEl.hidden = true;
     }
 
-    // Active year mini stat
-    var statWrap = $('active-year-stat');
-    var activeYear = null;
-    for (var i = 0; i < ov.years.length; i++) {
-      if (ov.years[i].id === state.tab) { activeYear = ov.years[i]; break; }
-    }
-    if (activeYear) {
-      statWrap.hidden = false;
-      $('sum-year-label').textContent = activeYear.label + ' GPA';
-      $('sum-year-gpa').textContent = activeYear.gpa != null ? activeYear.gpa.toFixed(2) : '—';
-    } else {
-      statWrap.hidden = true;
-    }
+    var extra = showYearFocus && ov.cgpa != null ? ' · Overall CGPA ' + ov.cgpa.toFixed(2) : '';
+    $('sum-meta').textContent = earnedCr + ' / ' + totalCr + ' credits counted' + extra;
   }
 
-  function renderTabs(ov) {
-    var nav = $('year-tabs');
-    clearNode(nav);
-
-    if (state.dept === '__quick__') {
-      [
-        { id: 'quick', label: 'Yearly GPAs' },
-        { id: 'overview', label: 'Target & Print' }
-      ].forEach(function (t) {
-        nav.appendChild(el('button', {
-          type: 'button',
-          role: 'tab',
-          className: 'tab-btn',
-          'aria-selected': String(state.tab === t.id),
-          onClick: function () { state.tab = t.id; saveState(); renderAll(); }
-        }, t.label));
-      });
-      return;
-    }
-
-    ov.years.forEach(function (yr) {
-      var children = [yr.label];
-      if (yr.gpa != null) children.push(el('span', { className: 'tab-gpa', text: yr.gpa.toFixed(2) }));
-      nav.appendChild(el('button', {
-        type: 'button',
-        role: 'tab',
-        className: 'tab-btn',
-        'aria-selected': String(state.tab === yr.id),
-        onClick: function () { state.tab = yr.id; saveState(); renderAll(); }
-      }, children));
+  function renderNavState() {
+    document.querySelectorAll('[data-nav]').forEach(function (btn) {
+      if (btn.dataset.nav === state.nav) btn.setAttribute('aria-current', 'page');
+      else btn.removeAttribute('aria-current');
     });
-
-    nav.appendChild(el('button', {
-      type: 'button',
-      role: 'tab',
-      className: 'tab-btn',
-      'aria-selected': String(state.tab === 'overview'),
-      onClick: function () { state.tab = 'overview'; saveState(); renderAll(); }
-    }, 'Overview & Target'));
   }
 
   /* ---------- Views ---------- */
-  function renderQuickView(root, ov) {
-    var sheet = el('section', { className: 'sheet' });
-    sheet.appendChild(el('div', { className: 'sheet-head' }, [
-      el('div', { className: 'sheet-title-group' }, [
-        el('h2', { className: 'sheet-title', text: 'Quick Year-by-Year GPA' }),
-        el('p', { className: 'sheet-sub', text: 'Works for any National University department. Enter each year’s GPA and credits.' })
-      ]),
-      el('div', { className: 'sheet-controls' }, [
-        el('button', { type: 'button', className: 'btn-ghost btn-sm', text: 'Sample', onClick: fillQuickDemo }),
-        el('button', { type: 'button', className: 'btn-danger-ghost btn-sm', text: 'Clear', onClick: clearQuick })
-      ])
-    ]));
-
-    var tbody = el('tbody');
-    HONOURS_YEARS.forEach(function (ym) {
-      var q = state.quick[ym.id];
-      var gpaIn = el('input', {
-        type: 'text',
-        inputmode: 'decimal',
-        className: 'gpa-mini-input',
-        placeholder: '0.00',
-        value: q.gpa,
-        'aria-label': ym.label + ' GPA',
-        onInput: function (e) {
-          state.quick[ym.id].gpa = e.target.value;
-          saveState();
-          updateLiveChrome();
-        }
+  function renderYearView(root, ov) {
+    // Year selector chips for Honours / Custom
+    if (ov.years.length > 1) {
+      var strip = el('div', { className: 'year-strip', role: 'group', 'aria-label': 'Select academic year' });
+      ov.years.forEach(function (yr) {
+        var children = [yr.label];
+        if (yr.gpa != null) children.push(el('span', { className: 'chip-gpa', text: yr.gpa.toFixed(2) }));
+        strip.appendChild(el('button', {
+          type: 'button',
+          className: 'year-chip',
+          'aria-pressed': String(state.activeYear === yr.id),
+          onClick: function () { state.activeYear = yr.id; saveState(); renderAll(); }
+        }, children));
       });
-      var crIn = el('input', {
-        type: 'text',
-        inputmode: 'numeric',
-        className: 'gpa-mini-input',
-        placeholder: String(ym.defaultCr),
-        value: q.credits,
-        'aria-label': ym.label + ' Credits',
-        onInput: function (e) {
-          state.quick[ym.id].credits = e.target.value;
-          saveState();
-          updateLiveChrome();
-        }
-      });
-      tbody.appendChild(el('tr', null, [
-        el('td', { text: ym.label }),
-        el('td', { className: 'num' }, crIn),
-        el('td', { className: 'num' }, gpaIn)
-      ]));
-    });
+      root.appendChild(strip);
+    }
 
-    sheet.appendChild(el('table', { className: 'ledger-table' }, [
-      el('thead', null, el('tr', null, [
-        el('th', { text: 'Academic Year' }),
-        el('th', { className: 'num', text: 'Credits' }),
-        el('th', { className: 'num', text: 'Year GPA (0–4)' })
-      ])),
-      tbody
-    ]));
-    root.appendChild(sheet);
+    var ys = currentYears();
+    var yMeta = ys[0];
+    for (var i = 0; i < ys.length; i++) if (ys[i].id === state.activeYear) yMeta = ys[i];
 
-    // Also include Target Solver right below in Quick mode for immediate utility
-    root.appendChild(buildTargetSolverSheet(ov));
-  }
-
-  function renderCourseView(root, yMeta) {
-    var off = officialYear(state.dept, state.session, yMeta.id);
+    var off = officialYear(yMeta.id);
     var st = yearStore(yMeta.id);
     var dInfo = deptInfo(state.dept);
-    var ps = parseSession();
+    var syl = resolvedSyl();
 
     var sheet = el('section', { className: 'sheet' });
 
-    // Header
-    var subParts = [];
-    if (dInfo) subParts.push(dInfo.name);
-    else if (state.dept === '__custom__') subParts.push('Custom Courses');
+    var subParts = [dInfo ? dInfo.name : 'Custom'];
     if (off) {
       subParts.push(off.totalCredits + ' credits');
       if (off.totalMarks) subParts.push(off.totalMarks + ' marks');
-    } else if (ps.syl === '2024') {
-      subParts.push('Manual entry (2024–25 syllabus not yet published for this year)');
+    } else if (syl.syl === '2024') {
+      subParts.push('2024–25 syllabus not yet published for this year');
     } else {
       subParts.push('Manual course entry');
     }
-
     var subEl = el('p', { className: 'sheet-sub' }, [subParts.join(' · ')]);
     if (off && off.source) {
       subEl.appendChild(document.createTextNode(' · '));
-      subEl.appendChild(el('a', {
-        href: off.source,
-        target: '_blank',
-        rel: 'noopener noreferrer',
-        text: 'Official syllabus'
-      }));
+      subEl.appendChild(el('a', { href: off.source, target: '_blank', rel: 'noopener noreferrer', text: 'Official PDF' }));
     }
 
     var seg = el('div', { className: 'seg', role: 'group', 'aria-label': 'Input mode' }, [
       el('button', {
-        type: 'button',
-        className: 'seg-btn',
-        'aria-pressed': String(state.inputMode === 'grade'),
-        text: 'Grade',
+        type: 'button', className: 'seg-btn', 'aria-pressed': String(state.inputMode === 'grade'), text: 'Grade',
         onClick: function () { state.inputMode = 'grade'; saveState(); renderAll(); }
       }),
       el('button', {
-        type: 'button',
-        className: 'seg-btn',
-        'aria-pressed': String(state.inputMode === 'marks'),
-        text: 'Marks',
+        type: 'button', className: 'seg-btn', 'aria-pressed': String(state.inputMode === 'marks'), text: 'Marks',
         onClick: function () { state.inputMode = 'marks'; saveState(); renderAll(); }
       })
     ]);
 
+    var actions = [seg];
+    if (off) {
+      actions.push(el('button', {
+        type: 'button', className: 'btn-outline btn-sm', text: 'Paste Result',
+        onClick: openPasteModal
+      }));
+    }
+    actions.push(el('button', {
+      type: 'button', className: 'btn-ghost btn-sm', text: 'Sample',
+      onClick: function () { fillYearDemo(yMeta); }
+    }));
+    actions.push(el('button', {
+      type: 'button', className: 'btn-danger-ghost btn-sm', text: 'Clear',
+      onClick: function () { clearYear(yMeta.id); }
+    }));
+
     sheet.appendChild(el('div', { className: 'sheet-head' }, [
-      el('div', { className: 'sheet-title-group' }, [
-        el('h2', { className: 'sheet-title', text: yMeta.label }),
+      el('div', null, [
+        el('h2', { className: 'sheet-title', text: yMeta.label + ' Courses' }),
         subEl
       ]),
-      el('div', { className: 'sheet-controls' }, [
-        seg,
-        el('button', { type: 'button', className: 'btn-ghost btn-sm', text: 'Sample', onClick: function () { fillYearDemo(yMeta); } }),
-        el('button', { type: 'button', className: 'btn-danger-ghost btn-sm', text: 'Clear', onClick: function () { clearYear(yMeta.id); } })
-      ])
+      el('div', { className: 'sheet-actions' }, actions)
     ]));
 
-    // Syllabus notice if official year has a note (e.g. CSE 2017-18 hint)
     if (off && off.note) {
       sheet.appendChild(el('div', { className: 'notice' }, el('span', { text: off.note })));
-    } else if (!off && state.dept !== '__custom__' && ps.syl === '2024') {
+    } else if (!off && state.programme === 'honours' && syl.syl === '2024') {
       sheet.appendChild(el('div', { className: 'notice' }, [
-        el('span', { text: 'National University has not published this year’s 2024–25+ syllabus yet. Add courses below or enter your yearly GPA.' }),
+        el('span', { text: 'NU has not published this year’s 2024–25+ syllabus yet. Add courses below or switch to 2023–24.' }),
         el('button', {
-          type: 'button',
-          className: 'notice-link',
-          text: 'Switch to 2013–24 syllabus',
-          onClick: function () { state.session = 'honours:2013'; saveState(); renderAll(); }
+          type: 'button', className: 'notice-link', text: 'Use 2023–24',
+          onClick: function () { state.session = '2023-24'; saveState(); renderAll(); }
         })
       ]));
     }
 
-    if (off) {
-      renderOfficialItems(sheet, off.items, st, 'g');
-    } else {
-      renderCustomCourses(sheet, st);
-    }
+    if (off) renderOfficialItems(sheet, off.items, st, 'g');
+    else renderCustomCourses(sheet, st);
 
-    // Subtle 1-line direct yearly GPA override at bottom of year sheet
-    var directBar = el('div', { className: 'direct-gpa-bar' }, [
-      el('span', { className: 'direct-gpa-label', text: 'Know only this year’s GPA? Enter it directly (used when no courses above are graded):' }),
-      el('div', { className: 'direct-gpa-inputs' }, [
-        !off ? el('input', {
-          type: 'text',
-          inputmode: 'numeric',
-          className: 'gpa-mini-input',
-          placeholder: (yMeta.defaultCr || 28) + ' cr',
-          value: st.typedCr || '',
-          'aria-label': 'Year total credits',
-          onInput: function (e) {
-            st.typedCr = e.target.value;
-            saveState();
-            updateLiveChrome();
-          }
-        }) : null,
-        el('input', {
-          type: 'text',
-          inputmode: 'decimal',
-          className: 'gpa-mini-input',
-          placeholder: 'Year GPA',
-          value: st.typedGpa || '',
-          'aria-label': yMeta.label + ' direct GPA',
-          onInput: function (e) {
-            st.typedGpa = e.target.value;
-            saveState();
-            updateLiveChrome();
-          }
-        })
-      ])
-    ]);
-    sheet.appendChild(directBar);
     root.appendChild(sheet);
   }
 
   function renderOfficialItems(container, items, st, prefix) {
     var list = el('ul', { className: 'course-list' });
     var gi = 0;
-
-    function flushList() {
+    function flush() {
       if (list.childNodes.length) {
         container.appendChild(list);
         list = el('ul', { className: 'course-list' });
       }
     }
-
     (items || []).forEach(function (it) {
       if (it && it.group) {
-        flushList();
+        flush();
         var path = prefix + gi++;
         var chosen = C.chosenOptions(it, path, st.sel);
-        var block = el('div', { className: 'choice-block' }, [
+        var pills = el('div', { className: 'choice-pills' });
+        it.options.forEach(function (opt, oi) {
+          pills.appendChild(el('button', {
+            type: 'button', className: 'choice-pill', 'aria-pressed': String(chosen.indexOf(oi) >= 0), text: opt.label,
+            onClick: function () { st.sel[path] = C.toggleOption(it, path, st.sel, oi); saveState(); renderAll(); }
+          }));
+        });
+        container.appendChild(el('div', { className: 'choice-block' }, [
           el('div', { className: 'choice-head' }, [
             el('span', { className: 'choice-title', text: it.label || 'Optional papers' }),
             el('span', { className: 'choice-hint', text: 'Choose ' + it.pick })
-          ])
-        ]);
-        var pills = el('div', { className: 'choice-pills' });
-        it.options.forEach(function (opt, oi) {
-          var isSelected = chosen.indexOf(oi) >= 0;
-          pills.appendChild(el('button', {
-            type: 'button',
-            className: 'choice-pill',
-            'aria-pressed': String(isSelected),
-            text: opt.label,
-            onClick: function () {
-              st.sel[path] = C.toggleOption(it, path, st.sel, oi);
-              saveState();
-              renderAll();
-            }
-          }));
-        });
-        block.appendChild(pills);
-        container.appendChild(block);
-
+          ]),
+          pills
+        ]));
         chosen.slice().sort(function (a, b) { return a - b; }).forEach(function (oi) {
           renderOfficialItems(container, it.options[oi].items, st, path + '.' + oi + '.g');
         });
@@ -635,210 +440,236 @@
         list.appendChild(buildCourseRow(it, st));
       }
     });
-    flushList();
+    flush();
   }
 
   function buildCourseRow(c, st) {
-    var metaParts = [];
-    if (c.code) metaParts.push(c.code);
-    metaParts.push(c.nonCredit ? 'Non-credit' : c.credits + ' cr');
-    if (c.marks) metaParts.push(c.marks + ' marks');
+    var meta = [];
+    if (c.code) meta.push(c.code);
+    meta.push(c.nonCredit ? 'Non-credit' : c.credits + ' cr');
+    if (c.marks) meta.push(c.marks + ' marks');
 
     var right;
     if (c.nonCredit) {
       right = el('span', { className: 'noncredit-tag', text: 'Non-credit' });
     } else if (state.inputMode === 'marks') {
-      var fullMarks = c.marks || 100;
-      var curMark = st.m[c.code] || '';
-      var curLetter = st.g[c.code] || '';
-      var badge = el('span', {
-        className: 'marks-grade' + (curLetter === 'F' ? ' is-fail' : ''),
-        text: curLetter || '—'
-      });
-      var mInput = el('input', {
-        type: 'text',
-        inputmode: 'decimal',
-        className: 'marks-input',
-        placeholder: '/' + fullMarks,
-        value: curMark,
-        'aria-label': 'Marks for ' + c.name + ' out of ' + fullMarks,
+      var full = c.marks || 100;
+      var curM = st.m[c.code] || '';
+      var curL = st.g[c.code] || '';
+      var badge = el('span', { className: 'marks-grade' + (curL === 'F' ? ' is-fail' : ''), text: curL || '—' });
+      var inp = el('input', {
+        type: 'text', inputmode: 'decimal', className: 'marks-input', placeholder: '/' + full, value: curM,
+        'aria-label': 'Marks for ' + c.name + ' out of ' + full,
         onInput: function (e) {
           var v = e.target.value;
           st.m[c.code] = v;
-          if (!v.trim()) {
-            delete st.g[c.code];
-            badge.textContent = '—';
-            badge.className = 'marks-grade';
-          } else {
-            var gr = C.gradeFromMarks(v, fullMarks);
-            if (gr) {
-              st.g[c.code] = gr.letter;
-              badge.textContent = gr.letter;
-              badge.className = 'marks-grade' + (gr.letter === 'F' ? ' is-fail' : '');
-            } else {
-              delete st.g[c.code];
-              badge.textContent = '!';
-              badge.className = 'marks-grade is-fail';
-            }
+          if (!v.trim()) { delete st.g[c.code]; badge.textContent = '—'; badge.className = 'marks-grade'; }
+          else {
+            var gr = C.gradeFromMarks(v, full);
+            if (gr) { st.g[c.code] = gr.letter; badge.textContent = gr.letter; badge.className = 'marks-grade' + (gr.letter === 'F' ? ' is-fail' : ''); }
+            else { delete st.g[c.code]; badge.textContent = '!'; badge.className = 'marks-grade is-fail'; }
           }
           saveState();
-          updateLiveChrome();
+          renderHero(computeOverall());
         }
       });
-      right = el('div', { className: 'marks-wrap' }, [mInput, badge]);
+      right = el('div', { className: 'marks-wrap' }, [inp, badge]);
     } else {
       var cur = st.g[c.code] || '';
-      var gSel = el('select', {
+      var sel = el('select', {
         className: 'grade-select' + (cur ? (cur === 'F' ? ' is-fail' : ' has-val') : ''),
         'aria-label': 'Grade for ' + c.name,
         onChange: function (e) {
           var val = e.target.value;
-          if (val) st.g[c.code] = val;
-          else delete st.g[c.code];
+          if (val) st.g[c.code] = val; else delete st.g[c.code];
           delete st.m[c.code];
-          gSel.className = 'grade-select' + (val ? (val === 'F' ? ' is-fail' : ' has-val') : '');
+          sel.className = 'grade-select' + (val ? (val === 'F' ? ' is-fail' : ' has-val') : '');
           saveState();
-          updateLiveChrome();
+          renderHero(computeOverall());
         }
-      }, [el('option', { value: '', text: '—' })].concat(C.GRADES.map(function (g) {
+      }, [el('option', { value: '', text: 'Grade' })].concat(C.GRADES.map(function (g) {
         return el('option', { value: g.letter, text: g.letter + ' (' + g.point.toFixed(2) + ')' });
       })));
-      gSel.value = cur;
-      right = gSel;
+      sel.value = cur;
+      right = sel;
     }
 
     return el('li', { className: 'course-row' + (c.nonCredit ? ' is-noncredit' : '') }, [
       el('div', { className: 'course-info' }, [
         el('div', { className: 'course-name', text: c.name }),
-        el('div', { className: 'course-meta', text: metaParts.join(' · ') })
+        el('div', { className: 'course-meta', text: meta.join(' · ') })
       ]),
-      el('div', { className: 'course-input' }, right)
+      right
     ]);
   }
 
   function renderCustomCourses(sheet, st) {
     if (!st.custom.length) {
-      for (var i = 0; i < 4; i++) {
-        st.custom.push({ name: '', credits: '4', letter: '', marks: '' });
-      }
+      for (var i = 0; i < 4; i++) st.custom.push({ name: '', credits: '4', letter: '', marks: '' });
     }
-
     var wrap = el('div');
     st.custom.forEach(function (row, idx) {
       var nameIn = el('input', {
-        type: 'text',
-        className: 'input',
-        placeholder: 'Course ' + (idx + 1) + ' title',
-        value: row.name || '',
-        'aria-label': 'Course title',
+        type: 'text', className: 'input', placeholder: 'Course ' + (idx + 1), value: row.name || '', 'aria-label': 'Course title',
         onInput: function (e) { row.name = e.target.value; saveState(); }
       });
       var crIn = el('input', {
-        type: 'text',
-        inputmode: 'decimal',
-        className: 'input',
-        placeholder: '4',
-        value: row.credits || '',
-        'aria-label': 'Course credits',
-        onInput: function (e) { row.credits = e.target.value; saveState(); updateLiveChrome(); }
+        type: 'text', inputmode: 'decimal', className: 'input', placeholder: '4', value: row.credits || '', 'aria-label': 'Credits',
+        onInput: function (e) { row.credits = e.target.value; saveState(); renderHero(computeOverall()); }
       });
-
-      var gradeControl;
+      var gCtrl;
       if (state.inputMode === 'marks') {
-        gradeControl = el('input', {
-          type: 'text',
-          inputmode: 'decimal',
-          className: 'input',
-          placeholder: '/100',
-          value: row.marks || '',
-          'aria-label': 'Marks out of 100',
+        gCtrl = el('input', {
+          type: 'text', inputmode: 'decimal', className: 'input', placeholder: '/100', value: row.marks || '', 'aria-label': 'Marks',
           onInput: function (e) {
             row.marks = e.target.value;
             var gr = C.gradeFromMarks(row.marks, 100);
             row.letter = gr ? gr.letter : '';
             saveState();
-            updateLiveChrome();
+            renderHero(computeOverall());
           }
         });
       } else {
-        gradeControl = el('select', {
-          className: 'select',
-          'aria-label': 'Course grade',
-          onChange: function (e) { row.letter = e.target.value; saveState(); updateLiveChrome(); }
+        gCtrl = el('select', {
+          className: 'select', 'aria-label': 'Grade',
+          onChange: function (e) { row.letter = e.target.value; saveState(); renderHero(computeOverall()); }
         }, [el('option', { value: '', text: 'Grade' })].concat(C.GRADES.map(function (g) {
           return el('option', { value: g.letter, text: g.letter });
         })));
-        gradeControl.value = row.letter || '';
+        gCtrl.value = row.letter || '';
       }
-
       var rmBtn = el('button', {
-        type: 'button',
-        className: 'btn-ghost btn-sm',
-        'aria-label': 'Remove course',
-        text: '×',
-        onClick: function () {
-          st.custom.splice(idx, 1);
-          saveState();
-          renderAll();
-        }
+        type: 'button', className: 'btn-ghost btn-sm', 'aria-label': 'Remove course', text: '×',
+        onClick: function () { st.custom.splice(idx, 1); saveState(); renderAll(); }
       });
-
-      wrap.appendChild(el('div', { className: 'custom-row' }, [nameIn, crIn, gradeControl, rmBtn]));
+      wrap.appendChild(el('div', { className: 'custom-row' }, [nameIn, crIn, gCtrl, rmBtn]));
     });
     sheet.appendChild(wrap);
-
     sheet.appendChild(el('div', { className: 'custom-add-bar' }, [
       el('button', {
-        type: 'button',
-        className: 'btn-outline btn-sm',
-        text: '+ Add course',
-        onClick: function () {
-          st.custom.push({ name: '', credits: '4', letter: '', marks: '' });
-          saveState();
-          renderAll();
-        }
+        type: 'button', className: 'btn-outline btn-sm', text: '+ Add Course',
+        onClick: function () { st.custom.push({ name: '', credits: '4', letter: '', marks: '' }); saveState(); renderAll(); }
       }),
-      el('span', { className: 'sheet-sub', text: 'Credits default to 4 · Marks out of 100' })
+      el('span', { className: 'sheet-sub', text: 'Default 4 credits · Marks /100' })
     ]));
   }
 
-  /* ---------- Overview & Target Solver ---------- */
-  function buildTargetSolverSheet(ov) {
+  /* ---------- Cumulative CGPA View ---------- */
+  function renderCumulativeView(root, ov) {
     var sheet = el('section', { className: 'sheet' });
-    var remText = ov.remainingCredits > 0
+    sheet.appendChild(el('div', { className: 'sheet-head' }, [
+      el('div', null, [
+        el('h2', { className: 'sheet-title', text: 'Cumulative CGPA' }),
+        el('p', { className: 'sheet-sub', text: 'Weighted by each year’s official credits — not a plain average.' })
+      ]),
+      el('button', { type: 'button', className: 'btn-primary btn-sm', text: 'Save Cumulative PDF', onClick: function () { triggerPrint('cumulative'); } })
+    ]));
+
+    // Clear "Already know your yearly GPAs?" Yes / No toggle
+    sheet.appendChild(el('div', { className: 'cum-toggle-wrap' }, [
+      el('div', { className: 'cum-question', text: 'Already know your yearly GPAs?' }),
+      el('div', { className: 'cum-toggle', role: 'group', 'aria-label': 'Cumulative input mode' }, [
+        el('button', {
+          type: 'button', className: 'cum-opt', 'aria-pressed': String(state.knowYearlyGpa),
+          text: 'Yes — Enter Yearly GPAs',
+          onClick: function () { state.knowYearlyGpa = true; saveState(); renderAll(); }
+        }),
+        el('button', {
+          type: 'button', className: 'cum-opt', 'aria-pressed': String(!state.knowYearlyGpa),
+          text: 'No — Use Course Grades',
+          onClick: function () { state.knowYearlyGpa = false; saveState(); renderAll(); }
+        })
+      ])
+    ]));
+
+    var tbody = el('tbody');
+    if (state.knowYearlyGpa) {
+      ov.years.forEach(function (yr) {
+        var st = yearStore(yr.id);
+        var crInp = el('input', {
+          type: 'text', inputmode: 'numeric', className: 'gpa-mini-input',
+          value: yr.official ? String(yr.official.totalCredits) : (st.typedCr || String(yr.total)),
+          disabled: !!yr.official,
+          'aria-label': yr.label + ' credits',
+          onInput: function (e) { st.typedCr = e.target.value; saveState(); renderHero(computeOverall()); }
+        });
+        var gpaInp = el('input', {
+          type: 'text', inputmode: 'decimal', className: 'gpa-mini-input',
+          placeholder: '0.00', value: st.typedGpa || '',
+          'aria-label': yr.label + ' GPA',
+          onInput: function (e) { st.typedGpa = e.target.value; saveState(); renderHero(computeOverall()); }
+        });
+        tbody.appendChild(el('tr', null, [
+          el('td', { text: yr.label }),
+          el('td', { className: 'num' }, crInp),
+          el('td', { className: 'num' }, gpaInp)
+        ]));
+      });
+      sheet.appendChild(el('table', { className: 'ledger-table' }, [
+        el('thead', null, el('tr', null, [
+          el('th', { text: 'Year' }),
+          el('th', { className: 'num', text: 'Credits' }),
+          el('th', { className: 'num', text: 'Year GPA (0–4)' })
+        ])),
+        tbody
+      ]));
+    } else {
+      ov.years.forEach(function (yr) {
+        tbody.appendChild(el('tr', null, [
+          el('td', { text: yr.label }),
+          el('td', { className: 'num', text: yr.credits + ' / ' + yr.total }),
+          el('td', { className: 'num', text: yr.gpa != null ? yr.gpa.toFixed(2) : '—' }),
+          el('td', { className: 'num' }, el('button', {
+            type: 'button', className: 'year-jump', text: 'Edit →',
+            onClick: function () { state.activeYear = yr.id; state.nav = 'year'; saveState(); renderAll(); }
+          }))
+        ]));
+      });
+      sheet.appendChild(el('table', { className: 'ledger-table' }, [
+        el('thead', null, el('tr', null, [
+          el('th', { text: 'Year' }),
+          el('th', { className: 'num', text: 'Credits' }),
+          el('th', { className: 'num', text: 'GPA' }),
+          el('th', { className: 'num', text: 'Courses' })
+        ])),
+        tbody
+      ]));
+    }
+    root.appendChild(sheet);
+
+    // Backup & Reset tools
+    root.appendChild(el('section', { className: 'sheet' }, el('div', { className: 'tools-bar' }, [
+      el('div', { className: 'tools-group' }, [
+        el('button', { type: 'button', className: 'btn-outline btn-sm', text: 'Export JSON', onClick: exportJson }),
+        el('button', { type: 'button', className: 'btn-outline btn-sm', text: 'Import JSON', onClick: function () { $('import-file').click(); } })
+      ]),
+      el('button', { type: 'button', className: 'btn-danger-ghost btn-sm', text: 'Reset Plan', onClick: resetPlan })
+    ])));
+  }
+
+  /* ---------- Target CGPA Solver View ---------- */
+  function renderTargetView(root, ov) {
+    var sheet = el('section', { className: 'sheet' });
+    var rem = ov.remainingCredits > 0
       ? 'Average GPA needed across your remaining ' + ov.remainingCredits + ' credits.'
-      : (ov.credits > 0 ? 'All programme credits are graded.' : 'Add grades for at least one year to calculate targets.');
+      : (ov.credits > 0 ? 'All credits for this programme are graded.' : 'Add grades for at least one year to solve targets.');
 
     sheet.appendChild(el('div', { className: 'sheet-head' }, [
-      el('div', { className: 'sheet-title-group' }, [
-        el('h2', { className: 'sheet-title', text: 'Target CGPA Solver — What GPA do I need?' }),
-        el('p', { className: 'sheet-sub', text: remText })
+      el('div', null, [
+        el('h2', { className: 'sheet-title', text: 'Target CGPA Solver' }),
+        el('p', { className: 'sheet-sub', text: rem })
       ])
     ]));
 
     var body = el('div', { className: 'solver-body' });
     var solved = C.solveTargetCGPA(ov.points, ov.credits, ov.remainingCredits, TARGET_PRESETS);
-
     var grid = el('div', { className: 'solver-grid' });
     solved.forEach(function (item) {
       var resText, subText, cls;
-      if (item.status === 'locked') {
-        resText = 'Locked in';
-        subText = 'Already secured';
-        cls = 'st-locked';
-      } else if (item.status === 'unreachable') {
-        resText = 'Out of reach';
-        subText = item.needed ? 'Would need ' + item.needed.toFixed(2) : 'Below target';
-        cls = 'st-unreachable';
-      } else if (item.status === 'achievable') {
-        resText = item.needed.toFixed(2) + ' needed';
-        subText = item.letter ? 'Avg ' + item.letter + ' in remaining' : 'Achievable';
-        cls = 'st-achievable';
-      } else {
-        resText = '—';
-        subText = 'Enter grades';
-        cls = 'st-achievable';
-      }
+      if (item.status === 'locked') { resText = 'Locked in'; subText = 'Already secured'; cls = 'st-locked'; }
+      else if (item.status === 'unreachable') { resText = 'Out of reach'; subText = item.needed ? 'Needs ' + item.needed.toFixed(2) : 'Below target'; cls = 'st-unreachable'; }
+      else if (item.status === 'achievable') { resText = item.needed.toFixed(2) + ' needed'; subText = item.letter ? 'Avg ' + item.letter + ' remaining' : 'Achievable'; cls = ''; }
+      else { resText = '—'; subText = 'Enter grades'; cls = ''; }
 
       grid.appendChild(el('div', { className: 'target-tile' }, [
         el('div', { className: 'target-tile-top' }, [
@@ -851,153 +682,127 @@
     });
     body.appendChild(grid);
 
-    // Custom Target row
-    var customOut = el('span', { className: 'custom-target-output' });
-    function updateCustomTargetText() {
+    var out = el('span', { className: 'custom-target-output' });
+    function updateOut() {
       var t = C.parseNum(state.customTarget);
-      if (isNaN(t) || t < 0 || t > 4) {
-        customOut.textContent = 'Enter a target between 0.00 and 4.00';
-        return;
-      }
-      var res = C.solveTargetCGPA(ov.points, ov.credits, ov.remainingCredits, [t])[0];
-      if (res.status === 'locked') customOut.textContent = 'Locked in — you already meet ' + t.toFixed(2) + '.';
-      else if (res.status === 'unreachable') customOut.textContent = 'Out of reach — would require ' + (res.needed ? res.needed.toFixed(2) : '> 4.00') + ' in remaining credits.';
-      else if (res.status === 'achievable') customOut.textContent = 'You need ' + res.needed.toFixed(2) + ' (' + res.letter + ') across remaining ' + ov.remainingCredits + ' credits.';
-      else customOut.textContent = 'Add grades to calculate.';
+      if (isNaN(t) || t < 0 || t > 4) { out.textContent = 'Enter a value between 0.00 and 4.00'; return; }
+      var r = C.solveTargetCGPA(ov.points, ov.credits, ov.remainingCredits, [t])[0];
+      if (r.status === 'locked') out.textContent = 'Locked in — already meets ' + t.toFixed(2) + '.';
+      else if (r.status === 'unreachable') out.textContent = 'Out of reach (would require ' + (r.needed ? r.needed.toFixed(2) : '> 4.00') + ').';
+      else if (r.status === 'achievable') out.textContent = 'Need ' + r.needed.toFixed(2) + ' (' + r.letter + ') across remaining ' + ov.remainingCredits + ' credits.';
+      else out.textContent = 'Add grades to calculate.';
     }
-    updateCustomTargetText();
-
-    var customIn = el('input', {
-      id: 'custom-target-input',
-      type: 'text',
-      inputmode: 'decimal',
-      className: 'gpa-mini-input',
-      value: state.customTarget,
-      placeholder: '3.50',
-      onInput: function (e) {
-        state.customTarget = e.target.value;
-        saveState();
-        updateCustomTargetText();
-      }
-    });
+    updateOut();
 
     body.appendChild(el('div', { className: 'custom-target-row' }, [
-      el('label', { for: 'custom-target-input', text: 'Custom target CGPA:' }),
-      customIn,
-      customOut
+      el('label', { for: 'custom-target-in', text: 'Custom Target:' }),
+      el('input', {
+        id: 'custom-target-in', type: 'text', inputmode: 'decimal', className: 'gpa-mini-input',
+        value: state.customTarget, placeholder: '3.50',
+        onInput: function (e) { state.customTarget = e.target.value; saveState(); updateOut(); }
+      }),
+      out
     ]));
-
     sheet.appendChild(body);
-    return sheet;
+    root.appendChild(sheet);
   }
 
-  function renderOverview(root, ov) {
-    // 1. Transcript summary table
-    var summarySheet = el('section', { className: 'sheet' });
-    summarySheet.appendChild(el('div', { className: 'sheet-head' }, [
-      el('div', { className: 'sheet-title-group' }, [
-        el('h2', { className: 'sheet-title', text: 'Degree Overview' }),
-        el('p', { className: 'sheet-sub', text: 'Weighted CGPA = total grade points ÷ total credits counted across all years.' })
-      ]),
-      el('button', { type: 'button', className: 'btn-primary btn-sm', text: 'Print Transcript', onClick: triggerPrint })
+  /* ---------- Official Grade Scale View ---------- */
+  function renderScaleView(root) {
+    var sheet = el('section', { className: 'sheet' });
+    sheet.appendChild(el('div', { className: 'sheet-head' }, [
+      el('div', null, [
+        el('h2', { className: 'sheet-title', text: 'NU Official Grading Scale' }),
+        el('p', { className: 'sheet-sub', lang: 'bn', text: 'জাতীয় বিশ্ববিদ্যালয়ের গ্রেডিং ও শ্রেণি মানদণ্ড' })
+      ])
     ]));
 
     var tbody = el('tbody');
-    ov.years.forEach(function (yr) {
-      var letter = yr.gpa != null ? C.letterFromGPA(yr.gpa) : '—';
-      var statusLabel = yr.source === 'courses' ? (yr.graded + ' graded')
-                      : yr.source === 'typed' ? 'typed GPA'
-                      : yr.source === 'quick' ? 'entered'
-                      : 'not started';
+    C.GRADES.forEach(function (g) {
       tbody.appendChild(el('tr', null, [
-        el('td', null, state.dept === '__quick__' ? yr.label : el('button', {
-          type: 'button',
-          className: 'year-jump',
-          text: yr.label,
-          onClick: function () { state.tab = yr.id; saveState(); renderAll(); }
-        })),
-        el('td', { className: 'num', text: (yr.credits || 0) + ' / ' + (yr.total || 0) }),
-        el('td', { className: 'num', text: yr.gpa != null ? yr.gpa.toFixed(2) : '—' }),
-        el('td', { className: 'num', text: letter }),
-        el('td', null, el('span', { className: 'status-pill' + (yr.gpa != null ? ' is-done' : ''), text: statusLabel }))
+        el('td', { text: g.range }),
+        el('td', { className: 'num', text: g.letter }),
+        el('td', { className: 'num', text: g.point.toFixed(2) }),
+        el('td', { lang: 'bn', text: g.rangeBn })
       ]));
     });
-
-    summarySheet.appendChild(el('table', { className: 'ledger-table' }, [
+    sheet.appendChild(el('table', { className: 'ledger-table' }, [
       el('thead', null, el('tr', null, [
-        el('th', { text: 'Year' }),
-        el('th', { className: 'num', text: 'Credits' }),
-        el('th', { className: 'num', text: 'GPA' }),
+        el('th', { text: 'Marks' }),
         el('th', { className: 'num', text: 'Grade' }),
-        el('th', { text: 'Status' })
+        el('th', { className: 'num', text: 'Point' }),
+        el('th', { lang: 'bn', text: 'নম্বর সীমা' })
       ])),
       tbody
     ]));
-    root.appendChild(summarySheet);
+    root.appendChild(sheet);
 
-    // 2. Target CGPA Solver
-    root.appendChild(buildTargetSolverSheet(ov));
-
-    // 3. Backup & Reset Tools
-    var toolsSheet = el('section', { className: 'sheet' });
-    toolsSheet.appendChild(el('div', { className: 'tools-bar' }, [
-      el('div', { className: 'tools-group' }, [
-        el('button', { type: 'button', className: 'btn-outline btn-sm', text: 'Export JSON Backup', onClick: exportJson }),
-        el('button', { type: 'button', className: 'btn-outline btn-sm', text: 'Import JSON', onClick: function () { $('import-file').click(); } })
+    var clsSheet = el('section', { className: 'sheet' });
+    clsSheet.appendChild(el('div', { className: 'scale-body' }, [
+      el('h3', { className: 'sheet-title', text: 'Honours Class Equivalence' }),
+      el('div', { className: 'class-rule-grid' }, [
+        el('div', { className: 'rule-item' }, [el('span', { className: 'rule-tag rule-first', text: 'First Class' }), el('span', { text: '3.00 – 4.00' })]),
+        el('div', { className: 'rule-item' }, [el('span', { className: 'rule-tag rule-second', text: 'Second Class' }), el('span', { text: '2.25 – 2.99' })]),
+        el('div', { className: 'rule-item' }, [el('span', { className: 'rule-tag', text: 'Third Class' }), el('span', { text: '2.00 – 2.24' })]),
+        el('div', { className: 'rule-item' }, [el('span', { className: 'rule-tag rule-fail', text: 'Below Pass' }), el('span', { text: '< 2.00' })])
       ]),
-      el('div', { className: 'tools-group' }, [
-        el('button', { type: 'button', className: 'btn-danger-ghost btn-sm', text: 'Reset Current Plan', onClick: resetCurrentPlan })
-      ])
+      el('p', { className: 'sheet-sub', text: 'Course lists & credit totals verified against official nu.ac.bd syllabi. Runs 100% offline in your browser — your official NU marksheet is always final.' })
     ]));
-    root.appendChild(toolsSheet);
+    root.appendChild(clsSheet);
   }
 
-  /* ---------- Actions: Demo, Clear, Export, Import, Print ---------- */
-  function fillQuickDemo() {
-    state.quick.y1 = { gpa: '3.63', credits: '28' };
-    state.quick.y2 = { gpa: '3.50', credits: '28' };
-    state.quick.y3 = { gpa: '3.72', credits: '32' };
-    state.quick.y4 = { gpa: '', credits: '40' };
-    saveState();
-    renderAll();
+  /* ---------- Actions: Paste Result, Demo, Clear, Export, Import, PDF ---------- */
+  function openPasteModal() {
+    $('paste-input').value = '';
+    $('paste-status').textContent = 'Runs 100% locally in your browser — nothing is uploaded.';
+    var m = $('paste-modal');
+    if (typeof m.showModal === 'function') m.showModal(); else m.setAttribute('open', '');
   }
 
-  function clearQuick() {
-    HONOURS_YEARS.forEach(function (y) {
-      state.quick[y.id] = { gpa: '', credits: String(y.defaultCr) };
-    });
-    saveState();
-    renderAll();
+  function applyPastedResult() {
+    var parsed = C.parseNuResultText($('paste-input').value);
+    if (!parsed.matched) {
+      $('paste-status').textContent = 'No course codes + grades found. Make sure each line has a 6-digit NU code and grade (e.g. 213601 A+).';
+      return;
+    }
+    var off = officialYear(state.activeYear);
+    var st = yearStore(state.activeYear);
+    var applied = 0;
+    if (off) {
+      C.resolveCourses(off.items, st.sel).forEach(function (c) {
+        if (!c.nonCredit && parsed.grades[c.code]) {
+          st.g[c.code] = parsed.grades[c.code];
+          applied++;
+        }
+      });
+    }
+    if (applied > 0) {
+      saveState();
+      var m = $('paste-modal');
+      if (typeof m.close === 'function') m.close(); else m.removeAttribute('open');
+      renderAll();
+    } else {
+      $('paste-status').textContent = 'Found ' + parsed.matched + ' grade(s), but none matched the active year’s course codes. Check your selected year or session.';
+    }
   }
 
   function fillYearDemo(yMeta) {
-    var sampleGrades = ['A+', 'A', 'A-', 'B+', 'A', 'A+', 'B+', 'A-', 'A'];
-    var off = officialYear(state.dept, state.session, yMeta.id);
+    var sample = ['A+', 'A', 'A-', 'B+', 'A', 'A+', 'B+', 'A-', 'A'];
+    var off = officialYear(yMeta.id);
     var st = yearStore(yMeta.id);
     if (off) {
-      var courses = C.resolveCourses(off.items, st.sel);
-      courses.forEach(function (c, i) {
+      C.resolveCourses(off.items, st.sel).forEach(function (c, i) {
         if (c.nonCredit) return;
-        var letter = sampleGrades[i % sampleGrades.length];
-        st.g[c.code] = letter;
-        var gObj = C.gradeByLetter(letter);
-        var full = c.marks || 100;
-        st.m[c.code] = String(Math.round(((gObj.min + 2) / 100) * full));
+        var l = sample[i % sample.length];
+        st.g[c.code] = l;
+        var gObj = C.gradeByLetter(l);
+        st.m[c.code] = String(Math.round(((gObj.min + 2) / 100) * (c.marks || 100)));
       });
     } else {
-      if (!st.custom.length) {
-        st.custom = [
-          { name: 'Core Course I', credits: '4', letter: 'A', marks: '77' },
-          { name: 'Core Course II', credits: '4', letter: 'A+', marks: '84' },
-          { name: 'Applied Methods', credits: '4', letter: 'A-', marks: '72' },
-          { name: 'Lab / Viva', credits: '2', letter: 'A+', marks: '88' }
-        ];
-      } else {
-        st.custom.forEach(function (r, i) {
-          r.letter = sampleGrades[i % sampleGrades.length];
-          if (!r.credits) r.credits = '4';
-        });
-      }
+      st.custom.forEach(function (r, i) {
+        r.letter = sample[i % sample.length];
+        if (!r.credits) r.credits = '4';
+      });
     }
     saveState();
     renderAll();
@@ -1010,17 +815,15 @@
     renderAll();
   }
 
-  function resetCurrentPlan() {
-    if (state.dept === '__quick__') { clearQuick(); return; }
+  function resetPlan() {
     delete state.plans[planKey()];
     saveState();
     renderAll();
   }
 
   function exportJson() {
-    var payload = JSON.stringify({ app: 'nu-cgpa-calculator', version: 2, exportedAt: new Date().toISOString(), state: state }, null, 2);
-    var blob = new Blob([payload], { type: 'application/json' });
-    var url = URL.createObjectURL(blob);
+    var payload = JSON.stringify({ app: 'nu-cgpa-calculator', version: 3, exportedAt: new Date().toISOString(), state: state }, null, 2);
+    var url = URL.createObjectURL(new Blob([payload], { type: 'application/json' }));
     var a = el('a', { href: url, download: 'nu-cgpa-backup.json' });
     document.body.appendChild(a);
     a.click();
@@ -1028,172 +831,197 @@
     setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
   }
 
-  function handleImportFile(e) {
-    var file = e.target.files && e.target.files[0];
-    if (!file) return;
+  function handleImport(e) {
+    var f = e.target.files && e.target.files[0];
+    if (!f) return;
     var reader = new FileReader();
     reader.onload = function () {
       var parsed = C.safeJsonParse(String(reader.result || ''));
       if (parsed && parsed.state && typeof parsed.state === 'object') {
         var next = defaultState();
-        if (typeof parsed.state.dept === 'string') next.dept = parsed.state.dept;
-        if (typeof parsed.state.session === 'string') next.session = parsed.state.session;
-        if (parsed.state.plans && typeof parsed.state.plans === 'object') next.plans = parsed.state.plans;
-        if (parsed.state.quick && typeof parsed.state.quick === 'object') next.quick = Object.assign(next.quick, parsed.state.quick);
+        if (parsed.state.programme) next.programme = parsed.state.programme;
+        if (parsed.state.dept) next.dept = parsed.state.dept;
+        if (parsed.state.session) next.session = parsed.state.session;
+        if (parsed.state.plans) next.plans = parsed.state.plans;
         state = next;
         saveState();
         renderAll();
       }
       e.target.value = '';
     };
-    reader.readAsText(file);
+    reader.readAsText(f);
   }
 
-  function triggerPrint() {
+  function triggerPrint(scope) {
     var ov = computeOverall();
-    var sheet = $('print-sheet');
-    clearNode(sheet);
+    var ps = $('print-sheet');
+    clearNode(ps);
 
     var dInfo = deptInfo(state.dept);
-    var title = state.dept === '__quick__' ? 'Quick Year-by-Year GPA Summary'
-              : state.dept === '__custom__' ? 'Custom Courses Transcript Summary'
-              : (dInfo ? dInfo.name : state.dept) + ' · ' + $('session-select').options[$('session-select').selectedIndex].text;
+    var deptName = dInfo ? dInfo.name : 'Custom Department';
+    var syl = resolvedSyl();
+    var isSingleYear = scope === 'year' && ov.years.length > 1;
+    var activeYr = ov.years[0];
+    for (var i = 0; i < ov.years.length; i++) if (ov.years[i].id === state.activeYear) activeYr = ov.years[i];
 
-    sheet.appendChild(el('div', { className: 'print-head' }, [
+    var score = isSingleYear ? activeYr.gpa : ov.cgpa;
+    var earnedCr = isSingleYear ? activeYr.credits : ov.credits;
+    var totalCr = isSingleYear ? activeYr.total : ov.totalCredits;
+    var cls = score != null ? C.nuClassFromCGPA(score) : null;
+
+    ps.appendChild(el('div', { className: 'p-header' }, [
       el('div', null, [
-        el('h1', { text: 'National University Bangladesh — CGPA Summary' }),
-        el('p', { text: title })
+        el('h1', { text: 'National University Bangladesh — Academic Transcript Summary' }),
+        el('p', { text: deptName + ' · ' + state.programme.toUpperCase() + ' · Session ' + state.session + ' (' + syl.label + ')' })
       ]),
       el('p', { text: new Date().toLocaleDateString() })
     ]));
 
-    var cls = ov.cgpa != null ? C.nuClassFromCGPA(ov.cgpa) : null;
-    sheet.appendChild(el('div', { className: 'print-kpi' }, [
-      el('div', null, [el('span', { text: 'CGPA' }), el('strong', { text: ov.cgpa != null ? ov.cgpa.toFixed(2) + ' / 4.00' : '—' })]),
-      el('div', null, [el('span', { text: 'Letter Grade' }), el('strong', { text: ov.cgpa != null ? C.letterFromGPA(ov.cgpa) : '—' })]),
-      el('div', null, [el('span', { text: 'Class' }), el('strong', { text: cls ? cls.label : '—' })]),
-      el('div', null, [el('span', { text: 'Credits Counted' }), el('strong', { text: ov.credits + ' / ' + ov.totalCredits })])
+    ps.appendChild(el('div', { className: 'p-meta-grid' }, [
+      el('div', null, [el('span', { text: isSingleYear ? activeYr.label + ' GPA' : 'Cumulative CGPA' }), el('strong', { text: score != null ? score.toFixed(2) + ' / 4.00' : '—' })]),
+      el('div', null, [el('span', { text: 'Letter Grade' }), el('strong', { text: score != null ? C.letterFromGPA(score) : '—' })]),
+      el('div', null, [el('span', { text: 'Class Standing' }), el('strong', { text: cls ? cls.label : '—' })]),
+      el('div', null, [el('span', { text: 'Credits Counted' }), el('strong', { text: earnedCr + ' / ' + totalCr })])
     ]));
 
     var tbody = el('tbody');
-    ov.years.forEach(function (yr) {
-      tbody.appendChild(el('tr', null, [
-        el('td', { text: yr.label }),
-        el('td', { className: 'num', text: yr.credits + ' / ' + yr.total }),
-        el('td', { className: 'num', text: yr.gpa != null ? yr.gpa.toFixed(2) : '—' }),
-        el('td', { className: 'num', text: yr.gpa != null ? C.letterFromGPA(yr.gpa) : '—' })
+    if (isSingleYear && activeYr.official) {
+      var st = yearStore(activeYr.id);
+      C.resolveCourses(activeYr.official.items, st.sel).forEach(function (c) {
+        var l = st.g[c.code] || '—';
+        var gObj = C.gradeByLetter(l);
+        tbody.appendChild(el('tr', null, [
+          el('td', { className: 'num', text: c.code || '' }),
+          el('td', { text: c.name }),
+          el('td', { className: 'num', text: c.nonCredit ? 'NC' : String(c.credits) }),
+          el('td', { className: 'num', text: l }),
+          el('td', { className: 'num', text: gObj ? gObj.point.toFixed(2) : '—' })
+        ]));
+      });
+      ps.appendChild(el('table', { className: 'p-table' }, [
+        el('thead', null, el('tr', null, [
+          el('th', { className: 'num', text: 'Code' }),
+          el('th', { text: 'Course Title' }),
+          el('th', { className: 'num', text: 'Credits' }),
+          el('th', { className: 'num', text: 'Grade' }),
+          el('th', { className: 'num', text: 'Point' })
+        ])),
+        tbody
       ]));
-    });
-    sheet.appendChild(el('table', { className: 'print-table' }, [
-      el('thead', null, el('tr', null, [
-        el('th', { text: 'Year' }),
-        el('th', { className: 'num', text: 'Credits' }),
-        el('th', { className: 'num', text: 'GPA' }),
-        el('th', { className: 'num', text: 'Letter' })
-      ])),
-      tbody
-    ]));
+    } else {
+      ov.years.forEach(function (yr) {
+        tbody.appendChild(el('tr', null, [
+          el('td', { text: yr.label }),
+          el('td', { className: 'num', text: yr.credits + ' / ' + yr.total }),
+          el('td', { className: 'num', text: yr.gpa != null ? yr.gpa.toFixed(2) : '—' }),
+          el('td', { className: 'num', text: yr.gpa != null ? C.letterFromGPA(yr.gpa) : '—' })
+        ]));
+      });
+      ps.appendChild(el('table', { className: 'p-table' }, [
+        el('thead', null, el('tr', null, [
+          el('th', { text: 'Academic Year' }),
+          el('th', { className: 'num', text: 'Credits' }),
+          el('th', { className: 'num', text: 'GPA' }),
+          el('th', { className: 'num', text: 'Letter' })
+        ])),
+        tbody
+      ]));
+    }
 
-    sheet.appendChild(el('p', {
-      className: 'print-foot',
-      text: 'Generated with NU CGPA Calculator. Unofficial student calculation — your official National University marksheet is always final.'
+    ps.appendChild(el('p', {
+      className: 'p-foot',
+      text: 'Generated locally with NU CGPA Calculator (https://mamun-abdu.github.io/nu-cgpa-calculator/). Unofficial student summary — your official National University marksheet is always final.'
     }));
-
     window.print();
   }
 
-  /* ---------- Modal & Theme ---------- */
-  function populateScaleModal() {
-    var tbody = $('scale-tbody');
-    clearNode(tbody);
-    C.GRADES.forEach(function (g) {
-      tbody.appendChild(el('tr', null, [
-        el('td', { text: g.range }),
-        el('td', { text: g.letter }),
-        el('td', { text: g.point.toFixed(2) }),
-        el('td', { lang: 'bn', text: g.rangeBn })
-      ]));
-    });
-  }
-
-  function toggleTheme() {
-    var isDark = document.documentElement.dataset.theme === 'dark';
-    var next = isDark ? 'light' : 'dark';
-    if (next === 'dark') document.documentElement.dataset.theme = 'dark';
-    else delete document.documentElement.dataset.theme;
-    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
-  }
-
-  /* ---------- Render Orchestration ---------- */
-  function updateLiveChrome() {
-    var ov = computeOverall();
-    renderSummary(ov);
-    renderTabs(ov);
-  }
-
+  /* ---------- Render All ---------- */
   function renderAll() {
-    populateSessionSelect();
-    ensureValidTab();
+    populateSelectors();
+    ensureValidYear();
     var ov = computeOverall();
-    renderSummary(ov);
-    renderTabs(ov);
+    renderHero(ov);
+    renderNavState();
 
     var root = $('view-root');
     clearNode(root);
-
-    if (state.dept === '__quick__') {
-      if (state.tab === 'overview') renderOverview(root, ov);
-      else renderQuickView(root, ov);
-      return;
-    }
-
-    if (state.tab === 'overview') {
-      renderOverview(root, ov);
-      return;
-    }
-
-    var ys = currentYears();
-    var active = ys[0];
-    for (var i = 0; i < ys.length; i++) {
-      if (ys[i].id === state.tab) { active = ys[i]; break; }
-    }
-    renderCourseView(root, active);
+    if (state.nav === 'year') renderYearView(root, ov);
+    else if (state.nav === 'cumulative') renderCumulativeView(root, ov);
+    else if (state.nav === 'target') renderTargetView(root, ov);
+    else renderScaleView(root);
   }
 
-  /* ---------- Boot ---------- */
-  populateDeptSelect();
-  populateScaleModal();
+  /* ---------- Event Wiring & PWA ---------- */
+  document.querySelectorAll('#prog-pills .prog-pill').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.programme = btn.dataset.prog;
+      if (state.programme === 'custom') state.dept = '__custom__';
+      else if (state.dept === '__custom__') state.dept = 'statistics';
+      saveState();
+      renderAll();
+    });
+  });
 
   $('dept-select').addEventListener('change', function (e) {
     state.dept = e.target.value;
-    state.tab = state.dept === '__quick__' ? 'quick' : currentYears()[0].id;
+    if (state.dept === '__custom__' && state.programme !== 'custom') state.programme = 'custom';
+    else if (state.dept !== '__custom__' && state.programme === 'custom') state.programme = 'honours';
     saveState();
     renderAll();
   });
 
   $('session-select').addEventListener('change', function (e) {
     state.session = e.target.value;
-    state.tab = currentYears()[0].id;
     saveState();
     renderAll();
   });
 
-  $('theme-btn').addEventListener('click', toggleTheme);
-  $('print-quick-btn').addEventListener('click', triggerPrint);
-  $('import-file').addEventListener('change', handleImportFile);
+  document.querySelectorAll('[data-nav]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.nav = btn.dataset.nav;
+      saveState();
+      renderAll();
+    });
+  });
 
-  var modal = $('scale-modal');
-  $('scale-btn').addEventListener('click', function () {
-    if (typeof modal.showModal === 'function') modal.showModal();
-    else modal.setAttribute('open', '');
+  $('theme-btn').addEventListener('click', function () {
+    var dark = document.documentElement.dataset.theme === 'dark';
+    if (dark) { delete document.documentElement.dataset.theme; try { localStorage.setItem(THEME_KEY, 'light'); } catch (e) {} }
+    else { document.documentElement.dataset.theme = 'dark'; try { localStorage.setItem(THEME_KEY, 'dark'); } catch (e) {} }
   });
-  $('scale-close').addEventListener('click', function () {
-    if (typeof modal.close === 'function') modal.close();
-    else modal.removeAttribute('open');
+
+  $('pdf-quick-btn').addEventListener('click', function () {
+    triggerPrint(state.nav === 'year' ? 'year' : 'cumulative');
   });
-  modal.addEventListener('click', function (e) {
-    if (e.target === modal && typeof modal.close === 'function') modal.close();
+
+  $('paste-apply').addEventListener('click', applyPastedResult);
+  $('paste-close').addEventListener('click', function () { $('paste-modal').close(); });
+  $('paste-cancel').addEventListener('click', function () { $('paste-modal').close(); });
+  $('import-file').addEventListener('change', handleImport);
+
+  // PWA Install button + Service Worker registration
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
   });
+
+  $('install-btn').addEventListener('click', function () {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(function () { deferredPrompt = null; });
+    } else {
+      var m = $('install-modal');
+      if (typeof m.showModal === 'function') m.showModal(); else m.setAttribute('open', '');
+    }
+  });
+  $('install-close').addEventListener('click', function () { $('install-modal').close(); });
+  $('install-ok').addEventListener('click', function () { $('install-modal').close(); });
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
+    });
+  }
 
   renderAll();
 })();

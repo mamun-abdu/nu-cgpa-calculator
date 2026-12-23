@@ -38,9 +38,22 @@ for (const h of ['Content-Security-Policy:', 'X-Content-Type-Options: nosniff', 
   assert.ok(headers.includes(h), '_headers missing: ' + h);
 }
 
-// 5. Required local assets exist
-for (const rel of ['icon.svg', 'og.png', 'css/style.css', 'js/theme.js', 'js/syllabus.js', 'js/calc.js', 'js/app.js']) {
+// 5. Required PWA manifest, Service Worker, fonts, icons & core assets exist
+const required = [
+  'icon.svg', 'og.png', 'manifest.webmanifest', 'sw.js',
+  'css/style.css', 'js/theme.js', 'js/syllabus.js', 'js/calc.js', 'js/app.js',
+  'fonts/plus-jakarta-sans.woff', 'fonts/jetbrains-mono.woff',
+  'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'
+];
+for (const rel of required) {
   assert.ok(fs.existsSync(path.join(root, rel)), 'Missing required asset: ' + rel);
 }
 
-console.log('verify-site: OK (strict CSP, zero inline scripts, security headers, assets verified)');
+// 6. Validate manifest.webmanifest JSON & sw.js cache list
+const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.webmanifest'), 'utf8'));
+assert.equal(manifest.display, 'standalone');
+assert.ok(Array.isArray(manifest.icons) && manifest.icons.length >= 3, 'Manifest missing PWA icons');
+const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
+assert.ok(sw.includes('nu-cgpa-v3.0.0') && sw.includes('./manifest.webmanifest'), 'sw.js missing v3 cache or manifest');
+
+console.log('verify-site: OK (strict CSP, zero inline scripts, PWA manifest & SW, fonts, icons & headers verified)');

@@ -232,7 +232,84 @@
     return next;
   }
 
+
+  var NU_SESSIONS = [
+    '2025-26', '2024-25', '2023-24', '2022-23', '2021-22', '2020-21',
+    '2019-20', '2018-19', '2017-18', '2016-17', '2015-16', '2014-15', '2013-14'
+  ];
+
+  // Maps Programme + Department + real NU Session (e.g. "2024-25") to the exact official syllabus key.
+  function resolveSyllabusForSession(programme, deptId, sessionStr) {
+    if (programme === 'masters') {
+      return { level: 'masters', syl: 'final', label: 'Masters Final Syllabus', badge: 'Masters' };
+    }
+    if (programme === 'prelim') {
+      return { level: 'prelim', syl: 'final', label: 'Preliminary to Masters', badge: 'Preliminary' };
+    }
+    if (programme === 'custom' || deptId === '__custom__') {
+      return { level: 'custom', syl: 'custom', label: 'Custom / Degree Pass', badge: 'Custom' };
+    }
+    var m = String(sessionStr || '2023-24').match(/(20\d{2})/);
+    var startYear = m ? parseInt(m[1], 10) : 2023;
+    if (deptId === 'cse' && startYear >= 2017) {
+      return {
+        level: 'honours',
+        syl: '2017',
+        label: 'CSE 2017–18+ Syllabus',
+        badge: 'CSE 2017+'
+      };
+    }
+    if (startYear >= 2024) {
+      return {
+        level: 'honours',
+        syl: '2024',
+        label: '2024–25+ New Syllabus',
+        badge: '2024–25+ New'
+      };
+    }
+    return {
+      level: 'honours',
+      syl: '2013',
+      label: '2013–14 to 2023–24 Syllabus',
+      badge: '2013–24 Old'
+    };
+  }
+
+  // Client-side parser for copy-pasted results.nu.ac.bd marksheet tables.
+  // Extracts { grades: { [code]: letter }, matched: number } from text lines.
+  function parseNuResultText(rawText) {
+    var grades = {};
+    var matched = 0;
+    if (typeof rawText !== 'string' || !rawText.trim()) return { grades: grades, matched: 0 };
+    var normalized = rawText.replace(/[০-৯]/g, function (c) {
+      return String(c.charCodeAt(0) - 0x09e6);
+    });
+    var lines = normalized.split(/\r?\n/);
+    var validGradeRe = /(?:^|[\s|:\-\t,])(A\+|A-|A|B\+|B-|B|C\+|C|D|F)(?=$|[\s|:\-\t,.])/g;
+
+    lines.forEach(function (line) {
+      var codeMatch = line.match(/\b(\d{6,7})\b/);
+      if (!codeMatch) return;
+      var code = codeMatch[1];
+      var afterCode = line.slice(codeMatch.index + code.length);
+      var lastLetter = null;
+      var gm;
+      validGradeRe.lastIndex = 0;
+      while ((gm = validGradeRe.exec(afterCode)) !== null) {
+        lastLetter = gm[1];
+      }
+      if (lastLetter && BY_LETTER[lastLetter]) {
+        if (!grades[code]) matched++;
+        grades[code] = lastLetter;
+      }
+    });
+    return { grades: grades, matched: matched };
+  }
+
   var api = {
+    NU_SESSIONS: NU_SESSIONS,
+    resolveSyllabusForSession: resolveSyllabusForSession,
+    parseNuResultText: parseNuResultText,
     GRADES: GRADES,
     NU_CLASSES: NU_CLASSES,
     round2: round2,

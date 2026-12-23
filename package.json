@@ -1,8 +1,8 @@
 {
   "name": "nu-cgpa-calculator",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "private": true,
-  "description": "GPA and CGPA calculator for National University Bangladesh Honours, Masters, and Preliminary students across 32 departments (2013-24 & 2024-25+ syllabi)",
+  "description": "Mobile-first installable PWA GPA and CGPA calculator for National University Bangladesh (32 departments, 2013-24 & 2024-25+ syllabi, Paste NU Result, Target Solver & PDF transcript)",
   "scripts": {
     "test": "node --test test/*.test.js",
     "verify": "node scripts/verify-site.js",

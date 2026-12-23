@@ -1,23 +1,18 @@
 # NU CGPA Calculator
 
-Clean, official-syllabus GPA and CGPA calculator for **National University, Bangladesh** students — Honours (2013–14 to 2023–24 & 2024–25+ new syllabus), Masters, and Preliminary to Masters across **32 departments**, plus **Quick Year-by-Year GPA** and **Custom Courses** for any department.
+Mobile-first, installable offline PWA GPA & CGPA calculator for **National University, Bangladesh** — supporting **32 official departments** across Honours (2013–14 to 2023–24 & 2024–25+ new syllabus), CSE 2017–18+, Masters, Preliminary to Masters, and Custom / Degree Pass.
 
-**Live site:** https://mamun-abdu.github.io/nu-cgpa-calculator/
+**Live app:** https://mamun-abdu.github.io/nu-cgpa-calculator/
 
-## Key Features
-- **Uncluttered year-by-year tabs**: One academic year on screen at a time, with live sticky CGPA, NU letter grade, Honours Class (**First / Second / Third Class**), and SVG credit progress ring.
-- **Old & New Syllabus support**: Switch cleanly between **2013–14 to 2023–24 (Old Syllabus)**, **2024–25+ (New Syllabus)**, **CSE 2017–18+**, **Masters Final**, and **Preliminary to Masters**.
-- **Works for every department**: 32 official NU departments verified against NU's syllabus PDFs (see [SOURCES.md](SOURCES.md)), plus **Quick Year-by-Year GPA** and **Custom Courses (Any Department)**.
-- **Grade or Marks entry**: Enter letter grades or raw marks (automatically scaled to each paper's exact full marks — 50, 75, or 100, with Bangla digit support).
-- **Target CGPA Solver**: Calculates the exact average GPA needed across remaining credits for First Class (3.00), 3.25, 3.50, 3.75, or any custom target.
-- **Print Transcript & JSON Backup**: Clean `@media print` academic summary and local JSON export/import. 100% client-side — your grades never leave your browser.
+## Highlights (v3.0.0)
+- **Installable Mobile App Shell (PWA)**: Offline Service Worker (`sw.js`), `manifest.webmanifest`, crisp PNG/maskable icons, self-hosted Plus Jakarta Sans + JetBrains Mono fonts, Lucide SVG icons, and mobile bottom navigation (`Year GPA`, `Cumulative`, `Target`, `Scale`).
+- **Guided Bangladeshi NU Flow**: Pick **Programme → Department → Session** (real NU sessions `2025–26` down to `2013–14` automatically map to the right official syllabus) → **Year GPA** or **Cumulative CGPA**.
+- **Paste Official NU Result**: Copy-paste your marksheet table from `results.nu.ac.bd` to auto-fill grades by course code 100% locally.
+- **Cumulative Yes/No Toggle**: Already know your yearly GPAs? Enter them for instant credit-weighted CGPA; otherwise roll up live from your course grades.
+- **Target CGPA Solver & Save as PDF**: Solve required GPA for First Class (3.00), 3.25, 3.50, 3.75, or custom targets, and print/save a crisp A4 PDF transcript for any single year or cumulative degree.
 
 ## Development & Verification
 ```bash
-npm test      # 38 unit & official syllabus total-credit tests
-npm run verify # Strict CSP, zero inline scripts, security headers & asset checks
-npm start     # Local static server on http://localhost:8080
+npm test       # 40 unit, syllabus-total, session-mapping & result-parser tests
+npm run verify # Strict CSP, zero inline scripts, PWA manifest/SW, fonts & icons check
 ```
-
-## License
-MIT
