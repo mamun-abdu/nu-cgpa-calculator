@@ -1,5 +1,5 @@
-/* NU CGPA Calculator v3.0.0 — Offline-first Service Worker */
-const CACHE = 'nu-cgpa-v3.0.0';
+/* NU CGPA Calculator v3.1.0 — Offline-first Service Worker */
+const CACHE = 'nu-cgpa-v3.1.0';
 const ASSETS = [
   './',
   './index.html',
@@ -10,8 +10,11 @@ const ASSETS = [
   './js/theme.js',
   './js/syllabus.js',
   './js/calc.js',
+  './js/i18n.js',
+  './js/card.js',
   './js/app.js',
   './fonts/plus-jakarta-sans.woff',
+  './fonts/hind-siliguri.woff',
   './fonts/jetbrains-mono.woff',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -20,34 +23,23 @@ const ASSETS = [
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting())
-  );
+  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
-
 self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
-  );
+  event.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
-
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   event.respondWith(
-    caches.match(req).then((cached) => {
-      if (cached) return cached;
-      return fetch(req).then((res) => {
-        if (res && res.status === 200 && res.type === 'basic') {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(req, copy));
-        }
-        return res;
-      }).catch(() => caches.match('./index.html'));
-    })
+    caches.match(req).then((cached) => cached || fetch(req).then((res) => {
+      if (res && res.status === 200 && res.type === 'basic') {
+        const copy = res.clone();
+        caches.open(CACHE).then((c) => c.put(req, copy));
+      }
+      return res;
+    }).catch(() => caches.match('./index.html')))
   );
 });

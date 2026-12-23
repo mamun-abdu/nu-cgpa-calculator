@@ -6,14 +6,14 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
   <meta name="referrer" content="no-referrer">
   <title>NU CGPA Calculator · National University Bangladesh</title>
-  <meta name="description" content="Installable mobile-first GPA and CGPA calculator for National University Bangladesh — 32 official departments, 2013–24 &amp; 2024–25+ syllabi, Paste NU Result, Target Solver &amp; PDF transcript.">
+  <meta name="description" content="Installable mobile-first GPA &amp; CGPA calculator for National University Bangladesh — 32 departments, 2013–24 &amp; 2024–25+ syllabi, Bangla/EN UI, Retake Simulator, Shareable Result Card &amp; PDF transcript.">
   <meta name="theme-color" content="#114B32">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="NU CGPA">
   <meta property="og:type" content="website">
   <meta property="og:title" content="NU CGPA Calculator · National University Bangladesh">
-  <meta property="og:description" content="Official-syllabus GPA &amp; CGPA calculator for National University Bangladesh (32 departments, 2013–24 &amp; 2024–25+ syllabi, offline PWA).">
+  <meta property="og:description" content="Official-syllabus GPA &amp; CGPA calculator for National University Bangladesh (32 departments, 2013–24 &amp; 2024–25+ syllabi, Bangla/EN offline PWA).">
   <meta property="og:image" content="https://mamun-abdu.github.io/nu-cgpa-calculator/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="manifest" href="manifest.webmanifest">
@@ -29,16 +29,17 @@
         <img class="brand-mark" src="icon.svg" width="34" height="34" alt="">
         <div class="brand-text">
           <div class="brand-row">
-            <span class="brand-title">NU CGPA</span>
+            <span id="brand-title" class="brand-title">NU CGPA</span>
             <span id="syl-pill" class="syl-pill">2013–24 Old</span>
           </div>
-          <span class="brand-sub" lang="bn">জাতীয় বিশ্ববিদ্যালয় · বাংলাদেশ</span>
+          <span id="brand-sub" class="brand-sub">National University · Bangladesh</span>
         </div>
       </a>
       <div class="appbar-actions">
+        <button id="lang-btn" class="btn-lang" type="button" aria-label="Switch language">বাংলা</button>
         <button id="install-btn" class="btn-install" type="button" aria-label="Install app">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
-          <span>Install</span>
+          <span id="install-label">Install</span>
         </button>
         <button id="theme-btn" class="btn-icon" type="button" aria-label="Toggle theme" title="Toggle light or dark mode">
           <svg class="ic ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
@@ -71,14 +72,18 @@
         </div>
       </div>
       <div class="hero-right">
-        <button id="pdf-quick-btn" class="btn-hero-pdf" type="button">
+        <button id="card-quick-btn" class="btn-hero-pdf" type="button" title="Download shareable PNG Result Card">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+          <span id="card-quick-label">Result Card</span>
+        </button>
+        <button id="pdf-quick-btn" class="btn-hero-pdf" type="button" title="Save A4 PDF Transcript">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
-          <span>Save PDF</span>
+          <span id="pdf-quick-label">Save PDF</span>
         </button>
       </div>
     </section>
 
-    <!-- Guided Setup Card: Programme -> Department -> Session -->
+    <!-- Guided Setup Card: Programme -> Searchable Department -> Session -->
     <section class="setup-card" aria-label="Academic profile selection">
       <div class="prog-row" id="prog-pills" role="group" aria-label="Programme">
         <button type="button" class="prog-pill" data-prog="honours" aria-pressed="true">Honours</button>
@@ -87,34 +92,38 @@
         <button type="button" class="prog-pill" data-prog="custom" aria-pressed="false">Custom / Pass</button>
       </div>
       <div class="setup-selects">
-        <label class="field">
-          <span class="field-label">Department <span class="bn" lang="bn">বিভাগ</span></span>
-          <select id="dept-select" class="select"></select>
-        </label>
+        <div class="field">
+          <span id="dept-field-label" class="field-label">Department</span>
+          <button id="dept-picker-btn" class="picker-btn" type="button" aria-haspopup="dialog" aria-controls="dept-modal">
+            <span id="dept-picker-text" class="picker-text">Statistics</span>
+            <span id="dept-picker-fac" class="fac-tag">B.Sc.</span>
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+        </div>
         <label class="field" id="session-field">
-          <span class="field-label">Session <span class="bn" lang="bn">সেশন</span></span>
+          <span id="session-field-label" class="field-label">Session</span>
           <select id="session-select" class="select"></select>
         </label>
       </div>
     </section>
 
-    <!-- Desktop Primary Nav (hidden on mobile where bottom nav takes over) -->
+    <!-- Desktop Primary Nav -->
     <nav class="desk-nav" aria-label="Primary navigation">
       <button type="button" class="desk-tab" data-nav="year" aria-current="page">
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-        <span>Year GPA</span>
+        <span data-i18n="navYear">Year GPA</span>
       </button>
       <button type="button" class="desk-tab" data-nav="cumulative">
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-        <span>Cumulative CGPA</span>
+        <span data-i18n="navCumulativeLong">Cumulative CGPA</span>
       </button>
       <button type="button" class="desk-tab" data-nav="target">
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
-        <span>Target Solver</span>
+        <span data-i18n="navTargetLong">Target &amp; Retake</span>
       </button>
       <button type="button" class="desk-tab" data-nav="scale">
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
-        <span>Grade Scale</span>
+        <span data-i18n="navScaleLong">Grade Scale</span>
       </button>
     </nav>
 
@@ -125,38 +134,58 @@
   <nav class="bottom-nav" aria-label="App navigation">
     <button type="button" class="bnav-btn" data-nav="year" aria-current="page">
       <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-      <span>Year GPA</span>
+      <span data-i18n="navYear">Year GPA</span>
     </button>
     <button type="button" class="bnav-btn" data-nav="cumulative">
       <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-      <span>Cumulative</span>
+      <span data-i18n="navCumulative">Cumulative</span>
     </button>
     <button type="button" class="bnav-btn" data-nav="target">
       <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
-      <span>Target</span>
+      <span data-i18n="navTarget">Target</span>
     </button>
     <button type="button" class="bnav-btn" data-nav="scale">
       <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
-      <span>Scale</span>
+      <span data-i18n="navScale">Scale</span>
     </button>
   </nav>
 
   <!-- Dedicated Print / PDF Transcript Container -->
   <section id="print-sheet" class="print-only" aria-hidden="true"></section>
 
+  <!-- Searchable 32-Department Picker Modal -->
+  <dialog id="dept-modal" class="modal" aria-labelledby="dept-modal-title">
+    <div class="modal-head">
+      <div>
+        <h2 id="dept-modal-title">Select Department</h2>
+        <p class="modal-sub">32 official National University departments + Custom</p>
+      </div>
+      <button id="dept-close" class="btn-icon" type="button" aria-label="Close">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="search-wrap">
+        <svg class="ic search-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="dept-search" class="input search-input" type="search" placeholder="Search 32 departments or BSc, BA, BSS, BBA…" autocomplete="off">
+      </div>
+      <div id="dept-list" class="dept-list" role="listbox"></div>
+    </div>
+  </dialog>
+
   <!-- Paste NU Result Modal -->
   <dialog id="paste-modal" class="modal" aria-labelledby="paste-modal-title">
     <div class="modal-head">
       <div>
         <h2 id="paste-modal-title">Paste Official NU Result</h2>
-        <p class="modal-sub">Copy your result table from <a href="https://results.nu.ac.bd/" target="_blank" rel="noopener noreferrer">results.nu.ac.bd</a> and paste below to auto-fill grades by course code.</p>
+        <p id="paste-modal-sub" class="modal-sub">Copy your result table from <a href="https://results.nu.ac.bd/" target="_blank" rel="noopener noreferrer">results.nu.ac.bd</a> and paste below to auto-fill grades.</p>
       </div>
       <button id="paste-close" class="btn-icon" type="button" aria-label="Close">
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
       </button>
     </div>
     <div class="modal-body">
-      <textarea id="paste-input" class="paste-area" rows="7" placeholder="Example:&#10;213601  Introductory Statistics  4  A+&#10;213603  Introductory Probability  4  A-&#10;213604  Lab 1: Descriptive Statistics  2  A"></textarea>
+      <textarea id="paste-input" class="paste-area" rows="7" placeholder="213601  Introductory Statistics  4  A+&#10;213603  Introductory Probability  4  A-&#10;213604  Lab 1: Descriptive Statistics  2  A"></textarea>
       <p id="paste-status" class="paste-status">Runs 100% locally in your browser — nothing is uploaded.</p>
       <div class="modal-actions">
         <button id="paste-cancel" class="btn-outline" type="button">Cancel</button>
@@ -165,12 +194,12 @@
     </div>
   </dialog>
 
-  <!-- Install App Guide Modal (for iOS / browsers without beforeinstallprompt) -->
+  <!-- Install App Guide Modal -->
   <dialog id="install-modal" class="modal" aria-labelledby="install-modal-title">
     <div class="modal-head">
       <div>
         <h2 id="install-modal-title">Install NU CGPA App</h2>
-        <p class="modal-sub">Works offline like a native app on Android &amp; iPhone.</p>
+        <p id="install-modal-sub" class="modal-sub">Works offline like a native app on Android &amp; iPhone.</p>
       </div>
       <button id="install-close" class="btn-icon" type="button" aria-label="Close">
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
@@ -179,7 +208,7 @@
     <div class="modal-body">
       <div class="install-steps">
         <div class="install-step"><strong>Android (Chrome):</strong> Tap the 3-dot menu (⋮) → <em>Add to Home screen</em> or <em>Install app</em>.</div>
-        <div class="install-step"><strong>iPhone / iPad (Safari):</strong> Tap the <em>Share</em> button → <em>Add to Home Screen</em>.</div>
+        <div class="install-step"><strong>iPhone / iPad (Safari):</strong> Tap <em>Share</em> → <em>Add to Home Screen</em>.</div>
         <div class="install-step"><strong>Desktop (Chrome / Edge):</strong> Click the install icon in the address bar.</div>
       </div>
       <div class="modal-actions">
@@ -192,6 +221,8 @@
 
   <script src="js/syllabus.js"></script>
   <script src="js/calc.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/card.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

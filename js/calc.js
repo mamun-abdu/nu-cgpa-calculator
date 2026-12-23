@@ -306,7 +306,67 @@
     return { grades: grades, matched: matched };
   }
 
+
+  var LOW_GRADES = { F: 0, D: 1, C: 2, 'C+': 3, 'B-': 4 };
+
+  // Retake / Improvement Simulator.
+  // entries: [{ id, code, name, yearLabel, credits, letter }]
+  // upgrades: { [id]: newLetter }
+  function simulateImprovements(entries, upgrades) {
+    var list = Array.isArray(entries) ? entries : [];
+    var up = upgrades && typeof upgrades === 'object' ? upgrades : {};
+
+    var beforeEntries = [];
+    var afterEntries = [];
+    var candidates = [];
+
+    list.forEach(function (e) {
+      if (!e || !(e.credits > 0)) return;
+      var curG = gradeByLetter(e.letter);
+      if (!curG) return;
+      beforeEntries.push({ credits: e.credits, letter: curG.letter });
+
+      var simLetter = up[e.id] && gradeByLetter(up[e.id]) ? up[e.id] : curG.letter;
+      afterEntries.push({ credits: e.credits, letter: simLetter });
+
+      if (Object.prototype.hasOwnProperty.call(LOW_GRADES, curG.letter)) {
+        candidates.push({
+          id: e.id,
+          code: e.code || '',
+          name: e.name || '',
+          yearLabel: e.yearLabel || '',
+          credits: e.credits,
+          letter: curG.letter,
+          point: curG.point,
+          simLetter: simLetter,
+          rank: LOW_GRADES[curG.letter]
+        });
+      }
+    });
+
+    // Sort candidates worst-grade first, then highest credits first
+    candidates.sort(function (a, b) {
+      if (a.rank !== b.rank) return a.rank - b.rank;
+      return b.credits - a.credits;
+    });
+
+    var bRes = computeGPA(beforeEntries);
+    var aRes = computeGPA(afterEntries);
+    var bCls = nuClassFromCGPA(bRes.gpa);
+    var aCls = nuClassFromCGPA(aRes.gpa);
+    var delta = (bRes.gpa != null && aRes.gpa != null) ? round2(aRes.gpa - bRes.gpa) : 0;
+
+    return {
+      before: { cgpa: bRes.gpa, credits: bRes.credits, points: bRes.points, classInfo: bCls },
+      after: { cgpa: aRes.gpa, credits: aRes.credits, points: aRes.points, classInfo: aCls },
+      delta: delta,
+      crossedClass: !!(bCls && aCls && bCls.id !== aCls.id),
+      candidates: candidates
+    };
+  }
+
   var api = {
+    simulateImprovements: simulateImprovements,
     NU_SESSIONS: NU_SESSIONS,
     resolveSyllabusForSession: resolveSyllabusForSession,
     parseNuResultText: parseNuResultText,
