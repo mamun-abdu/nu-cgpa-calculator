@@ -1,0 +1,46 @@
+#!/usr/bin/env node
+'use strict';
+
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+
+const root = path.resolve(__dirname, '..');
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const headers = fs.readFileSync(path.join(root, '_headers'), 'utf8');
+
+// 1. Zero inline <script> blocks
+const scriptTags = html.match(/<script\b[^>]*>([\s\S]*?)<\/script>/gi) || [];
+for (const tag of scriptTags) {
+  const hasSrc = /\bsrc\s*=\s*["'][^"']+["']/i.test(tag);
+  const body = tag.replace(/^<script\b[^>]*>/i, '').replace(/<\/script>$/i, '').trim();
+  assert.ok(hasSrc && body === '', 'Inline <script> is forbidden: ' + tag.slice(0, 80));
+}
+
+// 2. Strict CSP & referrer meta tags
+const cspMatch = html.match(/<meta\s+http-equiv="Content-Security-Policy"\s+content="([^"]+)"/i);
+assert.ok(cspMatch, 'Missing Content-Security-Policy meta tag');
+const csp = cspMatch[1];
+for (const directive of ["default-src 'self'", "script-src 'self'", "object-src 'none'", "base-uri 'self'", "form-action 'self'"]) {
+  assert.ok(csp.includes(directive), 'CSP missing directive: ' + directive);
+}
+assert.ok(!csp.includes('unsafe-inline') && !csp.includes('unsafe-eval'), 'CSP must not allow unsafe-inline or unsafe-eval');
+assert.ok(/<meta\s+name="referrer"\s+content="no-referrer"/i.test(html), 'Missing no-referrer meta tag');
+
+// 3. Every target="_blank" link has rel="noopener noreferrer"
+const blankLinks = html.match(/<a\b[^>]*target=["']_blank["'][^>]*>/gi) || [];
+for (const link of blankLinks) {
+  assert.ok(/rel=["'][^"']*noopener[^"']*noreferrer[^"']*["']/i.test(link), 'External link missing rel="noopener noreferrer": ' + link);
+}
+
+// 4. Required security headers in _headers
+for (const h of ['Content-Security-Policy:', 'X-Content-Type-Options: nosniff', 'X-Frame-Options: DENY', 'Referrer-Policy: no-referrer', 'Permissions-Policy:']) {
+  assert.ok(headers.includes(h), '_headers missing: ' + h);
+}
+
+// 5. Required local assets exist
+for (const rel of ['icon.svg', 'og.png', 'css/style.css', 'js/theme.js', 'js/syllabus.js', 'js/calc.js', 'js/app.js']) {
+  assert.ok(fs.existsSync(path.join(root, rel)), 'Missing required asset: ' + rel);
+}
+
+console.log('verify-site: OK (strict CSP, zero inline scripts, security headers, assets verified)');
