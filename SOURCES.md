@@ -174,3 +174,12 @@ These are all cases where the table uses merged cells or a heading like "any two
 - Whether the 2009-10 Pali Honours syllabus (old 4-digit codes) is what Pali students of sessions 2013-14 to 2023-24 actually sit.
 - Whether any Preliminary department changed its courses after the 2016-17 syllabus.
 - NU's Honours page also links some "revised" single-year files (for example `100-History-Revised-2nd-Year.pdf`, `98-English-Revised-2nd-Year.zip`). We have not checked which sessions they apply to.
+
+## Bundled fonts
+
+| Font | Use | License & Source |
+|---|---|---|
+| SolaimanLipi | Bangla body & UI typography (classic Bangladeshi editorial style) | SIL Open Font License 1.0 ([OmicronLab](https://www.omicronlab.com/bangla-fonts.html)) |
+| Tiro Bangla | Bangla display & heading typography | SIL Open Font License 1.1 ([Google Fonts](https://fonts.google.com/specimen/Tiro+Bangla)) |
+| Hanken Grotesk | English UI typography | SIL Open Font License 1.1 ([Google Fonts](https://fonts.google.com/specimen/Hanken+Grotesk)) |
+| Literata | Display numerals & headings | SIL Open Font License 1.1 ([Google Fonts](https://fonts.google.com/specimen/Literata)) |

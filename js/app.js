@@ -598,7 +598,11 @@
         return el('button', { type: 'button', class: 'scope', 'data-scope': o.id, 'aria-pressed': String(scope === o.id), text: o.label, onclick: function () { scope = o.id; render(); } });
       })));
     }
-    root.appendChild(el('div', { class: 'view-head' }, el('h1', { text: sm.term ? tr('termResult', { term: termLabel(sm.term) }) : tr('resultTitle') })));
+    var hasCum = sm.term && sm.o && sm.o.cgpa != null && sm.o.credits > sm.credits;
+    root.appendChild(el('div', { class: 'view-head' }, [
+      el('h1', { text: sm.term ? tr('termResult', { term: termLabel(sm.term) }) : tr('resultTitle') }),
+      hasCum ? el('span', { class: 'cum-pill' }, [el('span', { text: tr('cumulative') + ':' }), el('b', { text: fmt(sm.o.cgpa) })]) : null
+    ]));
     if (sm.term) {
       var cs = termCourses(pl, sm.term);
       if (!cs.length) {
@@ -607,10 +611,20 @@
         return;
       }
       root.appendChild(el('div', { class: 'ledger' }, el('table', { class: 'table' }, [
-        el('thead', null, el('tr', null, [el('th', { text: tr('courseName') }), el('th', { class: 'r', text: tr('credits') }), el('th', { class: 'r', text: tr('gradeMode') })])),
+        el('thead', null, el('tr', null, [
+          el('th', { text: tr('courseName') }),
+          el('th', { class: 'r', text: tr('credits') }),
+          el('th', { class: 'r', text: tr('gradeMode') }),
+          el('th', { class: 'r', text: tr('point') })
+        ])),
         el('tbody', null, cs.map(function (c) {
-          return el('tr', null, [el('td', null, [el('span', { class: 'course-name', text: c.name }), c.code ? el('span', { class: 'course-meta block', text: c.code }) : null]),
-            el('td', { class: 'r', text: num(c.credits) }), el('td', { class: 'r' }, el('span', { class: 'gbadge t-' + tier(c.letter), text: c.letter }))]);
+          var g = C.gradeByLetter(c.letter);
+          return el('tr', null, [
+            el('td', null, [el('span', { class: 'course-name', text: c.name }), c.code ? el('span', { class: 'course-meta block', text: c.code }) : null]),
+            el('td', { class: 'r', text: num(c.credits) }),
+            el('td', { class: 'r' }, el('span', { class: 'gbadge t-' + tier(c.letter), text: c.letter })),
+            el('td', { class: 'r gp', text: g ? g.point.toFixed(2) : '–' })
+          ]);
         }))
       ])));
     } else {
@@ -715,26 +729,55 @@
   /* ---------- export ---------- */
   function cardData() {
     var sm = summary();
-    var rows = sm.term
-      ? termCourses(sm.pl, sm.term).map(function (c) { return { label: (c.code ? c.code + '  ' : '') + c.name, cr: tr('cr', { n: num(c.credits) }), gpa: c.letter }; })
-      : sm.rows.filter(function (r) { return r.gpa != null; }).map(function (r) { return { label: r.label, cr: tr('cr', { n: num(r.credits) }), gpa: fmt(r.gpa) }; });
-    return { title: planTitle(sm.pl), subtitle: sm.quick ? tr('quickMode') + ', ' + progLabel(state.programme) : planSub(sm.pl) + (sm.term ? ', ' + termLabel(sm.term) : ''),
-      label: scoreLabel(sm), score: sm.cgpa, letter: sm.cgpa == null ? '' : C.letterFromGPA(sm.cgpa), classLabel: classLabel(C.nuClassFromCGPA(sm.cgpa)),
-      credits: num(sm.credits) + ' / ' + tr('cr', { n: num(sm.total) }), foot: tr('disclaimer'), site: SITE, lang: state.lang, rows: rows };
+    var isTerm = !!sm.term;
+    var rows = isTerm
+      ? termCourses(sm.pl, sm.term).map(function (c) {
+          var g = C.gradeByLetter(c.letter);
+          return { code: c.code || '', name: c.name, cr: num(c.credits), letter: c.letter, point: g ? g.point.toFixed(2) : '–', tier: tier(c.letter) };
+        })
+      : sm.rows.filter(function (r) { return r.gpa != null; }).map(function (r) {
+          var ltr = C.letterFromGPA(r.gpa);
+          return { label: r.label, cr: tr('cr', { n: num(r.credits) }), gpa: fmt(r.gpa), letter: ltr, tier: tier(ltr) };
+        });
+    var hasCum = isTerm && sm.o && sm.o.cgpa != null && sm.o.credits > sm.credits;
+    var slug = isTerm ? sm.term.id.replace(/[^a-z0-9]+/gi, '-').toLowerCase() : 'cumulative';
+    return {
+      mode: isTerm ? 'term' : 'all',
+      title: planTitle(sm.pl),
+      subtitle: sm.quick ? tr('quickMode') + ' · ' + progLabel(state.programme) : planSub(sm.pl) + (isTerm ? ' · ' + termLabel(sm.term) : ''),
+      label: scoreLabel(sm),
+      score: sm.cgpa,
+      letter: sm.cgpa == null ? '' : C.letterFromGPA(sm.cgpa),
+      classLabel: classLabel(C.nuClassFromCGPA(sm.cgpa)),
+      credits: num(sm.credits) + ' / ' + tr('cr', { n: num(sm.total) }),
+      cumulative: hasCum ? { label: tr('cumulative'), value: fmt(sm.o.cgpa) } : null,
+      cols: isTerm
+        ? [tr('code'), tr('courseName'), tr('credits'), tr('gradeMode'), tr('point')]
+        : [tr('term'), tr('credits'), tr('gradeMode'), tr('gpa')],
+      foot: tr('disclaimer'),
+      site: SITE,
+      lang: state.lang,
+      filename: 'nu-cgpa-' + slug + '.png',
+      rows: rows
+    };
   }
   function saveCard() {
     var d = cardData(); if (d.score == null) { toast(tr('emptyScore')); return; }
-    var ready = d.lang === 'bn' && document.fonts ? Promise.all([500, 600, 700].map(function (w) { return document.fonts.load(w + ' 24px "Hind Siliguri"', 'অ'); })) : Promise.resolve();
+    var ready = document.fonts ? (d.lang === 'bn'
+      ? Promise.all([document.fonts.load('400 22px "SolaimanLipi"', 'অ'), document.fonts.load('700 32px "Tiro Bangla"', 'অ')])
+      : Promise.all([document.fonts.load('600 22px "Hanken Grotesk"'), document.fonts.load('600 48px "Literata"')])) : Promise.resolve();
     ready.then(function () { CARD.download(d); }, function () { CARD.download(d); });
   }
   window.__exportCardDataUrl = function () { return CARD.render(cardData()); };
 
   function printSheet() {
     var sm = summary(), ps = clear($('print-sheet'));
+    var hasCum = sm.term && sm.o && sm.o.cgpa != null && sm.o.credits > sm.credits;
     ps.appendChild(el('div', { class: 'p-head' }, [el('span', { class: 'p-mark', text: 'NU' }), el('div', null, [
       el('h1', { text: sm.term ? tr('termResult', { term: termLabel(sm.term) }) : tr('printTitle') }),
-      el('p', { text: planTitle(sm.pl) + ', ' + planSub(sm.pl) + ', ' + new Date().toLocaleDateString() })])]));
-    ps.appendChild(el('p', { class: 'p-big', text: scoreLabel(sm) + ' ' + fmt(sm.cgpa) + ' / 4.00   ' + classLabel(C.nuClassFromCGPA(sm.cgpa)) }));
+      el('p', { text: planTitle(sm.pl) + ' · ' + planSub(sm.pl) + ' · ' + new Date().toLocaleDateString() })])]));
+    ps.appendChild(el('p', { class: 'p-big', text: scoreLabel(sm) + ': ' + fmt(sm.cgpa) + ' / 4.00  ·  ' + classLabel(C.nuClassFromCGPA(sm.cgpa)) }));
+    if (hasCum) ps.appendChild(el('p', { class: 'p-sub', text: tr('cumulative') + ': ' + fmt(sm.o.cgpa) + ' / 4.00  (' + num(sm.o.credits) + ' / ' + tr('cr', { n: num(sm.o.total) }) + ')' }));
     var table = function (head, rows) { return el('table', null, [el('thead', null, el('tr', null, head.map(function (h) { return el('th', { text: h }); }))), el('tbody', null, rows.map(function (r) { return el('tr', null, r.map(function (c) { return el('td', { text: c }); })); }))]); };
     if (!sm.term) ps.appendChild(table([tr('term'), tr('credits'), tr('gpa')], sm.rows.map(function (r) { return [r.label, num(r.credits), fmt(r.gpa)]; })));
     if (!sm.quick) {
@@ -751,7 +794,7 @@
   }
 
   function exportJson() {
-    var blob = new Blob([JSON.stringify({ app: 'nu-cgpa-calculator', version: '4.1.0', exportedAt: new Date().toISOString(), state: state }, null, 2)], { type: 'application/json' });
+    var blob = new Blob([JSON.stringify({ app: 'nu-cgpa-calculator', version: '4.2.0', exportedAt: new Date().toISOString(), state: state }, null, 2)], { type: 'application/json' });
     var url = URL.createObjectURL(blob), a = el('a', { href: url, download: 'nu-cgpa-backup.json' });
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(url); }, 1000);

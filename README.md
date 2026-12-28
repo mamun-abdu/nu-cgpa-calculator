@@ -5,8 +5,8 @@ A GPA and CGPA calculator for National University, Bangladesh students. It runs 
 **Open it:** https://mamun-abdu.github.io/nu-cgpa-calculator/
 
 <p align="center">
-  <img src="screenshots/desktop.png" width="620" alt="Desktop view with 3rd year Statistics courses, the year GPA and the cumulative CGPA">
-  <img src="screenshots/mobile.png" width="190" alt="Mobile view in Bangla, dark mode">
+  <img src="screenshots/desktop.png" width="620" alt="Desktop view with Statistics Honours courses, year GPA and cumulative CGPA">
+  <img src="screenshots/mobile.png" width="190" alt="Mobile view in Bangla with SolaimanLipi and Tiro Bangla typography">
 </p>
 
 ## Programmes

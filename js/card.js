@@ -1,8 +1,18 @@
-/* Result card PNG, drawn on a canvas. */
+/* Result card PNG (2x retina), drawn on a canvas. Supports both single-term course-by-course and cumulative summaries. */
 (function (root) {
   'use strict';
-  var LATIN = '"Hanken Grotesk", "Hind Siliguri", sans-serif';
-  var SERIF = '"Literata", "Hind Siliguri", Georgia, serif';
+  var LATIN = '"Hanken Grotesk", "SolaimanLipi", system-ui, sans-serif';
+  var SERIF = '"Literata", "Tiro Bangla", Georgia, serif';
+  var BN_SANS = '"SolaimanLipi", "Tiro Bangla", sans-serif';
+  var BN_SERIF = '"Tiro Bangla", "SolaimanLipi", Georgia, serif';
+
+  var BADGE = {
+    a: { fg: '#047857', bg: '#ECFDF5' },
+    b: { fg: '#1D4ED8', bg: '#EFF6FF' },
+    c: { fg: '#B45309', bg: '#FFFBEB' },
+    d: { fg: '#BE123C', bg: '#FFF1F2' },
+    none: { fg: '#475569', bg: '#EEF2F7' }
+  };
 
   function fit(ctx, text, max) {
     text = String(text || '');
@@ -11,51 +21,296 @@
     return text + '…';
   }
 
+  function wrapLines(ctx, text, max, maxLines) {
+    text = String(text || '').trim();
+    if (!text) return [''];
+    if (ctx.measureText(text).width <= max) return [text];
+    var words = text.split(/\s+/), lines = [], cur = '';
+    for (var i = 0; i < words.length; i++) {
+      var next = cur ? cur + ' ' + words[i] : words[i];
+      if (ctx.measureText(next).width <= max) { cur = next; }
+      else {
+        if (cur) lines.push(cur);
+        cur = words[i];
+        if (lines.length === maxLines - 1) {
+          var rest = [cur].concat(words.slice(i + 1)).join(' ');
+          lines.push(fit(ctx, rest, max));
+          return lines;
+        }
+      }
+    }
+    if (cur) lines.push(fit(ctx, cur, max));
+    return lines.slice(0, maxLines);
+  }
+
+  function roundRect(c, x, y, w, h, r) {
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.arcTo(x + w, y, x + w, y + h, r);
+    c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r);
+    c.arcTo(x, y, x + w, y, r);
+    c.closePath();
+  }
+
+  function computeLayout(d, measureFn) {
+    var rows = d.rows || [];
+    var isTerm = d.mode === 'term';
+    var W = 1080;
+    var headerH = d.cumulative ? 426 : 400;
+    var theadH = 52;
+    var footH = 118;
+    var rowLayouts = rows.map(function (r) {
+      if (!isTerm) return { r: r, lines: [String(r.label || '')], h: 64 };
+      var lines = measureFn ? measureFn(String(r.name || ''), 488) : [String(r.name || '')];
+      return { r: r, lines: lines, h: lines.length > 1 ? 76 : 56 };
+    });
+    var bodyH = rowLayouts.reduce(function (s, x) { return s + x.h; }, 0);
+    var H = headerH + theadH + bodyH + 24 + footH;
+    return { W: W, H: H, headerH: headerH, theadH: theadH, footH: footH, isTerm: isTerm, rowLayouts: rowLayouts };
+  }
+
   function render(d) {
-    var rows = (d.rows || []).slice(0, 20);
-    var SANS = d.lang === 'bn' ? '"Hind Siliguri", sans-serif' : LATIN;
-    var W = 1080, top = 470, H = top + rows.length * 64 + 170;
-    var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    var SANS = d.lang === 'bn' ? BN_SANS : LATIN;
+    var HEAD = d.lang === 'bn' ? BN_SERIF : SANS;
+    var SCALE = 2;
+
+    // Pre-measure course titles with a scratch canvas so height fits every row cleanly
+    var probe = document.createElement('canvas').getContext('2d');
+    probe.font = '600 22px ' + SANS;
+    var L = computeLayout(d, function (txt, maxW) { return wrapLines(probe, txt, maxW, 2); });
+    var W = L.W, H = L.H;
+
+    var cv = document.createElement('canvas');
+    cv.width = W * SCALE;
+    cv.height = H * SCALE;
     var c = cv.getContext('2d');
-    c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, W, H);
-    c.fillStyle = '#0F3D30'; c.fillRect(0, 0, W, top - 30);
+    c.scale(SCALE, SCALE);
 
-    // Monogram, not the university crest.
-    c.strokeStyle = '#F2C14E'; c.lineWidth = 3; c.strokeRect(72, 64, 88, 88);
-    c.fillStyle = '#F2C14E'; c.font = '600 34px ' + SERIF; c.textAlign = 'center'; c.fillText('NU', 116, 120); c.textAlign = 'left';
-    c.fillStyle = '#FFFFFF'; c.font = '700 42px ' + SANS; c.fillText(fit(c, d.title, W - 260), 188, 104);
-    c.fillStyle = '#BFD6CC'; c.font = '500 26px ' + SANS; c.fillText(fit(c, d.subtitle, W - 260), 188, 146);
+    // Pure white card background
+    c.fillStyle = '#FFFFFF';
+    c.fillRect(0, 0, W, H);
 
-    c.fillStyle = '#BFD6CC'; c.font = '600 26px ' + SANS; c.fillText(d.label, 72, 222);
-    c.fillStyle = '#FFFFFF'; c.font = '600 132px ' + SERIF; c.fillText(d.score == null ? '–' : d.score.toFixed(2), 66, 352);
-    c.textAlign = 'right';
-    c.fillStyle = '#F2C14E'; c.font = '700 34px ' + SANS; c.fillText(d.classLabel || '', W - 72, 290);
-    c.fillStyle = '#BFD6CC'; c.font = '500 26px ' + SANS; c.fillText((d.letter ? d.letter + ', ' : '') + d.credits, W - 72, 336);
+    // Deep editorial ink-navy header
+    c.fillStyle = '#0F2544';
+    c.fillRect(0, 0, W, L.headerH);
+
+    // Subtle NU monogram (not the official university crest)
+    roundRect(c, 64, 52, 76, 76, 14);
+    c.strokeStyle = 'rgba(191, 219, 254, 0.7)';
+    c.lineWidth = 2.5;
+    c.stroke();
+    c.fillStyle = '#FFFFFF';
+    c.font = '700 28px ' + SERIF;
+    c.textAlign = 'center';
+    c.fillText('NU', 102, 100);
     c.textAlign = 'left';
 
-    c.fillStyle = 'rgba(255,255,255,.16)'; c.fillRect(72, 390, W - 144, 8);
-    c.fillStyle = '#F2C14E'; c.fillRect(72, 390, (W - 144) * ((d.score || 0) / 4), 8);
+    // Title & subtitle
+    c.fillStyle = '#FFFFFF';
+    c.font = '700 36px ' + HEAD;
+    c.fillText(fit(c, d.title, W - 230), 164, 86);
+    c.fillStyle = '#B8C7DE';
+    c.font = '500 22px ' + SANS;
+    c.fillText(fit(c, d.subtitle, W - 230), 164, 122);
 
-    rows.forEach(function (r, i) {
-      var y = top + i * 64 + 34;
-      c.fillStyle = '#17221D'; c.font = '600 28px ' + SANS; c.fillText(fit(c, r.label, 640), 72, y);
-      c.fillStyle = '#5B6862'; c.font = '500 24px ' + SANS; c.textAlign = 'right'; c.fillText(r.cr, W - 230, y);
-      c.fillStyle = '#17221D'; c.font = '700 30px ' + SANS; c.fillText(r.gpa, W - 72, y);
+    // Divider line
+    c.fillStyle = 'rgba(255, 255, 255, 0.12)';
+    c.fillRect(64, 156, W - 128, 1);
+
+    // Primary GPA / CGPA metric
+    c.fillStyle = '#B8C7DE';
+    c.font = '600 22px ' + SANS;
+    c.fillText(d.label || '', 64, 202);
+    c.fillStyle = '#FFFFFF';
+    c.font = '600 116px ' + SERIF;
+    c.fillText(d.score == null ? '–' : d.score.toFixed(2), 60, 316);
+
+    // Right side: class badge, letter & credits, optional cumulative pill
+    c.textAlign = 'right';
+    if (d.classLabel) {
+      c.font = '700 22px ' + SANS;
+      var cw = c.measureText(d.classLabel).width + 32;
+      roundRect(c, W - 64 - cw, 212, cw, 40, 10);
+      c.fillStyle = '#F5B942';
+      c.fill();
+      c.fillStyle = '#1C1300';
+      c.fillText(d.classLabel, W - 80, 239);
+    }
+    c.fillStyle = '#E2E8F0';
+    c.font = '600 23px ' + SANS;
+    c.fillText((d.letter ? d.letter + '  ·  ' : '') + (d.credits || ''), W - 64, 288);
+
+    if (d.cumulative) {
+      var cumTxt = d.cumulative.label + ': ' + d.cumulative.value;
+      c.font = '600 20px ' + SANS;
+      var pw = c.measureText(cumTxt).width + 28;
+      roundRect(c, W - 64 - pw, 306, pw, 36, 18);
+      c.fillStyle = 'rgba(255, 255, 255, 0.12)';
+      c.fill();
+      c.fillStyle = '#BFDBFE';
+      c.fillText(cumTxt, W - 78, 331);
+    }
+    c.textAlign = 'left';
+
+    // Score progress bar
+    var barY = L.headerH - 34;
+    roundRect(c, 64, barY, W - 128, 7, 3.5);
+    c.fillStyle = 'rgba(255, 255, 255, 0.15)';
+    c.fill();
+    var fillW = Math.max(0, (W - 128) * ((d.score || 0) / 4));
+    if (fillW > 0) {
+      roundRect(c, 64, barY, fillW, 7, 3.5);
+      c.fillStyle = '#F5B942';
+      c.fill();
+    }
+
+    // Table header strip
+    var thY = L.headerH;
+    c.fillStyle = '#F6F8FB';
+    c.fillRect(0, thY, W, L.theadH);
+    c.fillStyle = '#E2E8F0';
+    c.fillRect(0, thY + L.theadH - 1, W, 1);
+
+    c.fillStyle = '#5B6779';
+    c.font = '700 17px ' + SANS;
+    var cols = d.cols || (L.isTerm ? ['Code', 'Course', 'Cr', 'Grade', 'GP'] : ['Term', 'Credits', 'Grade', 'GPA']);
+    var thBase = thY + 33;
+    if (L.isTerm) {
+      c.fillText(cols[0], 64, thBase);
+      c.fillText(cols[1], 196, thBase);
+      c.textAlign = 'right';
+      c.fillText(cols[2], 768, thBase);
+      c.textAlign = 'center';
+      c.fillText(cols[3], 868, thBase);
+      c.textAlign = 'right';
+      c.fillText(cols[4], W - 64, thBase);
       c.textAlign = 'left';
-      c.fillStyle = '#E3E6E1'; c.fillRect(72, y + 20, W - 144, 2);
+    } else {
+      c.fillText(cols[0], 64, thBase);
+      c.textAlign = 'right';
+      c.fillText(cols[1], 710, thBase);
+      c.textAlign = 'center';
+      c.fillText(cols[2], 845, thBase);
+      c.textAlign = 'right';
+      c.fillText(cols[3], W - 64, thBase);
+      c.textAlign = 'left';
+    }
+
+    // Rows
+    var curY = thY + L.theadH;
+    L.rowLayouts.forEach(function (item, idx) {
+      var r = item.r, rh = item.h;
+      if (idx % 2 === 1) {
+        c.fillStyle = '#FAFBFD';
+        c.fillRect(0, curY, W, rh);
+      }
+      var midY = curY + Math.round(rh / 2) + 8;
+
+      if (L.isTerm) {
+        // Code
+        c.fillStyle = '#5B6779';
+        c.font = '600 19px ' + LATIN;
+        c.fillText(r.code || '—', 64, midY);
+
+        // Course Name (1 or 2 lines)
+        c.fillStyle = '#0F172A';
+        c.font = '600 22px ' + SANS;
+        if (item.lines.length === 1) {
+          c.fillText(item.lines[0], 196, midY);
+        } else {
+          c.fillText(item.lines[0], 196, curY + 32);
+          c.fillText(item.lines[1], 196, curY + 58);
+        }
+
+        // Credits
+        c.textAlign = 'right';
+        c.fillStyle = '#475569';
+        c.font = '600 21px ' + LATIN;
+        c.fillText(String(r.cr || ''), 768, midY);
+
+        // Semantic Grade Pill
+        var pal = BADGE[r.tier || 'none'] || BADGE.none;
+        var pillW = 72, pillH = 34;
+        roundRect(c, 868 - pillW / 2, curY + (rh - pillH) / 2, pillW, pillH, 17);
+        c.fillStyle = pal.bg;
+        c.fill();
+        c.textAlign = 'center';
+        c.fillStyle = pal.fg;
+        c.font = '700 20px ' + LATIN;
+        c.fillText(String(r.letter || '–'), 868, curY + rh / 2 + 7);
+
+        // Grade Point
+        c.textAlign = 'right';
+        c.fillStyle = '#0F172A';
+        c.font = '700 22px ' + LATIN;
+        c.fillText(String(r.point || '–'), W - 64, midY);
+        c.textAlign = 'left';
+      } else {
+        // Cumulative summary row
+        c.fillStyle = '#0F172A';
+        c.font = '600 24px ' + SANS;
+        c.fillText(fit(c, r.label, 520), 64, midY);
+
+        c.textAlign = 'right';
+        c.fillStyle = '#475569';
+        c.font = '500 22px ' + SANS;
+        c.fillText(String(r.cr || ''), 710, midY);
+
+        if (r.letter) {
+          var tpal = BADGE[r.tier || 'none'] || BADGE.none;
+          roundRect(c, 845 - 38, curY + (rh - 34) / 2, 76, 34, 17);
+          c.fillStyle = tpal.bg;
+          c.fill();
+          c.textAlign = 'center';
+          c.fillStyle = tpal.fg;
+          c.font = '700 20px ' + LATIN;
+          c.fillText(r.letter, 845, curY + rh / 2 + 7);
+        }
+
+        c.textAlign = 'right';
+        c.fillStyle = '#0F172A';
+        c.font = '700 26px ' + LATIN;
+        c.fillText(String(r.gpa || '–'), W - 64, midY);
+        c.textAlign = 'left';
+      }
+
+      // Row hairline
+      c.fillStyle = '#E2E8F0';
+      c.fillRect(64, curY + rh - 1, W - 128, 1);
+      curY += rh;
     });
-    c.fillStyle = '#F3F4F1'; c.fillRect(0, H - 130, W, 130);
-    c.fillStyle = '#0F3D30'; c.font = '700 24px ' + LATIN; c.fillText(d.site || 'mamun-abdu.github.io/nu-cgpa-calculator', 72, H - 76);
-    c.fillStyle = '#4F5C56'; var fs = 22; c.font = '500 ' + fs + 'px ' + SANS;
-    while (fs > 16 && c.measureText(d.foot).width > W - 144) c.font = '500 ' + (--fs) + 'px ' + SANS;
-    c.fillText(fit(c, d.foot, W - 144), 72, H - 38);
+
+    // Footer band
+    var fY = H - L.footH;
+    c.fillStyle = '#F6F8FB';
+    c.fillRect(0, fY, W, L.footH);
+    c.fillStyle = '#E2E8F0';
+    c.fillRect(0, fY, W, 1);
+
+    c.fillStyle = '#0F2544';
+    c.font = '700 22px ' + LATIN;
+    c.fillText(d.site || 'mamun-abdu.github.io/nu-cgpa-calculator', 64, fY + 48);
+
+    c.fillStyle = '#5B6779';
+    var fs = 19;
+    c.font = '500 ' + fs + 'px ' + SANS;
+    while (fs > 14 && c.measureText(d.foot || '').width > W - 128) c.font = '500 ' + (--fs) + 'px ' + SANS;
+    c.fillText(fit(c, d.foot || '', W - 128), 64, fY + 84);
+
     return cv.toDataURL('image/png');
   }
 
   function download(d) {
     var a = document.createElement('a');
-    a.href = render(d); a.download = 'nu-cgpa-result.png';
-    document.body.appendChild(a); a.click(); a.remove();
+    a.href = render(d);
+    a.download = d.filename || 'nu-cgpa-result.png';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
   }
-  root.NUCard = { render: render, download: download };
-})(window);
+
+  var api = { render: render, download: download, computeLayout: computeLayout };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  if (root) root.NUCard = api;
+})(typeof window !== 'undefined' ? window : null);
