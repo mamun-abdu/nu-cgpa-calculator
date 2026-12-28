@@ -78,13 +78,13 @@ test('templates never carry course codes and have translated notes', () => {
   }
 });
 
-test('custom courses count alongside official ones', () => {
+test('official syllabi ignore custom courses', () => {
   const pl = P.buildPlan(S, { programme: 'honours', dept: 'statistics', session: '2023-24' });
   const st = { g: { 213601: 'A+' }, sel: {}, v4: 1, custom: [{ name: 'Extra', credits: '4', letter: 'B' }] };
   const r = P.termResult(pl.terms[0], st);
-  assert.equal(r.gpa, 3.5);
-  assert.equal(r.total, 32);
-  assert.equal(P.termResult(pl.terms[0], { ...st, v4: undefined }).gpa, 4);
+  assert.equal(r.gpa, 4);
+  assert.equal(r.total, 28);
+  assert.equal(P.isEditable(pl.terms[0]), false);
 });
 
 test('F grades, zero credits and empty plans', () => {

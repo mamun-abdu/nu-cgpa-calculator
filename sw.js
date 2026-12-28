@@ -1,5 +1,5 @@
-/* NU CGPA Calculator v4.0.0 — Offline-first Service Worker */
-const CACHE = 'nu-cgpa-v4.0.0';
+/* NU CGPA Calculator v4.1.0 — Offline-first Service Worker */
+const CACHE = 'nu-cgpa-v4.1.0';
 const ASSETS = [
   './',
   './index.html',
@@ -16,7 +16,10 @@ const ASSETS = [
   './js/app.js',
   './fonts/hanken-grotesk.woff2',
   './fonts/literata.woff2',
-  './fonts/hind-siliguri.woff',
+  './fonts/hind-siliguri-400.woff2',
+  './fonts/hind-siliguri-500.woff2',
+  './fonts/hind-siliguri-600.woff2',
+  './fonts/hind-siliguri-700.woff2',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',

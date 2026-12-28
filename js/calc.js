@@ -238,6 +238,12 @@
     '2019-20', '2018-19', '2017-18', '2016-17', '2015-16', '2014-15', '2013-14'
   ];
 
+  // Two syllabus eras shown in the picker. Older saved sessions map onto one of them.
+  function syllabusEra(sessionStr) {
+    var m = String(sessionStr || '').match(/(20\d{2})/);
+    return m && parseInt(m[1], 10) >= 2024 ? '2024-25' : '2023-24';
+  }
+
   // Maps Programme + Department + real NU Session (e.g. "2024-25") to the exact official syllabus key.
   function resolveSyllabusForSession(programme, deptId, sessionStr) {
     if (programme === 'masters') {
@@ -275,35 +281,96 @@
     };
   }
 
-  // Client-side parser for copy-pasted results.nu.ac.bd marksheet tables.
-  // Extracts { grades: { [code]: letter }, matched: number } from text lines.
-  function parseNuResultText(rawText) {
-    var grades = {};
-    var matched = 0;
-    if (typeof rawText !== 'string' || !rawText.trim()) return { grades: grades, matched: 0 };
-    var normalized = rawText.replace(/[০-৯]/g, function (c) {
-      return String(c.charCodeAt(0) - 0x09e6);
-    });
-    var lines = normalized.split(/\r?\n/);
-    var validGradeRe = /(?:^|[\s|:\-\t,])(A\+|A-|A|B\+|B-|B|C\+|C|D|F)(?=$|[\s|:\-\t,.])/g;
+  // Reads course codes and letter grades out of a pasted results.nu.ac.bd page,
+  // whether it arrives as a table, broken lines or one flattened string.
+  // Returns { grades: { [code]: letter }, matched, entries: [{ code, letter, title, credits }] }.
+  var STOP_RE = /^(?:GPA|CGPA|YGPA|SGPA|Result|Results|Promoted|Passed|Failed|Fail|Withheld|Total|Roll|Registration|Reg|Regn|Session|College|Exam|Examination|Copyright|Footer|Print|Home|Notice|Notices|Student|Name|Father|Mother|Subject|Department|Faculty|Institute|Status|Remarks|Search|Login|Contact|About|Help|Feedback|All|Note|Disclaimer)$/i;
+  var ID_LABEL_RE = /^(?:roll|reg|regn|registration|registrationno|rollno|id|phone|mobile|contact|tel|fax|post|postcode|zip|pin|voucher|mobile|phone)$/i;
 
-    lines.forEach(function (line) {
-      var codeMatch = line.match(/\b(\d{6,7})\b/);
-      if (!codeMatch) return;
-      var code = codeMatch[1];
-      var afterCode = line.slice(codeMatch.index + code.length);
-      var lastLetter = null;
-      var gm;
-      validGradeRe.lastIndex = 0;
-      while ((gm = validGradeRe.exec(afterCode)) !== null) {
-        lastLetter = gm[1];
-      }
-      if (lastLetter && BY_LETTER[lastLetter]) {
-        if (!grades[code]) matched++;
-        grades[code] = lastLetter;
-      }
+  function resultTokens(raw) {
+    var s = raw.replace(/[০-৯]/g, function (c) { return String(c.charCodeAt(0) - 0x09e6); })
+      .replace(/[−–—‐‑]/g, '-')
+      .replace(/＋/g, '+')
+      .replace(/[\u00a0\u2007\u202f\u200b]/g, ' ')
+      // "A +" and "A -" split by OCR or wrapping
+      .replace(/(^|[\s|:,(])([ABC])[ \t]+([+\-])(?=$|[ \t]*(?:\r?\n|[|,]|\d))/g, '$1$2$3')
+      // "213601A+" or "213601Introductory"
+      .replace(/(^|[^\d])(\d{6,7})(?=[A-Za-z])/g, '$1$2 ')
+      .replace(/([A-Za-z])(\d{6,7})(?!\d)/g, '$1 $2')
+      .replace(/(\d)([A-DF][+\-]?)(?=$|[\s|,])/g, function (m, d, g) { return d + ' ' + g; });
+    var out = [];
+    s.split(/\r\n?|\n/).forEach(function (line, li) {
+      line.split(/[\s|,;:=()\[\]{}<>"]+/).forEach(function (t) {
+        if (!t) return;
+        t = t.replace(/^[.'*]+/, '').replace(/[.'*]+$/, '');
+        if (t) out.push({ t: t, line: li });
+      });
     });
-    return { grades: grades, matched: matched };
+    return out;
+  }
+
+  function gradeToken(t) {
+    if (BY_LETTER[t]) return t;
+    var up = t.toUpperCase();
+    if (/^[abc][+\-]$/.test(t)) return up;
+    if (/^(?:absent|abs|ab)$/i.test(t)) return 'F';
+    return null;
+  }
+
+  function parseNuResultText(rawText) {
+    var grades = {}, entries = [];
+    if (typeof rawText !== 'string' || !rawText.trim()) return { grades: grades, matched: 0, entries: entries };
+    var toks = resultTokens(rawText.slice(0, 200000));
+    var codes = [];
+    toks.forEach(function (tk, i) {
+      if (!/^\d{6,7}$/.test(tk.t)) return;
+      // Skip roll, registration and phone numbers.
+      for (var k = i - 1; k >= Math.max(0, i - 3); k--) {
+        if (/\d/.test(toks[k].t)) break;
+        var prev = toks[k].t.replace(/[^A-Za-z]/g, '');
+        if (!prev || /^(?:no|number|num)$/i.test(prev)) continue;
+        if (ID_LABEL_RE.test(prev)) return;
+        break;
+      }
+      codes.push(i);
+    });
+
+    codes.forEach(function (ci, n) {
+      var end = n + 1 < codes.length ? codes[n + 1] : toks.length;
+      var found = [], title = [], credits = null, lines = 0, lastLine = toks[ci].line;
+      for (var j = ci + 1; j < end && j - ci <= 28; j++) {
+        var tk = toks[j];
+        if (tk.line !== lastLine) {
+          if (found.length) break;
+          lines++; lastLine = tk.line;
+          if (lines > 10) break;
+        }
+        var g = gradeToken(tk.t);
+        if (g) {
+          var next = toks[j + 1] && toks[j + 1].t;
+          // "A Study of ...", "C Programming", "B.Sc" style words inside titles.
+          var inTitle = g.length === 1 && next && /^[a-z]{2,}$/.test(next) && !STOP_RE.test(next) && !/^(?:pass|passed|fail|failed|promoted)$/i.test(next);
+          var programming = g === 'C' && next && /^(?:programming|language|program)/i.test(next);
+          var part = g.length === 1 && /^(?:part|group|section|unit|module|type|class|paper|level|option|set|block)$/i.test(toks[j - 1].t);
+          if (!inTitle && !programming && !part) { found.push({ g: g, j: j }); continue; }
+        }
+        if (/^(?:GPA|CGPA|YGPA|SGPA|Promoted|Roll|Registration|Copyright)$/i.test(tk.t) || (found.length && STOP_RE.test(tk.t))) break;
+        if (found.length) {
+          // A grade point may follow the letter; anything else ends this course.
+          if (/^[0-4](?:\.\d{1,2})?$/.test(tk.t) || /^(?:grade|point|gp|letter)$/i.test(tk.t)) continue;
+          break;
+        }
+        if (/^\d{1,2}(?:\.\d{1,2})?$/.test(tk.t)) { credits = Number(tk.t); continue; }
+        if (tk.t !== '-' && !/^(?:credit|credits|cr|grade|letter|course|code|title|paper)$/i.test(tk.t)) title.push(tk.t);
+      }
+      if (!found.length) return;
+      var pick = found[found.length - 1].g;
+      var code = toks[ci].t;
+      if (!grades[code]) entries.push({ code: code, letter: pick, title: title.join(' ').slice(0, 120), credits: credits > 0 && credits <= 20 ? credits : null });
+      else entries.forEach(function (e) { if (e.code === code) e.letter = pick; });
+      grades[code] = pick;
+    });
+    return { grades: grades, matched: entries.length, entries: entries };
   }
 
 
@@ -487,6 +554,7 @@
     simulateImprovements: simulateImprovements,
     NU_SESSIONS: NU_SESSIONS,
     resolveSyllabusForSession: resolveSyllabusForSession,
+    syllabusEra: syllabusEra,
     parseNuResultText: parseNuResultText,
     GRADES: GRADES,
     NU_CLASSES: NU_CLASSES,

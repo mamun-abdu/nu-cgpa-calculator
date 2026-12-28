@@ -37,7 +37,7 @@ for (const h of ['Content-Security-Policy:', 'X-Content-Type-Options: nosniff', 
 const required = [
   'icon.svg', 'og.png', 'manifest.webmanifest', 'sw.js',
   'css/style.css', 'js/theme.js', 'js/syllabus.js', 'js/calc.js', 'js/programs.js', 'js/i18n.js', 'js/card.js', 'js/app.js',
-  'fonts/hanken-grotesk.woff2', 'fonts/hind-siliguri.woff', 'fonts/literata.woff2',
+  'fonts/hanken-grotesk.woff2', 'fonts/hind-siliguri-400.woff2', 'fonts/hind-siliguri-500.woff2', 'fonts/hind-siliguri-600.woff2', 'fonts/hind-siliguri-700.woff2', 'fonts/literata.woff2',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'
 ];
 for (const rel of required) {
@@ -48,10 +48,10 @@ const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.webmanifes
 assert.equal(manifest.display, 'standalone');
 assert.ok(Array.isArray(manifest.icons) && manifest.icons.length >= 3, 'Manifest missing PWA icons');
 const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-assert.ok(sw.includes('nu-cgpa-v4.0.0') && sw.includes('./js/i18n.js') && sw.includes('./js/card.js') && sw.includes('./js/programs.js'), 'sw.js missing v4.0.0 cache entries');
+assert.ok(sw.includes('nu-cgpa-v4.1.0') && sw.includes('./js/i18n.js') && sw.includes('./js/card.js') && sw.includes('./js/programs.js'), 'sw.js missing v4.1.0 cache entries');
 
 for (const rel of required) {
   if (rel !== 'sw.js') assert.ok(sw.includes("'./" + rel + "'"), 'sw.js does not cache ' + rel);
 }
 
-console.log('verify-site: OK (v4.0.0 strict CSP, zero inline scripts, Bangla/EN, PWA manifest & SW, fonts, icons & headers verified)');
+console.log('verify-site: OK (v4.1.0 strict CSP, zero inline scripts, Bangla/EN, PWA manifest & SW, fonts, icons & headers verified)');

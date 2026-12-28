@@ -173,8 +173,8 @@
         if (!c.nonCredit) entries.push({ credits: c.credits, letter: (st.g || {})[c.code] || '' });
       });
     }
-    var custom = Array.isArray(st.custom) ? st.custom : (term.official ? [] : templateRows(term));
-    if (term.official && !st.v4) custom = [];
+    // Official syllabi are closed-credit: only their own courses count.
+    var custom = term.official ? [] : (Array.isArray(st.custom) ? st.custom : templateRows(term));
     custom.forEach(function (r) {
       var cr = C.parseNum(r.credits);
       if (cr > 0) entries.push({ credits: cr, letter: r.letter || '' });
@@ -200,7 +200,76 @@
     return { terms: terms, cgpa: cg.cgpa, credits: cg.credits, points: cg.points, failed: cg.failed, total: total, remaining: Math.max(0, total - cg.credits) };
   }
 
+  function allCodes(items, out) {
+    out = out || [];
+    (items || []).forEach(function (it) {
+      if (it && it.group) it.options.forEach(function (o) { allCodes(o.items, out); });
+      else if (it && it.code) out.push(String(it.code));
+    });
+    return out;
+  }
+
+  // Pick the elective options that contain pasted course codes.
+  function pickElectives(items, sel, grades, prefix) {
+    var gi = 0;
+    (items || []).forEach(function (it) {
+      if (!it || !it.group) return;
+      var path = prefix + gi++;
+      var n = Math.min(it.pick, it.options.length);
+      var hits = [];
+      it.options.forEach(function (o, i) { if (allCodes(o.items).some(function (c) { return grades[c]; })) hits.push(i); });
+      if (hits.length) {
+        var next = hits.slice(0, n);
+        C.chosenOptions(it, path, sel).forEach(function (i) { if (next.length < n && next.indexOf(i) < 0) next.push(i); });
+        sel[path] = next;
+      }
+      C.chosenOptions(it, path, sel).forEach(function (i) { pickElectives(it.options[i].items, sel, grades, path + '.' + i + '.g'); });
+    });
+  }
+
+  // Finds which official terms of a plan a pasted result belongs to.
+  function matchPasted(plan, grades, activeId) {
+    var hits = [];
+    plan.terms.forEach(function (t) {
+      if (!t.official) return;
+      var n = allCodes(t.official.items).filter(function (c) { return grades[c]; }).length;
+      if (n) hits.push({ id: t.id, n: n });
+    });
+    hits.sort(function (a, b) { return b.n - a.n || (b.id === activeId) - (a.id === activeId); });
+    return hits;
+  }
+
+  function applyPasted(term, st, grades) {
+    st.g = st.g || {}; st.m = st.m || {}; st.sel = st.sel || {};
+    pickElectives(term.official.items, st.sel, grades, 'g');
+    var courses = C.resolveCourses(term.official.items, st.sel).filter(function (c) { return !c.nonCredit; });
+    var n = 0;
+    courses.forEach(function (c) { if (grades[c.code]) { st.g[c.code] = grades[c.code]; delete st.m[c.code]; n++; } });
+    return { matched: n, total: courses.length };
+  }
+
+  // Template programmes have no course codes, so pasted rows fill the term in order.
+  function fillTemplate(rows, entries) {
+    return entries.map(function (e, i) {
+      var old = rows[i] || rows[rows.length - 1] || { credits: '4' };
+      return { name: e.title || e.code, credits: String(e.credits || old.credits || '4'), letter: e.letter, marks: '' };
+    });
+  }
+
+  function isEditable(term) { return !term.official; }
+
+  // Result view scope: 'all' for the cumulative CGPA, or one term id for that term alone.
+  function scopedResult(plan, store, scope) {
+    var o = planResult(plan, store);
+    var i = -1;
+    plan.terms.forEach(function (t, k) { if (t.id === scope) i = k; });
+    if (i < 0) return { scope: 'all', score: o.cgpa, credits: o.credits, total: o.total, failed: o.failed, terms: plan.terms.map(function (t, k) { return { term: t, r: o.terms[k] }; }) };
+    var r = o.terms[i];
+    return { scope: plan.terms[i].id, score: r.gpa, credits: r.credits, total: r.total, failed: r.failed, terms: [{ term: plan.terms[i], r: r }] };
+  }
+
   var api = { PROGRAMMES: PROGRAMMES, DEGREE: DEGREE, PRO: PRO, tracksFor: tracksFor, buildPlan: buildPlan,
-    templateRows: templateRows, termResult: termResult, planResult: planResult, SRC: SRC };
+    templateRows: templateRows, termResult: termResult, planResult: planResult, SRC: SRC,
+    matchPasted: matchPasted, applyPasted: applyPasted, fillTemplate: fillTemplate, isEditable: isEditable, scopedResult: scopedResult };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.NUPrograms = api;
 })(this);

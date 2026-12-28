@@ -5,8 +5,8 @@ A GPA and CGPA calculator for National University, Bangladesh students. It runs 
 **Open it:** https://mamun-abdu.github.io/nu-cgpa-calculator/
 
 <p align="center">
-  <img src="screenshots/desktop.png" width="620" alt="Desktop view with Statistics Honours courses and the CGPA panel">
-  <img src="screenshots/mobile.png" width="190" alt="Mobile view in dark mode with the bottom tab bar">
+  <img src="screenshots/desktop.png" width="620" alt="Desktop view with 3rd year Statistics courses, the year GPA and the cumulative CGPA">
+  <img src="screenshots/mobile.png" width="190" alt="Mobile view in Bangla, dark mode">
 </p>
 
 ## Programmes
@@ -18,12 +18,15 @@ A GPA and CGPA calculator for National University, Bangladesh students. It runs 
 
 ## What you can do
 
-- Tap a grade for each course and watch the CGPA update. You can type marks instead, or paste a result table from results.nu.ac.bd.
+- Pick a grade for each course. The GPA for that year and your cumulative CGPA update as you go.
+- Copy your whole result page from results.nu.ac.bd and paste it in. It finds the course codes and grades and opens the right year.
 - Use **Quick** if you already know your yearly or semester GPAs.
 - See what GPA you need on your remaining credits to reach a target.
 - Try out improvement exams and see how much they would move your CGPA.
-- Save a result card as an image, or print a summary.
-- Switch between English and Bangla, and back up your grades to a file.
+- Save a result card as an image or print a summary, for everything or for one year or semester.
+- Switch between English and Bangla, read the grading rules, or back up your grades from the menu.
+
+Official syllabi are fixed, the same as on your marksheet. Only the templates let you add courses or change credits.
 
 Course lists and credit totals come from NU's own syllabus files. [SOURCES.md](SOURCES.md) lists each one and what couldn't be verified.
 
