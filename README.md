@@ -1,28 +1,40 @@
 # NU CGPA Calculator
 
-Offline-first GPA and CGPA calculator for **National University, Bangladesh**, covering 32 official departments across Honours (2013–14 to 2023–24 and 2024–25+ syllabi), CSE 2017–18+, Masters, Preliminary to Masters, and Custom / Degree Pass.
+A GPA and CGPA calculator for National University, Bangladesh students. It runs in the browser, works offline once opened, and keeps your grades on your own device.
 
-**Live app:** https://mamun-abdu.github.io/nu-cgpa-calculator/
+**Open it:** https://mamun-abdu.github.io/nu-cgpa-calculator/
 
 <p align="center">
-  <img src="screenshots/08-desktop-dark-statistics-y4.png" width="460" alt="NU CGPA Calculator showing Statistics Honours 4th Year courses in dark mode">
+  <img src="screenshots/desktop.png" width="620" alt="Desktop view with Statistics Honours courses and the CGPA panel">
+  <img src="screenshots/mobile.png" width="190" alt="Mobile view in dark mode with the bottom tab bar">
 </p>
 
-## What it covers
+## Programmes
 
-- **32 official departments & session mapping:** Pick Programme, Department, and Session (`2013–14` through `2025–26`) to load the matching official syllabus and credit weights.
-- **Year GPA & Cumulative CGPA:** Compute GPA from course grades or enter known yearly GPAs directly for credit-weighted cumulative CGPA.
-- **Paste official NU results:** Paste a marksheet table from `results.nu.ac.bd` to fill grades by course code locally in the browser.
-- **Target CGPA & printable transcript:** Work out the GPA needed for a target CGPA (3.00, 3.25, 3.50, 3.75, or custom) and print or save an A4 PDF summary.
-- **Offline PWA:** Runs entirely in the browser with no account, no backend, and no data leaving your device.
+- **Honours:** 32 departments, with the 2013–14 and 2024–25 syllabi.
+- **Masters** and **Preliminary to Masters.**
+- **Degree (Pass):** B.A., B.S.S., B.B.S. and B.Sc., using the credit layout from NU's 2013–14 regulation.
+- **Professional:** CSE and ECE with their full course lists, plus editable templates for BBA, B.Ed, MBA and LL.B.
 
-Course lists and credit totals are checked against NU syllabus files; see [SOURCES.md](SOURCES.md) for references.
+## What you can do
 
-## Development & tests
+- Tap a grade for each course and watch the CGPA update. You can type marks instead, or paste a result table from results.nu.ac.bd.
+- Use **Quick** if you already know your yearly or semester GPAs.
+- See what GPA you need on your remaining credits to reach a target.
+- Try out improvement exams and see how much they would move your CGPA.
+- Save a result card as an image, or print a summary.
+- Switch between English and Bangla, and back up your grades to a file.
+
+Course lists and credit totals come from NU's own syllabus files. [SOURCES.md](SOURCES.md) lists each one and what couldn't be verified.
+
+This is an unofficial tool. Your NU marksheet is the final word.
+
+## Running it locally
 
 ```bash
-npm test       # unit, syllabus-total, session-mapping, and result-parser tests
-npm run verify # CSP, PWA manifest/SW, fonts, and asset checks
+npm start      # http://localhost:8080
+npm test
+npm run verify
 ```
 
 ## License

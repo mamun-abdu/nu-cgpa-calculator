@@ -107,6 +107,36 @@ Source: [Preliminary-to-Masters-Syllabus-2016-2017-20-04-16.zip](https://www.nu.
 
 The ZIP is dated 2016-17. We found no newer Preliminary syllabus on NU's site, so it is used for all sessions from 2016-17; for earlier sessions, check your marksheet.
 
+## Degree (Pass)
+
+Source: [Bachelor of Pass Degree Regulation 2013-2014](https://www.nu.ac.bd/uploads/2018/01/Bachelor-of-Pass-Degree-Regulation-2013-2014.pdf), section 8.
+
+| Programme | 1st year | 2nd year | 3rd year | Total |
+|---|---|---|---|---|
+| B.A., B.S.S., B.B.S. | 28 | 28 | 28 | 84 |
+| B.Sc. | 28 | 28 | 40 | 96 |
+
+Each year is one 4-credit compulsory course and two 4-credit papers in each of three subjects. B.Sc. adds three 4-credit practicals in the 3rd year. The rows are editable and carry no course codes, since the subject mix differs from student to student.
+
+NU started publishing a new Degree (Pass) syllabus for 2025–26 in December 2026. Its year totals are not confirmed yet, so the 2013–14 layout is used and labelled as such.
+
+## Professional programmes
+
+| Programme | Credits | Source | Shown as |
+|---|---|---|---|
+| CSE | 18, 16.5, 18, 16.5, 16.5, 16.5, 18, 18 = 138 | CSE 2017-18 syllabus above | Official courses, split by semester |
+| ECE | 19.5, 18, 18, 18, 18, 18, 19.5, 15 = 144 | [ECE syllabus 2019-20](https://www.nu.ac.bd/uploads/2018/syllabus_2019/BSc%20(Honours)%20in%20Electronics%20and%20Communication%20Engineering%20(ECE)_pub_date_03072019.pdf) | Official courses |
+| BBA | 15 ×5, 18, 15, 18 = 126 | [BBA regulation 2017-18](https://www.aift.edu.bd/syllabus/BBA%20Syllabus%20%26%20Regulation%202017-2018_pub_date_20032018.pdf), a copy hosted by an affiliated college | Template |
+| B.Ed | 22 + 26 = 48 | [B.Ed regulation 2024](https://www.nu.ac.bd/uploads/notices/Bachelor_of_Education_Regulation-10_July_2024.pdf) | Template |
+| MBA | 15 + 21 = 36 | [MBA (Professional) 2017-18](https://www.nu.ac.bd/uploads/2018/syllabus_2019/MBA%20Regulations%20%26%20Syllabus%20(Final)_pub_date_03072019.pdf) | Template |
+| LL.B | 7 + 8 papers | [National Law College subject list](https://www.nlcdhaka.com/academic/pastquestions) | Template, equal weight per paper |
+
+Templates have no course codes. A provisional B.Ed curriculum for 2026 is also on NU's site; the 2024 regulation is used here.
+
+## Promotion and improvement
+
+From section 15 of the Honours regulation and section 16 of the Degree (Pass) regulation. Improvement is open for C and D grades, at most two courses a year, and an F that is later passed is capped at B+. BBA (2017-18 regulation, section 9) allows D to B-, and ECE (section 17) allows C or below for 25% of a year's courses. The simulator applies these. It does not hide practical or viva courses, which NU excludes from improvement.
+
 ## Judgement calls (where the official table needed reading, not just copying)
 
 These are all cases where the table uses merged cells or a heading like "any two". In every case the reading below is the only one that gives the official total.
@@ -136,7 +166,8 @@ These are all cases where the table uses merged cells or a heading like "any two
 
 ## Things we could not verify
 
-- Improvement, retake and promotion rules for each session. The regulation covers them, but the calculator doesn't model them. It simply uses whatever grade you type.
+- Whether later circulars changed the promotion and improvement rules for a given session.
+- Credit weights for LL.B, and the year totals of the 2025–26 Degree (Pass) syllabus.
 - Whether any department changed courses between 2013-14 and 2023-24 through a circular that isn't on the syllabus page.
 - New-syllabus years 3 and 4 (not published), and the new-syllabus tables listed as manual above.
 - Masters Botany (see above), and Preliminary to Masters for Anthropology and Environmental Science.
