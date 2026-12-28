@@ -95,15 +95,34 @@
     c.fillStyle = '#0F2544';
     c.fillRect(0, 0, W, L.headerH);
 
-    // Subtle NU monogram (not the official university crest)
-    roundRect(c, 64, 52, 76, 76, 14);
-    c.strokeStyle = 'rgba(191, 219, 254, 0.7)';
-    c.lineWidth = 2.5;
+    // Custom minimalist NU CGPA badge (matching icon.svg, not the official university seal)
+    roundRect(c, 64, 50, 78, 78, 18);
+    c.fillStyle = '#14325C';
+    c.fill();
+    c.strokeStyle = 'rgba(96, 165, 250, 0.55)';
+    c.lineWidth = 2;
     c.stroke();
+    // Gold academic chevron
+    c.fillStyle = '#F59E0B';
+    c.beginPath();
+    c.moveTo(86, 74);
+    c.lineTo(103, 66);
+    c.lineTo(120, 74);
+    c.lineTo(103, 80);
+    c.closePath();
+    c.fill();
+    // Crisp NU letters
     c.fillStyle = '#FFFFFF';
-    c.font = '700 28px ' + SERIF;
+    c.font = '700 26px ' + LATIN;
     c.textAlign = 'center';
-    c.fillText('NU', 102, 100);
+    c.fillText('NU', 103, 107);
+    // Gold + cobalt accent bar
+    roundRect(c, 84, 114, 38, 3.5, 1.75);
+    c.fillStyle = '#1D4ED8';
+    c.fill();
+    roundRect(c, 84, 114, 16, 3.5, 1.75);
+    c.fillStyle = '#F59E0B';
+    c.fill();
     c.textAlign = 'left';
 
     // Title & subtitle
@@ -290,7 +309,7 @@
 
     c.fillStyle = '#0F2544';
     c.font = '700 22px ' + LATIN;
-    c.fillText(d.site || 'mamun-abdu.github.io/nu-cgpa-calculator', 64, fY + 48);
+    c.fillText(d.site || 'nucgpa.pages.dev', 64, fY + 48);
 
     c.fillStyle = '#5B6779';
     var fs = 19;

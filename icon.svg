@@ -1,6 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="16" fill="#0F2544"/>
-  <rect x="13" y="13" width="38" height="38" rx="9" stroke="#BFDBFE" stroke-width="2.5" stroke-opacity="0.88"/>
-  <path d="M21 25H34M21 32.5H43M21 40H36" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
-  <circle cx="41.5" cy="24.5" r="3.4" fill="#60A5FA"/>
+  <defs>
+    <linearGradient id="bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14325C"/>
+      <stop offset="100%" stop-color="#0B1C36"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#1D4ED8" stop-opacity="0.2"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg)"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="13.5" stroke="url(#ring)" stroke-width="1.5"/>
+  <!-- Minimalist geometric academic chevron / cap roofline in warm gold -->
+  <path d="M18 20.5L32 13.5L46 20.5L32 25.5L18 20.5Z" fill="#F59E0B"/>
+  <path d="M46 20.5V27" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Crisp geometric NU monogram paths (font-independent) -->
+  <path d="M17.5 47.5V30.5H21.2L29.1 42.1V30.5H32.6V47.5H28.9L21 35.9V47.5H17.5Z" fill="#FFFFFF"/>
+  <path d="M36.5 30.5H40.1V40.3C40.1 43.1 41.5 44.5 44 44.5C46.5 44.5 47.9 43.1 47.9 40.3V30.5H51.5V40.5C51.5 45.2 48.6 47.9 44 47.9C39.4 47.9 36.5 45.2 36.5 40.5V30.5Z" fill="#93C5FD"/>
+  <!-- Subtle bottom academic bar -->
+  <rect x="17.5" y="51.5" width="34" height="2.4" rx="1.2" fill="#1D4ED8"/>
+  <rect x="17.5" y="51.5" width="14" height="2.4" rx="1.2" fill="#F59E0B"/>
 </svg>

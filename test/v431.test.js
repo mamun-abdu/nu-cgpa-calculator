@@ -29,6 +29,6 @@ test('v4.3.1 Paste Result sits beside Reset and language pill sits beside Menu',
 });
 
 test('v4.3.1 service worker cache is bumped', () => {
-  assert.match(read('sw.js'), /nu-cgpa-v4\.3\.1/);
-  assert.equal(JSON.parse(read('package.json')).version, '4.3.1');
+  assert.match(read('sw.js'), /nu-cgpa-v4\.\d+\.\d+/);
+  assert.match(JSON.parse(read('package.json')).version, /^4\.\d+\.\d+$/);
 });

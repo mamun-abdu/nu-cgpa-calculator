@@ -2,7 +2,7 @@
 
 A GPA and CGPA calculator for National University, Bangladesh students. It runs in the browser, works offline once opened, and keeps your grades on your own device.
 
-**Open it:** https://mamun-abdu.github.io/nu-cgpa-calculator/
+**Open it:** https://nucgpa.pages.dev/ (mirror: https://mamun-abdu.github.io/nu-cgpa-calculator/)
 
 <p align="center">
   <img src="screenshots/desktop.png" width="620" alt="Desktop view with Statistics Honours courses, year GPA and cumulative CGPA">

@@ -1,4 +1,4 @@
-/* NU CGPA Calculator v4.3.1 */
+/* NU CGPA Calculator v4.4.0 */
 (function () {
   'use strict';
 
@@ -9,7 +9,7 @@
   var THEME_KEY = 'nu-cgpa-theme';
   var TABS = ['courses', 'quick', 'plan', 'result'];
   var OLD_NAV = { year: 'courses', cumulative: 'result', target: 'plan', scale: 'courses' };
-  var SITE = 'mamun-abdu.github.io/nu-cgpa-calculator';
+  var SITE = 'nucgpa.pages.dev';
   var REPO = 'https://github.com/mamun-abdu/nu-cgpa-calculator';
   var ICONS = {
     courses: 'M4 5h16M4 12h16M4 19h10',
