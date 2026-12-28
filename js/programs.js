@@ -1,0 +1,206 @@
+/* Programme structures: which terms exist, their credits, and where the courses come from. */
+(function (root) {
+  'use strict';
+  var C = typeof module !== 'undefined' && module.exports ? require('./calc.js') : root.NUCalc;
+
+  var SRC = {
+    degree: 'https://www.nu.ac.bd/uploads/2018/01/Bachelor-of-Pass-Degree-Regulation-2013-2014.pdf',
+    bba: 'https://www.aift.edu.bd/syllabus/BBA%20Syllabus%20%26%20Regulation%202017-2018_pub_date_20032018.pdf',
+    ece: 'https://www.nu.ac.bd/uploads/2018/syllabus_2019/BSc%20(Honours)%20in%20Electronics%20and%20Communication%20Engineering%20(ECE)_pub_date_03072019.pdf',
+    bed: 'https://www.nu.ac.bd/uploads/notices/Bachelor_of_Education_Regulation-10_July_2024.pdf',
+    mba: 'https://www.nu.ac.bd/uploads/2018/syllabus_2019/MBA%20Regulations%20%26%20Syllabus%20(Final)_pub_date_03072019.pdf',
+    llb: 'https://www.nlcdhaka.com/academic/pastquestions'
+  };
+
+  function rows(spec) {
+    var out = [];
+    spec.forEach(function (s) {
+      for (var i = 0; i < (s.n || 1); i++) out.push({ name: s.name + (s.n > 1 ? ' ' + (i + 1) : ''), credits: String(s.cr), letter: '', marks: '' });
+    });
+    return out;
+  }
+
+  var COMPULSORY = ['History of the Emergence of Independent Bangladesh', 'Bangla National Language', 'English (Compulsory)'];
+  function degreeTerms(science) {
+    return [0, 1, 2].map(function (y) {
+      var list = [{ name: COMPULSORY[y], cr: 4 }];
+      for (var s = 1; s <= 3; s++) {
+        list.push({ name: 'Subject ' + s + ', paper ' + (y * 2 + 1), cr: 4 });
+        list.push({ name: 'Subject ' + s + ', paper ' + (y * 2 + 2), cr: 4 });
+      }
+      if (science && y === 2) for (var p = 1; p <= 3; p++) list.push({ name: 'Subject ' + p + ', practical', cr: 4 });
+      return { id: 'y' + (y + 1), kind: 'year', n: y + 1, credits: science && y === 2 ? 40 : 28, template: list };
+    });
+  }
+
+  function semesters(list) {
+    return list.map(function (s, i) {
+      return { id: 's' + (i + 1), kind: 'sem', n: i + 1, credits: s.credits, template: s.rows, group: 'year' + Math.ceil((i + 1) / 2) };
+    });
+  }
+  function generic(cr, each, extra) {
+    var n = Math.floor(cr / each), rest = cr - n * each;
+    var spec = [{ name: 'Course', cr: each, n: n }];
+    if (rest > 0) spec.push({ name: 'Course ' + (n + 1), cr: rest });
+    return { credits: cr, rows: spec.concat(extra || []) };
+  }
+
+  var DEGREE = {
+    ba: { name: 'B.A. (Pass)', terms: degreeTerms(false) },
+    bss: { name: 'B.S.S. (Pass)', terms: degreeTerms(false) },
+    bbs: { name: 'B.B.S. (Pass)', terms: degreeTerms(false) },
+    bsc: { name: 'B.Sc. (Pass)', terms: degreeTerms(true) }
+  };
+
+  var bbaBase = { name: 'Course', cr: 3, n: 5 };
+  var PRO = {
+    bba: { name: 'BBA (Professional)', src: SRC.bba, rule: 'bba', note: 'tplBba', terms: semesters([1, 2, 3, 4, 5, 6, 7, 8].map(function (i) {
+      if (i === 6) return { credits: 18, rows: [bbaBase, { name: 'Viva voce', cr: 3 }] };
+      if (i === 8) return { credits: 18, rows: [bbaBase, { name: 'Project report', cr: 2 }, { name: 'Defense', cr: 1 }] };
+      return { credits: 15, rows: [bbaBase] };
+    })) },
+    cse: { name: 'CSE (Professional)', rule: 'standard', official: 'cse' },
+    ece: { name: 'ECE', src: SRC.ece, rule: 'ece', official: 'ece' },
+    bed: { name: 'B.Ed', src: SRC.bed, rule: 'standard', note: 'tplBed', terms: semesters([
+      { credits: 22, rows: [{ name: 'Core course', cr: 4, n: 3 }, { name: 'Teaching subject', cr: 4, n: 2 }, { name: 'Teaching Practice-1', cr: 2 }] },
+      { credits: 26, rows: [{ name: 'Core course', cr: 4, n: 3 }, { name: 'Elective subject', cr: 4 }, { name: 'Teaching Practice-2', cr: 4 }, { name: 'Comprehensive exam', cr: 2 }, { name: 'Final teaching practice', cr: 2 }, { name: 'Viva voce', cr: 2 }] }
+    ]) },
+    mba: { name: 'MBA (Professional)', src: SRC.mba, rule: 'standard', note: 'tplMba', terms: semesters([
+      { credits: 15, rows: [{ name: 'Common course', cr: 3, n: 5 }] },
+      { credits: 21, rows: [{ name: 'Major course', cr: 3, n: 5 }, { name: 'Project report', cr: 3 }, { name: 'Viva voce with defense', cr: 3 }] }
+    ]) },
+    llb: { name: 'LL.B', src: SRC.llb, rule: 'standard', note: 'tplLlb', terms: [
+      { id: 'p1', kind: 'part', n: 1, credits: 28, template: [{ name: 'Paper', cr: 4, n: 7 }] },
+      { id: 'p2', kind: 'part', n: 2, credits: 32, template: [{ name: 'Paper', cr: 4, n: 8 }] }
+    ] },
+    other: { name: 'Other professional course', rule: 'standard', note: 'tplOther', terms: semesters([1, 2, 3, 4, 5, 6, 7, 8].map(function () { return generic(15, 3); })) }
+  };
+
+  var ECE = [[["510801","English",3],["510803","Physics(Electricity, Magnetism and Optics)",3],["510804","Physics Lab",1.5],["510805","Differential and Integral Calculus",3],["510807","Electrical Circuits",3],["510808","Electrical Circuits Lab",1.5],["510809","Structured Programming Language",3],["510810","Structured Programming Language Lab",1.5]],
+    [["510821","Linear Algebra",3],["510823","History of the Emergence of Independent Bangladesh",3],["510825","Modern Physics, Heat and Thermodynamics",3],["510827","Electronic Circuits-I",3],["510828","Electronic Circuits-I Lab",1.5],["510829","Digital Electronics",3],["510830","Digital Electronics Lab",1.5]],
+    [["520801","Differential Equations and Complex Variables",3],["520803","Electrical Circuits-II",3],["520804","Electrical Circuits-II Lab",1.5],["520805","Electronic Circuits-II",3],["520806","Electronic Circuits-II Lab",1.5],["520807","Instrumentation and Measurements",3],["520809","Statistics and Probability",3]],
+    [["520821","Engineering Mathematics (Fourier, Laplace and Vector Analysis)",3],["520823","Fundamentals of Communications",3],["520824","Fundamentals of Communications Lab",1.5],["520825","Signals and Systems",3],["520827","Computer Organization and Architecture",3],["520828","Engineering Design using AutoCAD",1.5],["520829","Numerical Analysis",3]],
+    [["530801","Electromagnetic Fields and Waves",3],["530803","Digital Signal Processing",3],["530805","Microprocessors and Assembly Language",3],["530806","Microprocessors and Assembly Language Lab",1.5],["530807","Data Communications",3],["530808","Data Communications Lab",1.5],["530809","Electronic Materials",3]],
+    [["530821","Optical Fiber Communication",3],["530823","Microwave Engineering",3],["530825","Power Electronics",3],["530826","Power Electronics Lab",1.5],["530827","Antenna and Propagation",3],["530829","Computer Peripherals and Interfacing",3],["530830","Computer Peripherals and Interfacing Lab",1.5]],
+    [["540801","Multimedia Communication",3],["540803","Mobile and Wireless Communication Systems",3],["540805","Control Systems",3],["540806","Control Systems Lab",1.5],["540807","Computer Networks",3],["540808","Computer Networks Lab",1.5],["540809","Industrial Management and Professionalism",3],["540810","Project (to be started)",1.5]],
+    [["540821","Computer Network Security",3],["540823","Information Systems Management",3],["540825","Neural Networks and Deep Learning",3],["540827","Digital Image Processing",3],["540829","Information Theory and Coding",3],["540831","Biomedical Instrumentation",3],["540833","Radar and Navigation",3],["540835","Radio and Television Engineering",3],["540837","VLSI Technology",3],["540839","Bioinformatics",3],["540840","Project",3]]];
+
+  function eceSemesters() {
+    return ECE.map(function (list, i) {
+      var items = list.map(function (c) { return { code: c[0], name: c[1], credits: c[2], marks: null }; });
+      if (i === 7) {
+        var opt = items.slice(2, 10).map(function (c) { return { label: c.name, items: [c] }; });
+        items = items.slice(0, 2).concat([{ group: 'Optional courses (any two)', pick: 2, options: opt }, items[10]]);
+      }
+      var total = C.yearCredits(items);
+      return { id: 's' + (i + 1), kind: 'sem', n: i + 1, credits: total, group: 'year' + Math.ceil((i + 1) / 2),
+        official: { source: SRC.ece, totalCredits: total, items: items } };
+    });
+  }
+
+  var PROGRAMMES = ['honours', 'masters', 'prelim', 'degree', 'professional', 'custom'];
+
+  function tracksFor(programme) {
+    if (programme === 'degree') return DEGREE;
+    if (programme === 'professional') return PRO;
+    return null;
+  }
+
+  function honoursSource(S, syl) {
+    return (syl === '2024' ? S.honours2024 : syl === '2017' ? S.honours2017 : S.honours) || {};
+  }
+
+  function cseSemesters(S) {
+    var src = S.honours2017.cse, out = [];
+    for (var y = 1; y <= 4; y++) {
+      var yr = src['y' + y];
+      for (var k = 0; k < 2; k++) {
+        var sem = (y - 1) * 2 + k + 1;
+        var items = yr.items.filter(function (it) {
+          return (it.group ? it.options[0].items[0].semester : it.semester) === sem;
+        });
+        var total = C.yearCredits(items);
+        out.push({ id: 's' + sem, kind: 'sem', n: sem, credits: total, group: 'year' + y,
+          official: { source: yr.source, file: yr.file, totalCredits: total, items: items } });
+      }
+    }
+    return out;
+  }
+
+  // Returns the plan for a selection: { key, terms: [{id, kind, n, credits, official?, template?}], rule, note, src }.
+  function buildPlan(S, sel) {
+    var prog = sel.programme, dept = sel.dept;
+    if (prog === 'degree') {
+      var d = DEGREE[sel.track] || DEGREE.ba;
+      return { key: (DEGREE[sel.track] ? sel.track : 'ba') + '|degree:2013', terms: d.terms, rule: 'standard', note: 'tplDegree', src: SRC.degree, title: d.name };
+    }
+    if (prog === 'professional') {
+      var tid = PRO[sel.track] ? sel.track : 'bba', p = PRO[tid];
+      var terms = p.official === 'cse' ? cseSemesters(S) : p.official === 'ece' ? eceSemesters() : p.terms;
+      return { key: tid + '|pro:tpl', terms: terms, rule: p.rule, note: p.note || null, src: p.src || (terms[0].official && terms[0].official.source), title: p.name };
+    }
+    if (prog === 'custom' || dept === '__custom__') {
+      return { key: dept + '|custom:custom', rule: 'standard', note: 'tplCustom', terms: [28, 28, 32, 40].map(function (c, i) {
+        return { id: 'y' + (i + 1), kind: 'year', n: i + 1, credits: c };
+      }) };
+    }
+    var r = C.resolveSyllabusForSession(prog, dept, sel.session);
+    var key = dept + '|' + r.level + ':' + r.syl;
+    if (r.level === 'masters' || r.level === 'prelim') {
+      var table = r.level === 'masters' ? S.masters : S.prelim;
+      var entry = table && table[dept];
+      var off = entry ? (entry.final || entry.prelim) : null;
+      return { key: key, rule: 'standard', syl: r, terms: [{ id: 'final', kind: 'single', n: 1, credits: off ? off.totalCredits : (r.level === 'masters' ? 32 : 36), official: off || null }] };
+    }
+    var src = honoursSource(S, r.syl)[dept] || {};
+    var fallback = r.syl === '2024' ? [32, 34, 32, 40] : [28, 28, 32, 40];
+    return { key: key, rule: 'standard', syl: r, terms: fallback.map(function (c, i) {
+      var o = src['y' + (i + 1)] || null;
+      return { id: 'y' + (i + 1), kind: 'year', n: i + 1, credits: o ? o.totalCredits : c, official: o };
+    }) };
+  }
+
+  function templateRows(term) {
+    return term.template ? rows(term.template) : rows([{ name: 'Course', cr: 4, n: 4 }]);
+  }
+
+  // One term's result from stored state { g, sel, custom }.
+  function termResult(term, st) {
+    st = st || {};
+    var entries = [];
+    if (term.official) {
+      C.resolveCourses(term.official.items, st.sel || {}).forEach(function (c) {
+        if (!c.nonCredit) entries.push({ credits: c.credits, letter: (st.g || {})[c.code] || '' });
+      });
+    }
+    var custom = Array.isArray(st.custom) ? st.custom : (term.official ? [] : templateRows(term));
+    if (term.official && !st.v4) custom = [];
+    custom.forEach(function (r) {
+      var cr = C.parseNum(r.credits);
+      if (cr > 0) entries.push({ credits: cr, letter: r.letter || '' });
+    });
+    var res = C.computeGPA(entries);
+    res.count = entries.length;
+    res.total = res.totalCredits > 0 ? res.totalCredits : term.credits;
+    res.source = res.graded ? 'courses' : null;
+    // Older saves could hold a typed yearly GPA.
+    if (!res.graded && st.typedGpa) {
+      var tg = C.parseNum(st.typedGpa), tc = C.parseNum(st.typedCr) > 0 ? C.parseNum(st.typedCr) : term.credits;
+      if (!isNaN(tg) && tg >= 0 && tg <= 4) {
+        res.gpa = C.round2(tg); res.credits = tc; res.points = tg * tc; res.total = tc; res.source = 'typed';
+      }
+    }
+    return res;
+  }
+
+  function planResult(plan, store) {
+    var terms = plan.terms.map(function (t) { return termResult(t, store && store[t.id]); });
+    var cg = C.computeCGPA(terms.map(function (r) { return { credits: r.credits, points: r.points, failed: r.failed }; }));
+    var total = terms.reduce(function (s, r) { return s + r.total; }, 0);
+    return { terms: terms, cgpa: cg.cgpa, credits: cg.credits, points: cg.points, failed: cg.failed, total: total, remaining: Math.max(0, total - cg.credits) };
+  }
+
+  var api = { PROGRAMMES: PROGRAMMES, DEGREE: DEGREE, PRO: PRO, tracksFor: tracksFor, buildPlan: buildPlan,
+    templateRows: templateRows, termResult: termResult, planResult: planResult, SRC: SRC };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.NUPrograms = api;
+})(this);

@@ -365,7 +365,125 @@
     };
   }
 
+
+  // Quick mode: rows of { credits, value } where value is a GPA (0-4) or a letter grade.
+  function quickValue(raw) {
+    if (typeof raw === 'number') return raw >= 0 && raw <= 4 ? raw : NaN;
+    var s = String(raw == null ? '' : raw).trim();
+    var g = gradeByLetter(s.toUpperCase());
+    if (g) return g.point;
+    var n = parseNum(s);
+    return !isNaN(n) && n >= 0 && n <= 4 ? n : NaN;
+  }
+
+  function computeQuickCGPA(rows) {
+    var terms = [];
+    var invalid = 0;
+    (rows || []).forEach(function (r) {
+      if (!r) return;
+      var raw = r.value;
+      if (raw == null || String(raw).trim() === '') return;
+      var cr = parseNum(r.credits);
+      var gpa = quickValue(raw);
+      if (!(cr > 0) || isNaN(gpa)) { invalid++; return; }
+      terms.push({ credits: cr, gpa: gpa });
+    });
+    var res = computeCGPA(terms);
+    res.terms = terms.length;
+    res.invalid = invalid;
+    res.classInfo = nuClassFromCGPA(res.cgpa);
+    return res;
+  }
+
+  // Standalone target planner. Inputs may be strings from form fields.
+  function planTarget(currentCgpa, doneCredits, remainingCredits, target) {
+    var cur = parseNum(currentCgpa), done = parseNum(doneCredits);
+    var rem = parseNum(remainingCredits), goal = parseNum(target);
+    if (isNaN(done) || done < 0 || isNaN(rem) || rem < 0 || isNaN(goal) || goal < 0 || goal > 4) return { status: 'invalid' };
+    if (done > 0 && (isNaN(cur) || cur < 0 || cur > 4)) return { status: 'invalid' };
+    var total = done + rem;
+    if (!(total > 0)) return { status: 'invalid' };
+    var pts = done > 0 ? cur * done : 0;
+    var solved = solveTargetCGPA(pts, done, rem, [goal])[0];
+    var best = round2((pts + 4 * rem) / total);
+    return {
+      status: solved.status,
+      needed: solved.needed,
+      letter: solved.letter || null,
+      best: Math.min(4, best),
+      current: done > 0 ? round2(cur) : null,
+      target: goal,
+      total: total,
+      progress: done / total
+    };
+  }
+
+  // Improvement rules per programme family (see SOURCES.md).
+  var RETAKE_RULES = {
+    standard: { grades: ['F', 'D', 'C'], failCap: 'B+', limit: 2 },
+    bba: { grades: ['F', 'D', 'C', 'C+', 'B-'], failCap: 'B+', limit: 2 },
+    ece: { grades: ['F', 'D', 'C'], failCap: null, limit: null }
+  };
+
+  function retakeOptions(letter, ruleId) {
+    var rule = RETAKE_RULES[ruleId] || RETAKE_RULES.standard;
+    var cur = gradeByLetter(letter);
+    if (!cur || rule.grades.indexOf(cur.letter) < 0) return [];
+    var cap = cur.letter === 'F' && rule.failCap ? gradeByLetter(rule.failCap).point : 4;
+    return GRADES.filter(function (g) { return g.point > cur.point && g.point <= cap; }).map(function (g) { return g.letter; });
+  }
+
+  // Rule-aware retake simulation. Upgrades outside the rules are ignored or capped.
+  // extra: [{ credits, points }] for terms entered as a typed GPA.
+  function simulateRetakes(entries, upgrades, ruleId, extra) {
+    var rule = RETAKE_RULES[ruleId] || RETAKE_RULES.standard;
+    var up = upgrades || {};
+    var before = [], after = [], candidates = [], perGroup = {};
+    (entries || []).forEach(function (e) {
+      if (!e || e.nonCredit || !(e.credits > 0)) return;
+      var cur = gradeByLetter(e.letter);
+      if (!cur) return;
+      before.push({ credits: e.credits, letter: cur.letter });
+      var opts = retakeOptions(cur.letter, ruleId);
+      var next = cur.letter;
+      if (opts.length) {
+        var want = gradeByLetter(up[e.id]);
+        if (want && want.point > cur.point) {
+          next = opts.indexOf(want.letter) >= 0 ? want.letter : opts[0];
+          if (cur.letter !== 'F') {
+            var grp = e.group || e.yearLabel || '';
+            perGroup[grp] = (perGroup[grp] || 0) + 1;
+          }
+        }
+        candidates.push({ id: e.id, code: e.code || '', name: e.name || '', yearLabel: e.yearLabel || '',
+          credits: e.credits, letter: cur.letter, simLetter: next, options: opts, group: e.group || e.yearLabel || '' });
+      }
+      after.push({ credits: e.credits, letter: next });
+    });
+    candidates.sort(function (a, b) {
+      return gradeByLetter(a.letter).point - gradeByLetter(b.letter).point || b.credits - a.credits;
+    });
+    var fixed = (extra || []).filter(function (x) { return x && x.credits > 0; });
+    var b = computeCGPA([computeGPA(before)].concat(fixed));
+    var a = computeCGPA([computeGPA(after)].concat(fixed));
+    var over = rule.limit ? Object.keys(perGroup).filter(function (k) { return perGroup[k] > rule.limit; }) : [];
+    var bc = nuClassFromCGPA(b.cgpa), ac = nuClassFromCGPA(a.cgpa);
+    return {
+      before: b.cgpa, after: a.cgpa,
+      delta: b.cgpa != null && a.cgpa != null ? round2(a.cgpa - b.cgpa) : 0,
+      beforeClass: bc, afterClass: ac,
+      crossedClass: !!(bc && ac && bc.id !== ac.id),
+      candidates: candidates, overLimit: over, rule: rule
+    };
+  }
+
   var api = {
+    quickValue: quickValue,
+    computeQuickCGPA: computeQuickCGPA,
+    planTarget: planTarget,
+    RETAKE_RULES: RETAKE_RULES,
+    retakeOptions: retakeOptions,
+    simulateRetakes: simulateRetakes,
     simulateImprovements: simulateImprovements,
     NU_SESSIONS: NU_SESSIONS,
     resolveSyllabusForSession: resolveSyllabusForSession,
