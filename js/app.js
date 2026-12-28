@@ -1,4 +1,4 @@
-/* NU CGPA Calculator v4.1.0 */
+/* NU CGPA Calculator v4.3.0 */
 (function () {
   'use strict';
 
@@ -37,7 +37,7 @@
   var deferredPrompt = null;
   var lastTab = null;
   var planMode = 'target';
-  var scope = 'all';
+  var scope = null;
 
   function readStored() { try { return C.safeJsonParse(localStorage.getItem(STORAGE_KEY)); } catch (e) { return null; } }
   function save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
@@ -173,6 +173,26 @@
     return tr('rowN', { n: i + 1 });
   }
 
+  function effectiveScope(pl, o) {
+    if (pl.terms.length <= 1) return pl.terms.length ? pl.terms[0].id : 'all';
+    if (o.gradedTermCount <= 1) {
+      if (scope && scope !== 'all' && pl.terms.some(function (t) { return t.id === scope; })) return scope;
+      return P.defaultResultScope(pl, state.plans[pl.key] || {}, state.term);
+    }
+    if (!scope || scope === 'all') return 'all';
+    return pl.terms.some(function (t) { return t.id === scope; }) ? scope : 'all';
+  }
+
+  function exportFromGrades() {
+    var pl = plan(), o = overall(pl);
+    var ti = pl.terms.map(function (x) { return x.id; }).indexOf(state.term);
+    var activeHasGrades = ti >= 0 && o.terms[ti] && o.terms[ti].gpa != null;
+    if (activeHasGrades) scope = state.term;
+    else if (o.gradedTermCount === 1) scope = o.gradedTerms[0];
+    else scope = 'all';
+    go('result');
+  }
+
   // What the score panel shows: quick mode on the Quick tab, otherwise course grades.
   function summary() {
     var pl = plan();
@@ -183,16 +203,24 @@
         rows: rows.map(function (r, i) { var v = C.quickValue(r.value); return { label: quickLabel(pl, r, i), credits: C.parseNum(r.credits) || 0, gpa: isNaN(v) ? null : C.round2(v) }; }) };
     }
     var o = overall(pl);
-    if (state.tab === 'result' && scope !== 'all' && pl.terms.length > 1) {
-      var sc = P.scopedResult(pl, state.plans[pl.key] || {}, scope);
-      if (sc.scope !== 'all') {
-        var t = sc.terms[0].term, r = sc.terms[0].r;
-        return { pl: pl, cgpa: sc.score, credits: sc.credits, total: sc.total, failed: sc.failed, o: o, term: t,
-          rows: [{ id: t.id, label: termLabel(t), credits: r.credits, total: r.total, gpa: r.gpa }] };
+    var allRows = pl.terms.map(function (t, i) { var r = o.terms[i]; return { id: t.id, label: termLabel(t), credits: r.credits, total: r.total, gpa: r.gpa }; });
+    if (state.tab === 'result') {
+      var scId = effectiveScope(pl, o);
+      if (scId !== 'all') {
+        var sc = P.scopedResult(pl, state.plans[pl.key] || {}, scId);
+        if (sc.scope !== 'all') {
+          var t = sc.terms[0].term, r = sc.terms[0].r;
+          return { pl: pl, cgpa: sc.score, credits: sc.credits, total: sc.total, failed: sc.failed, o: o, term: t,
+            rows: [{ id: t.id, label: termLabel(t), credits: r.credits, total: r.total, gpa: r.gpa }] };
+        }
       }
+      return { pl: pl, cgpa: o.cgpa, credits: o.credits, total: o.total, failed: o.failed, o: o, rows: allRows };
     }
-    return { pl: pl, cgpa: o.cgpa, credits: o.credits, total: o.total, failed: o.failed, o: o,
-      rows: pl.terms.map(function (t, i) { var r = o.terms[i]; return { id: t.id, label: termLabel(t), credits: r.credits, total: r.total, gpa: r.gpa }; }) };
+    if (state.tab === 'courses' && o.gradedTermCount <= 1) {
+      var act = activeTerm(pl), ai = pl.terms.indexOf(act), ar = o.terms[ai >= 0 ? ai : 0];
+      return { pl: pl, cgpa: ar.gpa, credits: ar.credits, total: ar.total, failed: ar.failed, o: o, term: act, rows: allRows };
+    }
+    return { pl: pl, cgpa: o.cgpa, credits: o.credits, total: o.total, failed: o.failed, o: o, rows: allRows };
   }
 
   /* ---------- chrome ---------- */
@@ -223,15 +251,17 @@
   function scoreLabel(sm) {
     if (sm.quick) return tr('quickMode');
     if (sm.term) return tr('termGpa', { term: termLabel(sm.term) });
-    return sm.pl.terms.length > 1 ? tr('cumulative') : tr('cgpa');
+    if (sm.o && sm.o.gradedTermCount <= 1) return tr('gpa');
+    return sm.pl.terms.length > 1 ? tr('cumulative') : tr('gpa');
   }
 
   function renderScore() {
     var sm = summary(), box = clear($('score'));
     var cls = C.nuClassFromCGPA(sm.cgpa);
-    var term = null;
-    if (state.tab === 'courses' && sm.pl.terms.length > 1) term = sm.rows.filter(function (r) { return r.id === state.term; })[0];
+    var showSplit = state.tab === 'courses' && sm.pl.terms.length > 1 && sm.o && sm.o.gradedTermCount >= 2;
+    var term = showSplit ? sm.rows.filter(function (r) { return r.id === state.term; })[0] : null;
     var meta = num(sm.credits) + ' / ' + tr('cr', { n: num(sm.total) });
+    var canExport = state.tab === 'courses' && (sm.cgpa != null || (sm.o && sm.o.cgpa != null));
     box.classList.toggle('split', !!term);
     if (term) {
       box.appendChild(el('div', { class: 'metrics' }, [
@@ -240,13 +270,20 @@
         el('div', { class: 'metric score-num' }, [el('span', { class: 'score-label', text: tr('cumulative') }), el('strong', { text: fmt(sm.cgpa) }),
           el('span', { class: 'score-meta', text: meta })])
       ]));
-      box.appendChild(el('div', { class: 'metric-foot' }, [cls ? el('span', { class: 'class-tag cls-' + cls.id, text: classLabel(cls) }) : el('span', { class: 'score-hint', text: tr('emptyScore') }), ruler(sm.cgpa)]));
+      box.appendChild(el('div', { class: 'metric-foot' }, [
+        cls ? el('span', { class: 'class-tag cls-' + cls.id, text: classLabel(cls) }) : el('span', { class: 'score-hint', text: tr('emptyScore') }),
+        ruler(sm.cgpa),
+        canExport ? btn(tr('exportResult'), exportFromGrades, 'score-export', 'download') : null
+      ]));
     } else {
       box.appendChild(el('div', { class: 'score-main' }, [
         el('div', { class: 'score-num' }, [el('span', { class: 'score-label', text: scoreLabel(sm) }), el('strong', { text: fmt(sm.cgpa) })]),
         el('div', { class: 'score-side' }, [
-          cls ? el('span', { class: 'class-tag cls-' + cls.id, text: classLabel(cls) }) : el('span', { class: 'score-hint', text: tr('emptyScore') }),
-          el('span', { class: 'score-meta', text: meta })
+          el('div', { class: 'score-badges' }, [
+            cls ? el('span', { class: 'class-tag cls-' + cls.id, text: classLabel(cls) }) : el('span', { class: 'score-hint', text: tr('emptyScore') }),
+            el('span', { class: 'score-meta', text: meta })
+          ]),
+          canExport ? btn(tr('exportResult'), exportFromGrades, 'score-export', 'download') : null
         ])
       ]));
       box.appendChild(ruler(sm.cgpa));
@@ -268,9 +305,12 @@
       var gc = $('graded-count');
       if (gc && at) gc.textContent = tr('gradedOf', { a: at.graded, b: at.count });
     }
-    if (term) {
-      var chip = document.querySelector('.term-chip[data-id="' + term.id + '"] b');
-      if (chip) chip.textContent = fmt(term.gpa);
+    if (!sm.quick && state.tab === 'courses') {
+      var activeRow = sm.rows.filter(function (r) { return r.id === state.term; })[0];
+      if (activeRow) {
+        var chip = document.querySelector('.term-chip[data-id="' + activeRow.id + '"] b');
+        if (chip) chip.textContent = fmt(activeRow.gpa);
+      }
     }
   }
 
@@ -295,7 +335,7 @@
   function closeSheet() { $('sheet').close(); }
 
   function setProgramme(p) {
-    state.programme = p;
+    state.programme = p; scope = null;
     if (p !== 'custom' && state.dept === '__custom__') state.dept = 'statistics';
     if (p === 'custom' && state.dept !== '__custom__' && !state.plans[state.dept + '|custom:custom']) state.dept = '__custom__';
     retakes = {}; state.planner = null; save(); render(); openPicker();
@@ -590,15 +630,17 @@
   /* ---------- result ---------- */
   function viewResult(root) {
     var sm = summary(), pl = sm.pl;
-    if (!sm.term) scope = 'all';
+    var activeScope = sm.term ? sm.term.id : 'all';
+    scope = activeScope;
     root.appendChild(pickerBar(pl));
     if (pl.terms.length > 1) {
-      var opts = [{ id: 'all', label: tr('scopeAll') }].concat(pl.terms.map(function (t) { return { id: t.id, label: termLabel(t, true) }; }));
+      var opts = (sm.o && sm.o.gradedTermCount >= 2 ? [{ id: 'all', label: tr('scopeAll') }] : [])
+        .concat(pl.terms.map(function (t) { return { id: t.id, label: termLabel(t, true) }; }));
       root.appendChild(el('div', { class: 'scopes' + (opts.length <= 5 ? ' wrap' : ''), role: 'group', 'aria-label': tr('scope') }, opts.map(function (o) {
-        return el('button', { type: 'button', class: 'scope', 'data-scope': o.id, 'aria-pressed': String(scope === o.id), text: o.label, onclick: function () { scope = o.id; render(); } });
+        return el('button', { type: 'button', class: 'scope', 'data-scope': o.id, 'aria-pressed': String(activeScope === o.id), text: o.label, onclick: function () { scope = o.id; render(); } });
       })));
     }
-    var hasCum = sm.term && sm.o && sm.o.cgpa != null && sm.o.credits > sm.credits;
+    var hasCum = !!(sm.term && sm.o && sm.o.gradedTermCount >= 2 && sm.o.cgpa != null);
     root.appendChild(el('div', { class: 'view-head' }, [
       el('h1', { text: sm.term ? tr('termResult', { term: termLabel(sm.term) }) : tr('resultTitle') }),
       hasCum ? el('span', { class: 'cum-pill' }, [el('span', { text: tr('cumulative') + ':' }), el('b', { text: fmt(sm.o.cgpa) })]) : null
@@ -739,7 +781,7 @@
           var ltr = C.letterFromGPA(r.gpa);
           return { label: r.label, cr: tr('cr', { n: num(r.credits) }), gpa: fmt(r.gpa), letter: ltr, tier: tier(ltr) };
         });
-    var hasCum = isTerm && sm.o && sm.o.cgpa != null && sm.o.credits > sm.credits;
+    var hasCum = !!(isTerm && sm.o && sm.o.gradedTermCount >= 2 && sm.o.cgpa != null);
     var slug = isTerm ? sm.term.id.replace(/[^a-z0-9]+/gi, '-').toLowerCase() : 'cumulative';
     return {
       mode: isTerm ? 'term' : 'all',
@@ -772,7 +814,7 @@
 
   function printSheet() {
     var sm = summary(), ps = clear($('print-sheet'));
-    var hasCum = sm.term && sm.o && sm.o.cgpa != null && sm.o.credits > sm.credits;
+    var hasCum = !!(sm.term && sm.o && sm.o.gradedTermCount >= 2 && sm.o.cgpa != null);
     ps.appendChild(el('div', { class: 'p-head' }, [el('span', { class: 'p-mark', text: 'NU' }), el('div', null, [
       el('h1', { text: sm.term ? tr('termResult', { term: termLabel(sm.term) }) : tr('printTitle') }),
       el('p', { text: planTitle(sm.pl) + ' · ' + planSub(sm.pl) + ' · ' + new Date().toLocaleDateString() })])]));
@@ -794,7 +836,7 @@
   }
 
   function exportJson() {
-    var blob = new Blob([JSON.stringify({ app: 'nu-cgpa-calculator', version: '4.2.0', exportedAt: new Date().toISOString(), state: state }, null, 2)], { type: 'application/json' });
+    var blob = new Blob([JSON.stringify({ app: 'nu-cgpa-calculator', version: '4.3.0', exportedAt: new Date().toISOString(), state: state }, null, 2)], { type: 'application/json' });
     var url = URL.createObjectURL(blob), a = el('a', { href: url, download: 'nu-cgpa-backup.json' });
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(url); }, 1000);

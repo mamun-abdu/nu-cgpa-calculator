@@ -197,7 +197,23 @@
     var terms = plan.terms.map(function (t) { return termResult(t, store && store[t.id]); });
     var cg = C.computeCGPA(terms.map(function (r) { return { credits: r.credits, points: r.points, failed: r.failed }; }));
     var total = terms.reduce(function (s, r) { return s + r.total; }, 0);
-    return { terms: terms, cgpa: cg.cgpa, credits: cg.credits, points: cg.points, failed: cg.failed, total: total, remaining: Math.max(0, total - cg.credits) };
+    var gradedTerms = [];
+    terms.forEach(function (r, idx) { if (r.gpa != null || r.graded > 0) gradedTerms.push(plan.terms[idx].id); });
+    return {
+      terms: terms, cgpa: cg.cgpa, credits: cg.credits, points: cg.points, failed: cg.failed,
+      total: total, remaining: Math.max(0, total - cg.credits),
+      gradedTerms: gradedTerms, gradedTermCount: gradedTerms.length
+    };
+  }
+
+  // Pick the right default Result scope: single graded term when only 1 term has grades, else active term or cumulative.
+  function defaultResultScope(plan, store, activeTermId) {
+    var o = planResult(plan, store);
+    if (plan.terms.length <= 1) return plan.terms.length ? plan.terms[0].id : 'all';
+    if (o.gradedTermCount === 1) return o.gradedTerms[0];
+    if (o.gradedTermCount >= 2) return 'all';
+    if (activeTermId && plan.terms.some(function (t) { return t.id === activeTermId; })) return activeTermId;
+    return plan.terms[0].id;
   }
 
   function allCodes(items, out) {
@@ -270,6 +286,6 @@
 
   var api = { PROGRAMMES: PROGRAMMES, DEGREE: DEGREE, PRO: PRO, tracksFor: tracksFor, buildPlan: buildPlan,
     templateRows: templateRows, termResult: termResult, planResult: planResult, SRC: SRC,
-    matchPasted: matchPasted, applyPasted: applyPasted, fillTemplate: fillTemplate, isEditable: isEditable, scopedResult: scopedResult };
+    matchPasted: matchPasted, applyPasted: applyPasted, fillTemplate: fillTemplate, isEditable: isEditable, scopedResult: scopedResult, defaultResultScope: defaultResultScope };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.NUPrograms = api;
 })(this);

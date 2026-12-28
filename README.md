@@ -6,7 +6,7 @@ A GPA and CGPA calculator for National University, Bangladesh students. It runs 
 
 <p align="center">
   <img src="screenshots/desktop.png" width="620" alt="Desktop view with Statistics Honours courses, year GPA and cumulative CGPA">
-  <img src="screenshots/mobile.png" width="190" alt="Mobile view in Bangla with SolaimanLipi and Tiro Bangla typography">
+  <img src="screenshots/mobile.png" width="190" alt="Mobile view showing 1st Year GPA, grade dropdowns and one-tap Export">
 </p>
 
 ## Programmes
@@ -18,12 +18,12 @@ A GPA and CGPA calculator for National University, Bangladesh students. It runs 
 
 ## What you can do
 
-- Pick a grade for each course. The GPA for that year and your cumulative CGPA update as you go.
+- Pick a grade for each course. Term GPA updates live, and cumulative CGPA appears once two or more terms are graded.
 - Copy your whole result page from results.nu.ac.bd and paste it in. It finds the course codes and grades and opens the right year.
 - Use **Quick** if you already know your yearly or semester GPAs.
 - See what GPA you need on your remaining credits to reach a target.
 - Try out improvement exams and see how much they would move your CGPA.
-- Save a result card as an image or print a summary, for everything or for one year or semester.
+- Export a PNG result card or print/PDF summary in one tap, for one year or semester or across your full degree.
 - Switch between English and Bangla, read the grading rules, or back up your grades from the menu.
 
 Official syllabi are fixed, the same as on your marksheet. Only the templates let you add courses or change credits.

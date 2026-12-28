@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.3.0
+
+- Single-term accuracy: when only one year or semester has grades, the app shows only that term's GPA and hides Cumulative CGPA until two or more terms are graded.
+- Added a one-tap Export button right in the mobile live GPA bar on the Grades tab, jumping straight to Result for the current term.
+- Refined tab names (Grades, Quick, Planner, Result / গ্রেড, কুইক, প্ল্যানার, রেজাল্ট) and tightened English and Bangla wording across headings, rules, and planner messages.
+- Improved cross-device responsiveness: safe-area insets for notches and gesture bars, 16px mobile inputs to prevent iOS Safari auto-zoom, touch-action polish, and a dedicated tablet layout (768px–1023px) with topbar tabs and inline export actions.
+- Bumped offline service worker cache to nu-cgpa-v4.3.0.
+
 ## 4.2.0
 
 - Redesigned the palette to a clean cool-alabaster and white layout with deep editorial ink-navy and cobalt accents, plus a calm midnight-slate dark mode.
