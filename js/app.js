@@ -1,4 +1,4 @@
-/* NU CGPA Calculator v4.3.0 */
+/* NU CGPA Calculator v4.3.1 */
 (function () {
   'use strict';
 
@@ -32,7 +32,9 @@
     back: 'm15 6-6 6 6 6'
   };
 
-  var state = loadState(readStored());
+  var storedAtLoad = readStored();
+  var state = loadState(storedAtLoad);
+  var setupOpen = isFirstVisit(storedAtLoad);
   var retakes = {};
   var deferredPrompt = null;
   var lastTab = null;
@@ -60,8 +62,29 @@
     if (p.plans && typeof p.plans === 'object' && !Array.isArray(p.plans)) s.plans = p.plans;
     if (p.quick && typeof p.quick === 'object' && !Array.isArray(p.quick)) s.quick = p.quick;
     if (p.planner && typeof p.planner === 'object') s.planner = p.planner;
+    if (p.setupDone) s.setupDone = true;
     return s;
   }
+
+  /* First visit: nothing saved yet, so show the programme picker open. */
+  function isFirstVisit(p) {
+    if (!p || typeof p !== 'object') return true;
+    if (p.setupDone) return false;
+    var blank = function (o) {
+      if (!o || typeof o !== 'object') return true;
+      return Object.keys(o).every(function (k) {
+        var v = o[k];
+        if (!v || typeof v !== 'object') return !v;
+        if (Array.isArray(v)) return !v.some(function (r) { return r && (r.letter || r.marks || r.value || r.name); });
+        if (v.g || v.m || v.custom || v.sel || 'typedGpa' in v || 'rows' in v) {
+          return blank(v.g) && blank(v.m) && blank(v.sel) && blank(v.custom) && !v.typedGpa && blank(v.rows);
+        }
+        return blank(v);
+      });
+    };
+    return blank(p.plans) && blank(p.quick);
+  }
+  function finishSetup() { setupOpen = false; state.setupDone = true; }
 
   function deptInfo(id) { for (var i = 0; i < S.departments.length; i++) if (S.departments[i].id === id) return S.departments[i]; return null; }
 
@@ -231,6 +254,13 @@
     mb.appendChild(icon('menu'));
     mb.appendChild(el('span', { text: tr('menu') }));
     mb.setAttribute('aria-label', tr('menu'));
+    var lb = $('lang-btn');
+    if (lb) {
+      var other = state.lang === 'bn' ? 'en' : 'bn';
+      lb.textContent = other === 'bn' ? 'বাংলা' : 'EN';
+      lb.setAttribute('lang', other);
+      lb.setAttribute('aria-label', other === 'bn' ? 'বাংলায় দেখুন' : 'Switch to English');
+    }
     var nav = clear($('tabs'));
     TABS.forEach(function (t) {
       nav.appendChild(el('button', { type: 'button', class: 'tab', 'data-tab': t, 'aria-current': state.tab === t ? 'page' : null,
@@ -334,17 +364,19 @@
   }
   function closeSheet() { $('sheet').close(); }
 
-  function setProgramme(p) {
+  function setProgramme(p, inline) {
     state.programme = p; scope = null;
     if (p !== 'custom' && state.dept === '__custom__') state.dept = 'statistics';
     if (p === 'custom' && state.dept !== '__custom__' && !state.plans[state.dept + '|custom:custom']) state.dept = '__custom__';
-    retakes = {}; state.planner = null; save(); render(); openPicker();
+    retakes = {}; state.planner = null; save(); render(); if (!inline) openPicker();
   }
 
-  function openPicker() {
+  function pickerFields(inline) {
+    var again = inline ? function () {} : openPicker;
+    var chosen = function () { if (inline) finishSetup(); save(); render(); if (!inline) closeSheet(); };
     var body = [];
     body.push(el('div', { class: 'prog-grid', role: 'group', 'aria-label': tr('programme') }, P.PROGRAMMES.map(function (p) {
-      return el('button', { type: 'button', class: 'prog', 'aria-pressed': String(state.programme === p), text: progLabel(p), onclick: function () { setProgramme(p); } });
+      return el('button', { type: 'button', class: 'prog', 'aria-pressed': String(state.programme === p), text: progLabel(p), onclick: function () { setProgramme(p, inline); } });
     })));
     var tracks = P.tracksFor(state.programme);
     if (tracks) {
@@ -352,7 +384,7 @@
         var pl = P.buildPlan(S, { programme: state.programme, track: id });
         var tot = pl.terms.reduce(function (s, t) { return s + t.credits; }, 0);
         return el('button', { type: 'button', class: 'opt', 'aria-pressed': String(trackId() === id), onclick: function () {
-          state.track[state.programme] = id; retakes = {}; state.planner = null; save(); render(); closeSheet();
+          state.track[state.programme] = id; retakes = {}; state.planner = null; chosen();
         } }, [el('span', { text: tracks[id].name }), el('small', { text: tr('cr', { n: num(tot) }) })]);
       })));
     } else if (state.programme !== 'custom') {
@@ -362,7 +394,7 @@
           el('div', { class: 'seg full', role: 'group', 'aria-label': tr('syllabus') }, [['2023-24', 'sylOld'], ['2024-25', 'sylNew']].map(function (o) {
             return el('button', { type: 'button', 'aria-pressed': String(era === o[0]), text: tr(o[1]), onclick: function () {
               if (era === o[0]) return;
-              state.session = o[0]; retakes = {}; state.planner = null; save(); render(); openPicker();
+              state.session = o[0]; retakes = {}; state.planner = null; save(); render(); again();
             } });
           }))]));
       }
@@ -376,7 +408,7 @@
           var pl = P.buildPlan(S, { programme: state.programme, dept: d.id, session: state.session });
           var manual = !pl.terms.some(function (t) { return t.official; });
           list.appendChild(el('button', { type: 'button', class: 'opt', 'aria-pressed': String(state.dept === d.id), onclick: function () {
-            state.dept = d.id; retakes = {}; state.planner = null; save(); render(); closeSheet();
+            state.dept = d.id; retakes = {}; state.planner = null; chosen();
           } }, [el('span', { text: d.name }), el('small', { text: manual ? tr('manualTag') : d.faculty })]));
         });
       };
@@ -384,7 +416,21 @@
       draw('');
       body.push(list);
     }
-    openSheet(tr('programme'), body, btn(tr('done'), closeSheet, 'primary'));
+    return body;
+  }
+
+  function openPicker() {
+    openSheet(tr('programme'), pickerFields(false), btn(tr('done'), closeSheet, 'primary'));
+  }
+
+  function setupPanel() {
+    var panel = el('section', { class: 'setup', 'aria-labelledby': 'setup-title' });
+    panel.appendChild(el('div', { class: 'setup-head' }, [
+      el('div', null, [el('h1', { id: 'setup-title', text: tr('setupTitle') }), el('p', { class: 'muted', text: tr('setupHint') })]),
+      btn(tr('done'), function () { finishSetup(); save(); render(); }, 'outline')
+    ]));
+    pickerFields(true).forEach(function (n) { panel.appendChild(n); });
+    return panel;
   }
 
   /* ---------- courses ---------- */
@@ -410,7 +456,9 @@
     if (c.nonCredit) return row;
     row.appendChild(gradeSelect(st.g[c.code] || '', function (l) {
       if (l) st.g[c.code] = l; else delete st.g[c.code];
-      delete st.m[c.code]; save(); renderScore();
+      delete st.m[c.code];
+      if (setupOpen) { finishSetup(); save(); render(); return; }
+      save(); renderScore();
     }, c.name));
     return row;
   }
@@ -444,7 +492,7 @@
 
   function viewCourses(root) {
     var pl = plan(), t = activeTerm(pl), st = store(pl, t), o = overall(pl);
-    root.appendChild(pickerBar(pl));
+    root.appendChild(setupOpen ? setupPanel() : pickerBar(pl));
     if (pl.terms.length > 1) {
       var strip = el('div', { class: 'terms' + (pl.terms.length <= 4 ? ' fit' : ''), role: 'group', 'aria-label': tr('term') });
       pl.terms.forEach(function (x, i) {
@@ -456,7 +504,10 @@
     var idx = pl.terms.indexOf(t), res = o.terms[idx];
     root.appendChild(el('div', { class: 'view-head course-bar' }, [
       el('div', null, [el('h1', { text: termLabel(t) }), el('p', { class: 'muted' }, [tr('cr', { n: num(res.total) }) + ' · ', el('span', { id: 'graded-count', text: tr('gradedOf', { a: res.graded, b: res.count }) })])]),
-      btn(tr('resetShort'), openReset, 'quiet subtle', 'reset')
+      el('div', { class: 'course-actions' }, [
+        btn(tr('pasteShort'), openPaste, 'quiet paste-btn', 'paste'),
+        btn(tr('resetShort'), openReset, 'quiet subtle', 'reset')
+      ])
     ]));
 
     if (t.official && t.official.note) root.appendChild(el('p', { class: 'notice', text: t.official.note }));
@@ -518,6 +569,7 @@
         st.custom = P.fillTemplate(st.custom, parsed.entries);
         done = tr('pasteFilled', { n: st.custom.length, term: termLabel(t) });
       } else { msg.textContent = tr('pasteMiss', { n: parsed.matched }); return; }
+      if (setupOpen) finishSetup();
       retakes = {}; save(); closeSheet(); render(); window.scrollTo(0, 0); toast(done);
     }, 'primary')]);
     ta.focus();
@@ -836,7 +888,7 @@
   }
 
   function exportJson() {
-    var blob = new Blob([JSON.stringify({ app: 'nu-cgpa-calculator', version: '4.3.0', exportedAt: new Date().toISOString(), state: state }, null, 2)], { type: 'application/json' });
+    var blob = new Blob([JSON.stringify({ app: 'nu-cgpa-calculator', version: '4.3.1', exportedAt: new Date().toISOString(), state: state }, null, 2)], { type: 'application/json' });
     var url = URL.createObjectURL(blob), a = el('a', { href: url, download: 'nu-cgpa-backup.json' });
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
@@ -876,6 +928,7 @@
   }
 
   $('menu-btn').addEventListener('click', openMenu);
+  $('lang-btn').addEventListener('click', function () { state.lang = state.lang === 'bn' ? 'en' : 'bn'; save(); render(); });
   $('sheet').addEventListener('click', function (e) { if (e.target === $('sheet')) closeSheet(); });
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferredPrompt = e; });
   if ('serviceWorker' in navigator && location.protocol !== 'file:') window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js').catch(function () {}); });

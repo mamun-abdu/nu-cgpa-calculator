@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.3.1
+
+- First visit: the programme, department and syllabus picker opens inline with a short hint, then stays collapsed after Done, a department choice, or the first grade.
+- Added a Paste Result button (পেস্ট করুন) beside Reset above the course list. It opens the existing full-page paste sheet.
+- Added a one-tap বাংলা / EN button beside Menu, kept in sync with the language choice in the menu.
+- Bumped offline service worker cache to nu-cgpa-v4.3.1.
+
 ## 4.3.0
 
 - Single-term accuracy: when only one year or semester has grades, the app shows only that term's GPA and hides Cumulative CGPA until two or more terms are graded.
