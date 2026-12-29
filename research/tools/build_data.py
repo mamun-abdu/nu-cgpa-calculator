@@ -714,6 +714,9 @@ def fixnames(items):
 for lv in out.values():
     for d in lv.values():
         for y in d.values(): fixnames(y["items"])
+from updates_2026 import apply as apply_updates
+apply_updates(ROOT, out, walk_min, errors)
+
 meta = [{"id": d, "name": n, "faculty": f} for d, n, f, _ in DEPTS] + [{"id": "pali", "name": "Pali", "faculty": "BA"}]
 if errors:
     print("ERRORS:"); print("\n".join(errors))

@@ -59,7 +59,7 @@
     var W = 1080;
     var headerH = d.cumulative ? 426 : 400;
     var theadH = 52;
-    var footH = 118;
+    var footH = d.student ? 160 : 118;
     var rowLayouts = rows.map(function (r) {
       if (!isTerm) return { r: r, lines: [String(r.label || '')], h: 64 };
       var lines = measureFn ? measureFn(String(r.name || ''), 488) : [String(r.name || '')];
@@ -95,34 +95,23 @@
     c.fillStyle = '#0F2544';
     c.fillRect(0, 0, W, L.headerH);
 
-    // Custom minimalist NU CGPA badge (matching icon.svg, not the official university seal)
-    roundRect(c, 64, 50, 78, 78, 18);
-    c.fillStyle = '#14325C';
-    c.fill();
-    c.strokeStyle = 'rgba(96, 165, 250, 0.55)';
-    c.lineWidth = 2;
-    c.stroke();
-    // Gold academic chevron
-    c.fillStyle = '#F59E0B';
-    c.beginPath();
-    c.moveTo(86, 74);
-    c.lineTo(103, 66);
-    c.lineTo(120, 74);
-    c.lineTo(103, 80);
-    c.closePath();
-    c.fill();
-    // Crisp NU letters
-    c.fillStyle = '#FFFFFF';
-    c.font = '700 26px ' + LATIN;
-    c.textAlign = 'center';
-    c.fillText('NU', 103, 107);
-    // Gold + cobalt accent bar
-    roundRect(c, 84, 114, 38, 3.5, 1.75);
+    // App mark, same geometry as icon.svg.
+    c.save();
+    c.translate(64, 50);
+    c.scale(78 / 64, 78 / 64);
+    roundRect(c, 0, 0, 64, 64, 18);
     c.fillStyle = '#1D4ED8';
     c.fill();
-    roundRect(c, 84, 114, 16, 3.5, 1.75);
-    c.fillStyle = '#F59E0B';
-    c.fill();
+    c.lineCap = 'round'; c.lineJoin = 'round';
+    c.strokeStyle = '#FFFFFF'; c.lineWidth = 6.5;
+    c.stroke(new Path2D('M22.5 35V41.5c0 5.6 4.2 9.5 9.5 9.5s9.5-3.9 9.5-9.5V35'));
+    c.translate(32, 20); c.rotate(-7 * Math.PI / 180); c.translate(-32, -20);
+    var cap = new Path2D('M15 20.5 32 13.5l17 7-17 7z');
+    c.fillStyle = '#FBBF24'; c.fill(cap);
+    c.strokeStyle = '#F59E0B'; c.lineWidth = 3; c.stroke(cap);
+    c.lineWidth = 2.4; c.stroke(new Path2D('M49 21v8'));
+    c.fillStyle = '#F59E0B'; c.beginPath(); c.arc(49, 30, 2.3, 0, Math.PI * 2); c.fill();
+    c.restore();
     c.textAlign = 'left';
 
     // Title & subtitle
@@ -230,7 +219,11 @@
         // Code
         c.fillStyle = '#5B6779';
         c.font = '600 19px ' + LATIN;
-        c.fillText(r.code || '—', 64, midY);
+        var codes = String(r.code || '—').split(', ');
+        if (codes.length > 1) {
+          c.font = '600 15px ' + LATIN;
+          codes.forEach(function (k, n) { c.fillText(k, 64, midY - 3 + (n - (codes.length - 1) / 2) * 17); });
+        } else c.fillText(codes[0], 64, midY);
 
         // Course Name (1 or 2 lines)
         c.fillStyle = '#0F172A';
@@ -309,6 +302,14 @@
 
     c.fillStyle = '#0F2544';
     c.font = '700 22px ' + LATIN;
+    if (d.student) {
+      c.fillStyle = '#0F172A';
+      c.font = '600 22px ' + SANS;
+      c.fillText(fit(c, d.student, W - 128), 64, fY + 44);
+      fY += 42;
+      c.fillStyle = '#0F2544';
+      c.font = '700 22px ' + LATIN;
+    }
     c.fillText(d.site || 'nucgpa.pages.dev', 64, fY + 48);
 
     c.fillStyle = '#5B6779';

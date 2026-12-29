@@ -1,5 +1,18 @@
 # Changelog
 
+## 4.5.0
+
+- Updated 1st-year course codes in the 2024–25 Honours syllabus to NU's 7-digit list of 30 November 2026 (30 departments). Grades already saved move to the new codes.
+- Added nine 2024–25 course lists: 1st year Bangla, Islamic History and Culture, Islamic Studies; 2nd year Anthropology, Arabic, Library and Information Science, Sanskrit, Botany, Home Economics.
+- Preliminary to Masters now follows the revised syllabus NU published in March 2021. Business subjects total 36 credits.
+- Each year links to its official syllabus, and About lists every source.
+- Added an Open official result button with a hint on copying the page into Paste Result.
+- On phones, grades are picked from a bottom sheet that advances to the next course. Sheets can be dragged closed, the header shrinks on scroll, and tabs slide in.
+- Added an install prompt (with steps for iPhone and iPad), a short three-step guide for first visits, clearer empty states and a new logo.
+- Results show the working behind the GPA and the credits earned. Exports accept optional student details and support sharing where the browser allows it.
+- Fixed manual-entry years starting with too few rows.
+- Bumped offline service worker cache to nu-cgpa-v4.5.0.
+
 ## 4.3.1
 
 - First visit: the programme, department and syllabus picker opens inline with a short hint, then stays collapsed after Done, a department choice, or the first grade.

@@ -61,7 +61,7 @@ test('Masters Botany stays manual entry (practical, thesis and viva add to 42, n
 
 test('2024-25 Chemistry 1st year matches the official table (900 marks, 36 credits)', () => {
   const y = S.honours2024.chemistry.y1;
-  assert.deepEqual(codes(y.items), ['212801', '212803', '212805', '212806', '213709', '213711', '212707', '212709', '219901', '219903', '219904']);
+  assert.deepEqual(codes(y.items), ['8212851', '8212853', '8212855', '8212856', '8212860', '8213759', '8213761', '8212757', '8212759', '8211571', '8216651', '8216652']);
   assert.equal(y.totalCredits, 36); assert.equal(marks(y.items), 900);
 });
 
@@ -80,14 +80,14 @@ test('2024-25 Mathematics: any two allied sets of theory + lab', () => {
       assert.equal(credits(y.items, { g0: pick }), tot); assert.equal(marks(y.items, { g0: pick }), mk);
     }
   }
-  assert.ok(codes(S.honours2024.mathematics.y1.items, { g0: [2, 3] }).includes('212211')); // Bangladesh Agricultural Economics
+  assert.ok(codes(S.honours2024.mathematics.y1.items, { g0: [2, 3] }).includes('8212261')); // Bangladesh Agricultural Economics
 });
 
 test('2024-25 Psychology: any three allied subjects, Sociology "or" Social Work inside', () => {
   const y1 = S.honours2024.psychology.y1, g = y1.items.find(i => i.group);
   assert.equal(g.pick, 3); assert.equal(g.options.length, 5);
   assert.equal(credits(y1.items, { g0: [2, 3, 4] }), 36);
-  assert.ok(codes(y1.items, { g0: [0, 1, 2], 'g0.0.g0': [1] }).includes('212109'));
+  assert.ok(codes(y1.items, { g0: [0, 1, 2], 'g0.0.g0': [1] }).includes('8212159'));
   const y2 = S.honours2024.psychology.y2;
   assert.equal(y2.totalCredits, 38); assert.equal(marks(y2.items, { g0: [1, 3, 4] }), 950);
 });
@@ -96,7 +96,7 @@ test('2024-25 Geography: Group A (any two science sets) or Group B (social-scien
   const y1 = S.honours2024.geography.y1;
   assert.equal(credits(y1.items, { g0: [0], 'g0.0.g0': [3, 4] }), 36);
   assert.equal(credits(y1.items, { g0: [1], 'g0.1.g0': [0, 3, 4] }), 36);
-  assert.ok(codes(y1.items, { g0: [1], 'g0.1.g0': [0, 3, 4] }).includes('213407'));
+  assert.ok(codes(y1.items, { g0: [1], 'g0.1.g0': [0, 3, 4] }).includes('8213457'));
   const y2 = S.honours2024.geography.y2;
   for (const sel of [{ g0: [0] }, { g0: [1] }, { g0: [1], 'g0.1.g0': [1] }]) {
     assert.equal(credits(y2.items, sel), 38); assert.equal(marks(y2.items, sel), 950);
@@ -106,7 +106,7 @@ test('2024-25 Geography: Group A (any two science sets) or Group B (social-scien
 test('2024-25 Social Work: 1st year (700/28) and 2nd year (850/34), Bangla allied title decoded', () => {
   const y1 = S.honours2024['social-work'].y1, y2 = S.honours2024['social-work'].y2;
   assert.equal(y1.totalCredits, 28); assert.equal(marks(y1.items), 700);
-  assert.ok(codes(y1.items, { g0: [1] }).includes('212009'));
+  assert.ok(codes(y1.items, { g0: [1] }).includes('8212059'));
   assert.equal(y2.totalCredits, 34); assert.equal(marks(y2.items), 850);
   const bn = C.resolveCourses(y2.items, {}).find(c => c.code === '8221061');
   assert.match(bn.name, /History of Bangla Language and Functional Bangla/);
@@ -119,7 +119,7 @@ test('no 2024-25 data for CSE (NU has not published one)', () => {
 /* ---------- Preliminary to Masters (2016-17 syllabus) ---------- */
 
 test('Preliminary: 30 departments, each matching its file\'s Total row', () => {
-  const P = S.prelim, want = { BA: 36, BSS: 36, BBA: 40, BSc: 32 };
+  const P = S.prelim, want = { BA: 36, BSS: 36, BBA: 36, BSc: 32 };
   assert.equal(Object.keys(P).length, 30);
   for (const d of S.departments) {
     if (!P[d.id]) continue;
@@ -134,9 +134,9 @@ test('Preliminary choices: Philosophy one-of-two, Mathematics any two optional, 
   const ph = S.prelim.philosophy.prelim.items;
   assert.ok(codes(ph, { g0: [1] }).includes('411709') && !codes(ph, { g0: [1] }).includes('411707'));
   const m = S.prelim.mathematics.prelim.items;
-  assert.deepEqual(codes(m, { g0: [1, 3] }), ['413701', '413703', '413705', '413707', '413709', '413710', '413713', '413717']);
+  assert.deepEqual(codes(m, { g0: [1, 3] }), ['413701', '413703', '413705', '413707', '413709', '413720', '413713', '413717']);
   assert.equal(credits(S.prelim.statistics.prelim.items, { g0: [1] }), 32);
-  assert.ok(codes(S.prelim.accounting.prelim.items, { g0: [1] }).includes('412217'));
+  assert.ok(codes(S.prelim.accounting.prelim.items, { g0: [1] }).includes('412219'));
   const lis = C.resolveCourses(S.prelim.lis.prelim.items, {});
   assert.deepEqual(lis.filter(c => c.credits === 2).map(c => c.code), ['413814', '413816']);
   assert.equal(C.resolveCourses(S.prelim.cse.prelim.items, {}).find(c => c.code === '410216').credits, 7);

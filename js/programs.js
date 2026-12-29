@@ -9,8 +9,65 @@
     ece: 'https://www.nu.ac.bd/uploads/2018/syllabus_2019/BSc%20(Honours)%20in%20Electronics%20and%20Communication%20Engineering%20(ECE)_pub_date_03072019.pdf',
     bed: 'https://www.nu.ac.bd/uploads/notices/Bachelor_of_Education_Regulation-10_July_2024.pdf',
     mba: 'https://www.nu.ac.bd/uploads/2018/syllabus_2019/MBA%20Regulations%20%26%20Syllabus%20(Final)_pub_date_03072019.pdf',
-    llb: 'https://www.nlcdhaka.com/academic/pastquestions'
+    llb: 'https://www.nlcdhaka.com/academic/pastquestions',
+    honours: 'https://www.nu.ac.bd/syllabus-honours.php',
+    masters: 'https://www.nu.ac.bd/syllabus-masters.php',
+    prelim: 'https://www.nu.ac.bd/preliminary-to-masters.php',
+    professional: 'https://www.nu.ac.bd/syllabus-professionals.php',
+    codes2026: 'https://www.nu.ac.bd/uploads/notices/notice_6229_pub_date_30112026.pdf'
   };
+
+  // Full list shown under About. [i18n key, [[label, url], ...]]
+  var SOURCES = [
+    ['srcRules', [
+      ['Honours consolidated result rule', 'https://results.nu.ac.bd/Hon_consolidated_result_rule.pdf'],
+      ['Honours Degree (Revised) Regulation', 'https://www.nu.ac.bd/uploads/2017/09/Bachelor-of-Honours-DegreeRevised-Regulation-2009-10.pdf'],
+      ['Masters Programme Regulation', 'https://www.nu.ac.bd/uploads/2018/01/1The-Masters-Program-Regulation_pub_date_05042016.pdf'],
+      ['Preliminary to Masters Regulation', 'https://www.nu.ac.bd/uploads/2018/01/1-Preliminary-to-Masters-Program-Regulation.pdf']
+    ]],
+    ['progHonours', [
+      ['NU Honours syllabus index (2024–25 onward)', SRC.honours],
+      ['Revised 7-digit course codes, 1st Year (30 Nov 2026)', SRC.codes2026],
+      ['Revised compulsory course codes (25 Feb 2026)', 'https://www.nu.ac.bd/uploads/notices/notice_1858_pub_date_25022026.pdf'],
+      ['2013–14 syllabus, 1st Year (ZIP)', 'https://www.nu.ac.bd/uploads/Honours%20Syllabus%202013-2014/1st%20Year%20Honours%20Syllabus%202013-2014.zip'],
+      ['2013–14 syllabus, 2nd Year (ZIP)', 'https://www.nu.ac.bd/uploads/Honours%20Syllabus%202013-2014/2nd%20Year%20Honours%20Syllabus%202013-2014.zip'],
+      ['2013–14 syllabus, 3rd Year (ZIP)', 'https://www.nu.ac.bd/uploads/Honours%20Syllabus%202013-2014/3rd%20Year%20Honours%20Syllabus%202013-2014.zip'],
+      ['2013–14 syllabus, 4th Year (ZIP)', 'https://www.nu.ac.bd/uploads/Honours%20Syllabus%202013-2014/4th%20Year%20Honours%20Syllabus%202013-2014.zip']
+    ]],
+    ['srcMasters', [
+      ['Masters Final syllabus 2013–14 (ZIP)', 'https://www.nu.ac.bd/uploads/2018/01/2-Masters-Final-2013-14pub_date_14122015.zip'],
+      ['Preliminary to Masters revised syllabus, 2021 (RAR)', 'https://www.nu.ac.bd/uploads/2018/Masters%20Syllabus%20%28Preliminary%29%202016-17%2023.032021.rar'],
+      ['Revised Islamic History and Culture codes, 2019', 'https://www.nu.ac.bd/uploads/2018/syllabus_pub_date_29102019.pdf']
+    ]],
+    ['progDegree', [
+      ['Bachelor (Pass) Regulation 2013–14', SRC.degree],
+      ['Degree (Pass) syllabus index', 'https://www.nu.ac.bd/syllabus-degree-pass.php']
+    ]],
+    ['progProfessional', [
+      ['CSE syllabus 2017–18 (ZIP)', 'https://www.nu.ac.bd/uploads/2018/Computer%20Science%20and%20Engineering,%20CSE%20%28Hon%27s%29%20Syllabus%202017-2018.zip'],
+      ['ECE syllabus 2019–20', SRC.ece],
+      ['BBA regulation 2017–18 (college copy)', SRC.bba],
+      ['B.Ed regulation 2024', SRC.bed],
+      ['MBA (Professional) 2017–18', SRC.mba],
+      ['LL.B subject list (National Law College)', SRC.llb],
+      ['NU professional syllabus index', SRC.professional]
+    ]]
+  ];
+
+  var RESULT_PAGES = { honours: 'honours', masters: 'masters', prelim: 'masters', degree: 'degree', professional: 'professional' };
+  function resultUrl(programme) { return 'https://results.nu.ac.bd/' + (RESULT_PAGES[programme] || ''); }
+
+  // Source link for one term: the official file, a department fallback, or the NU index.
+  function termSource(plan, term, programme) {
+    if (term.official && term.official.source) {
+      var ext = (String(term.official.source).match(/\.(pdf|zip|rar|docx?)$/i) || [])[1];
+      var kind = /nu\.ac\.bd/.test(term.official.source) ? (ext && ext.toLowerCase() === 'pdf' ? 'pdf' : 'file') : 'ref';
+      return { url: term.official.source, kind: kind };
+    }
+    if (plan.src) return { url: plan.src, kind: /nu\.ac\.bd/.test(plan.src) ? 'pdf' : 'ref' };
+    var page = SRC[programme];
+    return page ? { url: page, kind: 'index' } : null;
+  }
 
   function rows(spec) {
     var out = [];
@@ -161,7 +218,8 @@
   }
 
   function templateRows(term) {
-    return term.template ? rows(term.template) : rows([{ name: 'Course', cr: 4, n: 4 }]);
+    // Manual terms start with enough 4-credit rows to cover the expected credits.
+    return term.template ? rows(term.template) : rows([{ name: 'Course', cr: 4, n: Math.max(4, Math.round((term.credits || 16) / 4)) }]);
   }
 
   // One term's result from stored state { g, sel, custom }.
@@ -216,13 +274,59 @@
     return plan.terms[0].id;
   }
 
-  function allCodes(items, out) {
+  // True for a term whose course list became official after the student typed their own rows.
+  function hasLegacyRows(term, st) {
+    return !!(term.official && st && !st.v4 && Array.isArray(st.custom) && st.custom.some(function (r) { return r && r.letter; })
+      && !Object.keys(st.g || {}).length);
+  }
+
+  function flatCourses(items, out) {
     out = out || [];
     (items || []).forEach(function (it) {
-      if (it && it.group) it.options.forEach(function (o) { allCodes(o.items, out); });
-      else if (it && it.code) out.push(String(it.code));
+      if (it && it.group) it.options.forEach(function (o) { flatCourses(o.items, out); });
+      else if (it && it.code) out.push(it);
     });
     return out;
+  }
+  function courseCodes(c) { return [String(c.code)].concat(c.also || []); }
+  function allCodes(items) {
+    var out = [];
+    flatCourses(items).forEach(function (c) { out.push.apply(out, courseCodes(c)); });
+    return out;
+  }
+  function codeLabel(c) { return courseCodes(c).join(', '); }
+  // Courses that share one credit cell can carry several codes; the first graded one counts.
+  function pastedGrade(c, grades) {
+    var hit = courseCodes(c).filter(function (k) { return grades[k]; })[0];
+    return hit ? grades[hit] : '';
+  }
+  // Move grades saved under a superseded course code to its replacement.
+  function migrateCodes(items, st) {
+    if (!st || !st.g) return 0;
+    var moved = 0;
+    flatCourses(items).forEach(function (c) {
+      (c.prev || []).forEach(function (old) {
+        if (!st.g[old]) return;
+        if (!st.g[c.code]) st.g[c.code] = st.g[old];
+        delete st.g[old];
+        if (st.m) delete st.m[old];
+        moved++;
+      });
+    });
+    return moved;
+  }
+  function migrateStore(S, plans) {
+    Object.keys(plans || {}).forEach(function (key) {
+      var m = key.match(/^([^|]+)\|(honours|prelim):(.+)$/), st = plans[key];
+      if (!m || !st || typeof st !== 'object') return;
+      var tbl = m[2] === 'prelim' ? S.prelim[m[1]] : m[3] === '2024' ? S.honours2024[m[1]] : null;
+      if (!tbl) return;
+      Object.keys(st).forEach(function (id) {
+        var off = m[2] === 'prelim' ? tbl.prelim : tbl[id];
+        if (off && st[id]) migrateCodes(off.items, st[id]);
+      });
+    });
+    return plans;
   }
 
   // Pick the elective options that contain pasted course codes.
@@ -260,7 +364,7 @@
     pickElectives(term.official.items, st.sel, grades, 'g');
     var courses = C.resolveCourses(term.official.items, st.sel).filter(function (c) { return !c.nonCredit; });
     var n = 0;
-    courses.forEach(function (c) { if (grades[c.code]) { st.g[c.code] = grades[c.code]; delete st.m[c.code]; n++; } });
+    courses.forEach(function (c) { var g = pastedGrade(c, grades); if (g) { st.g[c.code] = g; delete st.m[c.code]; n++; } });
     return { matched: n, total: courses.length };
   }
 
@@ -286,6 +390,7 @@
 
   var api = { PROGRAMMES: PROGRAMMES, DEGREE: DEGREE, PRO: PRO, tracksFor: tracksFor, buildPlan: buildPlan,
     templateRows: templateRows, termResult: termResult, planResult: planResult, SRC: SRC,
-    matchPasted: matchPasted, applyPasted: applyPasted, fillTemplate: fillTemplate, isEditable: isEditable, scopedResult: scopedResult, defaultResultScope: defaultResultScope };
+    matchPasted: matchPasted, applyPasted: applyPasted, fillTemplate: fillTemplate, isEditable: isEditable, scopedResult: scopedResult, defaultResultScope: defaultResultScope,
+    SOURCES: SOURCES, resultUrl: resultUrl, termSource: termSource, codeLabel: codeLabel, migrateStore: migrateStore, hasLegacyRows: hasLegacyRows };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.NUPrograms = api;
 })(this);

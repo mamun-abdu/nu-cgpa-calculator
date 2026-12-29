@@ -43,7 +43,7 @@ test('Masters and Preliminary load their official course lists', () => {
   assert.equal(m.terms[0].credits, 36);
   const p = P.buildPlan(S, { programme: 'prelim', dept: 'accounting' });
   assert.ok(p.terms[0].official, 'prelim courses are found under the prelim key');
-  assert.equal(p.terms[0].credits, 40);
+  assert.equal(p.terms[0].credits, 36);
   assert.equal(P.planResult(p, gradeAll(p, 'A-')).cgpa, 3.5);
 });
 

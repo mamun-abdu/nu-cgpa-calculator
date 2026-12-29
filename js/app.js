@@ -1,4 +1,4 @@
-/* NU CGPA Calculator v4.4.0 */
+/* NU CGPA Calculator v4.5.0 */
 (function () {
   'use strict';
 
@@ -29,7 +29,12 @@
     reset: 'M4 12a8 8 0 1 0 2.4-5.7L4 8.5M4 4v4.5h4.5',
     paste: 'M9 4h6v3H9zM9 5H6v16h12V5h-3M9 12h6M9 16h4',
     next: 'm9 6 6 6-6 6',
-    back: 'm15 6-6 6 6 6'
+    back: 'm15 6-6 6 6 6',
+    check: 'm5 12.5 4.5 4.5L19 7.5',
+    external: 'M14 4h6v6M20 4l-9 9M18 14v5H5V6h5',
+    info: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8h.01',
+    share: 'M12 15V3m-4 4 4-4 4 4M6 11H5v10h14V11h-1',
+    phone: 'M7 3h10v18H7zM11 18h2'
   };
 
   var storedAtLoad = readStored();
@@ -40,7 +45,15 @@
   var lastTab = null;
   var planMode = 'target';
   var scope = null;
+  var GUIDE_KEY = 'nu-cgpa-guide', INSTALL_KEY = 'nu-cgpa-install-off';
+  // Shown only on the first run; marked seen at once so it does not return.
+  var guideOn = setupOpen && !flag(GUIDE_KEY);
+  if (guideOn) setFlag(GUIDE_KEY);
+  var touchUI = !!(window.matchMedia && window.matchMedia('(pointer: coarse), (max-width: 767px)').matches);
+  var autoNext = true;
 
+  function flag(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function setFlag(k) { try { localStorage.setItem(k, '1'); } catch (e) {} }
   function readStored() { try { return C.safeJsonParse(localStorage.getItem(STORAGE_KEY)); } catch (e) { return null; } }
   function save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
   function tr(k, v) { return I18N.t(state.lang, k, v); }
@@ -48,7 +61,7 @@
 
   function loadState(p) {
     var s = { lang: 'en', programme: 'honours', dept: 'statistics', track: {}, session: '2023-24', tab: 'courses',
-      term: 'y1', plans: {}, quick: {}, planner: null };
+      term: 'y1', plans: {}, quick: {}, planner: null, student: {} };
     if (!p || typeof p !== 'object') return s;
     if (p.lang === 'bn') s.lang = 'bn';
     if (P.PROGRAMMES.indexOf(p.programme) >= 0) s.programme = p.programme;
@@ -59,7 +72,8 @@
     var tab = p.tab || OLD_NAV[p.nav];
     if (TABS.indexOf(tab) >= 0) s.tab = tab;
     if (typeof (p.term || p.activeYear) === 'string') s.term = p.term || p.activeYear;
-    if (p.plans && typeof p.plans === 'object' && !Array.isArray(p.plans)) s.plans = p.plans;
+    if (p.plans && typeof p.plans === 'object' && !Array.isArray(p.plans)) s.plans = P.migrateStore(S, p.plans);
+    if (p.student && typeof p.student === 'object') ['name', 'roll', 'college'].forEach(function (k) { if (typeof p.student[k] === 'string') s.student[k] = p.student[k].slice(0, 60); });
     if (p.quick && typeof p.quick === 'object' && !Array.isArray(p.quick)) s.quick = p.quick;
     if (p.planner && typeof p.planner === 'object') s.planner = p.planner;
     if (p.setupDone) s.setupDone = true;
@@ -134,7 +148,15 @@
     var id = state.track[state.programme];
     return t[id] ? id : Object.keys(t)[0];
   }
-  function plan() { return P.buildPlan(S, { programme: state.programme, dept: state.dept, track: trackId(), session: state.session }); }
+  function plan() {
+    var pl = P.buildPlan(S, { programme: state.programme, dept: state.dept, track: trackId(), session: state.session });
+    var saved = state.plans[pl.key] || {};
+    pl.terms = pl.terms.map(function (t) {
+      if (!P.hasLegacyRows(t, saved[t.id])) return t;
+      return Object.assign({}, t, { official: null, legacy: t.official });
+    });
+    return pl;
+  }
   function store(pl, term) {
     var all = state.plans[pl.key] || (state.plans[pl.key] = {});
     var st = all[term.id] || (all[term.id] = {});
@@ -173,7 +195,7 @@
       var base = { yearLabel: termLabel(t), group: t.group || t.id };
       if (t.official) C.resolveCourses(t.official.items, st.sel || {}).forEach(function (c) {
         var l = (st.g || {})[c.code];
-        if (!c.nonCredit && l) out.push(Object.assign({ id: t.id + ':' + c.code, code: c.code, name: c.name, credits: c.credits, letter: l }, base));
+        if (!c.nonCredit && l) out.push(Object.assign({ id: t.id + ':' + c.code, code: P.codeLabel(c), name: c.name, credits: c.credits, letter: l }, base));
       });
       (t.official ? [] : st.custom || []).forEach(function (r, i) {
         var cr = C.parseNum(r.credits);
@@ -207,6 +229,7 @@
   }
 
   function exportFromGrades() {
+    guideOn = false;
     var pl = plan(), o = overall(pl);
     var ti = pl.terms.map(function (x) { return x.id; }).indexOf(state.term);
     var activeHasGrades = ti >= 0 && o.terms[ti] && o.terms[ti].gpa != null;
@@ -267,12 +290,16 @@
         onclick: function () { go(t); } }, [icon(t), el('span', { text: tr('tab' + t.charAt(0).toUpperCase() + t.slice(1)) })]));
     });
   }
-  function go(t) { state.tab = t; save(); render(); window.scrollTo(0, 0); }
+  function go(t) { if (t === 'result') guideOn = false; state.tab = t; save(); render(); window.scrollTo(0, 0); }
 
+  var lastFill = '0%', lastScore, scoreTab;
   function ruler(score) {
     var r = el('div', { class: 'ruler', 'aria-hidden': 'true' });
     var fill = el('div', { class: 'ruler-fill' });
-    fill.style.width = (score == null ? 0 : score / 4 * 100) + '%';
+    var w = (score == null ? 0 : score / 4 * 100) + '%';
+    fill.style.width = lastFill;
+    requestAnimationFrame(function () { requestAnimationFrame(function () { fill.style.width = w; }); });
+    lastFill = w;
     r.appendChild(fill);
     [2, 2.25, 3, 3.75].forEach(function (v) { var tick = el('i'); tick.style.left = (v / 4 * 100) + '%'; r.appendChild(tick); });
     return r;
@@ -293,6 +320,7 @@
     var meta = num(sm.credits) + ' / ' + tr('cr', { n: num(sm.total) });
     var canExport = state.tab === 'courses' && (sm.cgpa != null || (sm.o && sm.o.cgpa != null));
     box.classList.toggle('split', !!term);
+    box.classList.toggle('blank', sm.cgpa == null);
     if (term) {
       box.appendChild(el('div', { class: 'metrics' }, [
         el('div', { class: 'metric metric-term' }, [el('span', { class: 'score-label', text: tr('termGpa', { term: term.label }) }), el('strong', { text: fmt(term.gpa) }),
@@ -325,6 +353,9 @@
     sm.rows.forEach(function (r) {
       list.appendChild(el('li', { class: r.id && r.id === state.term && state.tab === 'courses' ? 'on' : '' }, [el('span', { text: r.label }), el('span', { class: 'dim', text: tr('cr', { n: num(r.total || r.credits) }) }), el('b', { text: fmt(r.gpa) })]));
     });
+    var big = box.querySelector('.score-num strong');
+    if (big && lastScore !== undefined && lastScore !== sm.cgpa && scoreTab === state.tab) big.classList.add('tick');
+    lastScore = sm.cgpa; scoreTab = state.tab;
     box.appendChild(list);
     box.appendChild(el('div', { class: 'score-actions' }, [
       btn(tr('saveCard'), saveCard, 'light', 'download'),
@@ -356,13 +387,42 @@
     var d = clear($('sheet'));
     d.className = 'sheet' + (kind ? ' ' + kind : '');
     d.setAttribute('aria-label', title);
-    d.appendChild(el('div', { class: 'sheet-head' }, [back ? el('button', { type: 'button', class: 'icon-btn', 'aria-label': tr('back'), onclick: back }, icon('back')) : null, el('h2', { text: title }), el('button', { type: 'button', class: 'icon-btn', 'aria-label': tr('close'), onclick: closeSheet }, icon('x'))]));
+    d.style.transform = '';
+    var head = el('div', { class: 'sheet-head' }, [back ? el('button', { type: 'button', class: 'icon-btn', 'aria-label': tr('back'), onclick: back }, icon('back')) : null, el('h2', { text: title }), el('button', { type: 'button', class: 'icon-btn', 'aria-label': tr('close'), onclick: closeSheet }, icon('x'))]);
+    if (kind !== 'drawer') dragToClose(d, head);
+    d.appendChild(head);
     d.appendChild(el('div', { class: 'sheet-body' }, body));
     if (foot) d.appendChild(el('div', { class: 'sheet-foot' }, foot));
     if (!d.open) d.showModal();
     return d;
   }
   function closeSheet() { $('sheet').close(); }
+  function dragToClose(d, head) {
+    var y0 = null, dy = 0;
+    head.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' || e.target.closest('button')) return;
+      y0 = e.clientY; dy = 0; head.setPointerCapture(e.pointerId);
+    });
+    head.addEventListener('pointermove', function (e) {
+      if (y0 == null) return;
+      dy = Math.max(0, e.clientY - y0); d.style.transform = 'translateY(' + dy + 'px)';
+    });
+    var end = function () { if (y0 == null) return; y0 = null; d.style.transform = ''; if (dy > 80) closeSheet(); };
+    head.addEventListener('pointerup', end); head.addEventListener('pointercancel', end);
+  }
+
+  /* ---------- first-run guide ---------- */
+  function guide(pl) {
+    var graded = overall(pl).gradedTermCount > 0;
+    var step = setupOpen ? 0 : graded ? 2 : 1;
+    return el('section', { class: 'guide', 'aria-label': tr('guideTitle') }, [
+      el('ol', null, ['guide1', 'guide2', 'guide3'].map(function (k, i) {
+        return el('li', { class: i < step ? 'ok' : i === step ? 'now' : '', 'aria-current': i === step ? 'step' : null }, [
+          el('span', { class: 'guide-n' }, i < step ? icon('check') : String(i + 1)), el('span', { text: tr(k) })]);
+      })),
+      el('button', { type: 'button', class: 'icon-btn', 'aria-label': tr('dismiss'), onclick: function () { guideOn = false; render(); } }, icon('x'))
+    ]);
+  }
 
   function setProgramme(p, inline) {
     state.programme = p; scope = null;
@@ -426,7 +486,7 @@
   function setupPanel() {
     var panel = el('section', { class: 'setup', 'aria-labelledby': 'setup-title' });
     panel.appendChild(el('div', { class: 'setup-head' }, [
-      el('div', null, [el('h1', { id: 'setup-title', text: tr('setupTitle') }), el('p', { class: 'muted', text: tr('setupHint') })]),
+      el('div', null, [el('h1', { id: 'setup-title', text: tr('setupTitle') }), guideOn ? null : el('p', { class: 'muted', text: tr('setupHint') })]),
       btn(tr('done'), function () { finishSetup(); save(); render(); }, 'outline')
     ]));
     pickerFields(true).forEach(function (n) { panel.appendChild(n); });
@@ -437,6 +497,14 @@
   function tier(l) { return !l ? 'none' : l.charAt(0) === 'A' ? 'a' : l.charAt(0) === 'B' ? 'b' : l.charAt(0) === 'C' ? 'c' : 'd'; }
   function gradeSelect(current, onpick, label, letters) {
     var wrap = el('span', { class: 'grade t-' + tier(current) });
+    if (touchUI) {
+      var cur = current || '', txt = el('span');
+      var paint = function () { wrap.className = 'grade t-' + tier(cur); txt.textContent = cur ? cur + ' · ' + C.gradeByLetter(cur).point.toFixed(2) : tr(letters ? 'keepGrade' : 'selectGrade'); };
+      var b = el('button', { type: 'button', class: 'grade-btn', 'aria-haspopup': 'dialog', 'aria-label': tr('gradeMode') + ': ' + label, onclick: function () { openGrades(b._g); } }, txt);
+      b._g = { label: label, letters: letters, get: function () { return cur; }, node: b, set: function (l) { cur = l; paint(); onpick(l); } };
+      paint(); wrap.appendChild(b); wrap.appendChild(icon('chevron'));
+      return wrap;
+    }
     var opts = [el('option', { value: '', text: tr(letters ? 'keepGrade' : 'selectGrade') })];
     (letters || C.GRADES.map(function (g) { return g.letter; })).forEach(function (l) {
       opts.push(el('option', { value: l, text: l + ' · ' + C.gradeByLetter(l).point.toFixed(2) }));
@@ -449,8 +517,36 @@
     return wrap;
   }
 
+  function openGrades(g) {
+    var all = Array.prototype.map.call(document.querySelectorAll('#view .grade-btn'), function (n) { return n._g; });
+    var i = all.indexOf(g), wasEmpty = !g.get();
+    var nextOpen = function () {
+      for (var k = i + 1; k < all.length; k++) if (!all[k].get()) return all[k];
+      return null;
+    };
+    var pick = function (l) {
+      var nx = !g.letters && autoNext && wasEmpty && l ? nextOpen() : null;
+      var inSetup = setupOpen;
+      g.set(l);
+      if (nx && !inSetup) { openGrades(nx); return; }
+      closeSheet();
+      if (nx) { var again = document.querySelectorAll('#view .grade-btn')[all.indexOf(nx)]; if (again) { openGrades(again._g); return; } }
+      if (!inSetup && g.node.isConnected) g.node.focus({ preventScroll: true });
+    };
+    var list = g.letters || C.GRADES.map(function (x) { return x.letter; });
+    var grid = el('div', { class: 'grade-grid' }, list.map(function (l) {
+      return el('button', { type: 'button', class: 'grade-opt t-' + tier(l), 'aria-pressed': String(g.get() === l), onclick: function () { pick(l); } },
+        [el('b', { text: l }), el('small', { text: C.gradeByLetter(l).point.toFixed(2) })]);
+    }));
+    var foot = [
+      g.letters ? el('span') : el('label', { class: 'switch' }, [el('input', { type: 'checkbox', checked: autoNext, onchange: function (e) { autoNext = e.target.checked; } }), el('span', { text: tr('autoNext') })]),
+      g.get() ? btn(tr(g.letters ? 'keepGrade' : 'clearGrade'), function () { pick(''); }, 'quiet subtle') : null
+    ];
+    openSheet(tr('selectGradeFor'), [el('div', { class: 'grade-for' }, [el('p', { text: g.label }), g.letters ? null : el('small', { text: tr('posOf', { a: i + 1, b: all.length }) })]), grid], foot, 'grades');
+  }
+
   function courseRow(c, st) {
-    var meta = [c.code, c.nonCredit ? tr('nonCredit') : tr('cr', { n: c.credits })].filter(Boolean).join(' · ');
+    var meta = [P.codeLabel(c), c.nonCredit ? tr('nonCredit') : tr('cr', { n: c.credits })].filter(Boolean).join(' · ');
     var row = el('li', { class: 'course' });
     row.appendChild(el('div', { class: 'course-head' }, [el('span', { class: 'course-name', text: c.name }), el('span', { class: 'course-meta', text: meta })]));
     if (c.nonCredit) return row;
@@ -459,6 +555,8 @@
       delete st.m[c.code];
       if (setupOpen) { finishSetup(); save(); render(); return; }
       save(); renderScore();
+      var gd = document.querySelector('.guide');
+      if (gd) gd.parentNode.replaceChild(guide(plan()), gd);
     }, c.name));
     return row;
   }
@@ -492,6 +590,7 @@
 
   function viewCourses(root) {
     var pl = plan(), t = activeTerm(pl), st = store(pl, t), o = overall(pl);
+    if (guideOn) root.appendChild(guide(pl));
     root.appendChild(setupOpen ? setupPanel() : pickerBar(pl));
     if (pl.terms.length > 1) {
       var strip = el('div', { class: 'terms' + (pl.terms.length <= 4 ? ' fit' : ''), role: 'group', 'aria-label': tr('term') });
@@ -511,24 +610,31 @@
     ]));
 
     if (t.official && t.official.note) root.appendChild(el('p', { class: 'notice', text: t.official.note }));
-    if (!t.official) root.appendChild(el('p', { class: 'notice' }, [tr(pl.note || 'manualYear'), pl.src ? ' ' : '', pl.src ? link(pl.src, tr('source')) : null]));
+    if (t.official && t.official.noteKey) root.appendChild(el('p', { class: 'notice', text: tr(t.official.noteKey) }));
+    if (t.legacy) root.appendChild(el('div', { class: 'notice legacy' }, [el('span', { text: tr('legacyNote') }),
+      btn(tr('useOfficial'), function () { st.custom = []; st.v4 = 1; save(); render(); }, 'outline')]));
+    else if (!t.official) root.appendChild(el('p', { class: 'notice', text: tr(pl.note || 'manualYear') }));
 
     var sheet = el('div', { class: 'ledger' });
     if (t.official) officialItems(sheet, t.official.items, st, 'g');
     var editable = P.isEditable(t);
     if (editable && st.custom.length) sheet.appendChild(el('ul', { class: 'courses' }, st.custom.map(function (r, i) { return customRow(r, st, i); })));
+    if (editable && !st.custom.length) sheet.appendChild(el('p', { class: 'empty flat', text: tr('emptyCourses') }));
     sheet.appendChild(el('div', { class: 'ledger-foot' }, [
       editable ? btn(tr('addCourse'), function () {
         st.custom.push({ name: '', credits: t.kind === 'sem' ? '3' : '4', letter: '', marks: '' }); save(); render();
         var names = document.querySelectorAll('.custom .name'); if (names.length) names[names.length - 1].focus();
       }, 'quiet', 'plus') : null,
-      btn(tr('pasteResult'), openPaste, 'quiet', 'paste'),
       btn(tr('sample'), function () { sample(t, st); }, 'quiet subtle')
     ]));
     root.appendChild(sheet);
-    var next = pl.terms[idx + 1];
+    root.appendChild(el('aside', { class: 'import' }, [el('p', { text: tr('officialHint') }), officialLink('outline')]));
+    var promo = installPromo();
+    if (promo) root.appendChild(promo);
+    var next = pl.terms[idx + 1], srcT = t.legacy ? { official: t.legacy } : t, src = P.termSource(pl, srcT, state.programme);
+    var srcKey = { pdf: 'officialPdf', file: 'srcFile', ref: 'srcRef', index: 'srcIndex' };
     root.appendChild(el('div', { class: 'under' }, [
-      t.official && t.official.source ? link(t.official.source, tr('officialPdf')) : el('span'),
+      src ? el('span', { class: 'src-links' }, [link(src.url, tr(srcKey[src.kind])), srcT.official && srcT.official.codeSource ? link(srcT.official.codeSource, tr('srcCodes')) : null]) : el('span'),
       next ? btn(tr('next') + ': ' + termLabel(next), function () { state.term = next.id; save(); render(); window.scrollTo(0, 0); }, 'outline') : btn(tr('tabResult'), function () { go('result'); }, 'outline')
     ]));
   }
@@ -543,11 +649,15 @@
     save(); render();
   }
 
+  function officialLink(cls) {
+    return el('a', { class: 'btn ' + cls, href: P.resultUrl(state.programme), target: '_blank', rel: 'noopener noreferrer' }, [el('span', { text: tr('openOfficial') }), icon('external')]);
+  }
+
   function openPaste() {
     var pl = plan(), t = activeTerm(pl);
     var ta = el('textarea', { class: 'input', rows: 9, placeholder: '213601  Introductory Statistics  4  A+', 'aria-label': tr('pasteTitle') });
     var msg = el('p', { class: 'muted', 'aria-live': 'polite', text: tr('pasteSub') });
-    var body = [msg];
+    var body = [officialLink('outline self-start'), msg];
     if (P.isEditable(t)) body.push(el('p', { class: 'notice', text: tr('pasteTpl', { term: termLabel(t) }) }));
     body.push(ta);
     openSheet(tr('pasteTitle'), body, [btn(tr('cancel'), closeSheet, 'outline'), btn(tr('pasteApply'), function () {
@@ -663,7 +773,7 @@
     root.appendChild(el('div', { class: 'view-head' }, [el('div', null, [el('h1', { text: tr('retakeTitle') }), el('p', { class: 'muted', text: tr('retakeSub') })]),
       Object.keys(retakes).length ? btn(tr('retakeReset'), function () { retakes = {}; render(); }, 'quiet') : null]));
     root.appendChild(el('p', { class: 'notice', text: tr(ruleKey) }));
-    if (!sim.candidates.length) { root.appendChild(el('p', { class: 'empty', text: tr('retakeEmpty') })); return; }
+    if (!sim.candidates.length) { root.appendChild(emptyState('plan', tr(o.gradedTermCount ? 'emptyRetakeTitle' : 'emptyResultTitle'), tr('retakeEmpty'), o.gradedTermCount ? null : btn(tr('addGrades'), function () { go('courses'); }, 'outline'))); return; }
     root.appendChild(el('div', { class: 'sim' }, [
       el('div', null, [el('small', { text: tr('currentCgpa') }), el('strong', { text: fmt(sim.before) })]),
       el('div', null, [el('small', { text: tr('simulatedCgpa') }), el('strong', { text: fmt(sim.after) })]),
@@ -700,8 +810,7 @@
     if (sm.term) {
       var cs = termCourses(pl, sm.term);
       if (!cs.length) {
-        root.appendChild(el('div', { class: 'empty' }, [el('p', { text: tr('noGradesTerm', { term: termLabel(sm.term) }) }),
-          btn(tr('addGrades'), function () { state.term = sm.term.id; go('courses'); }, 'outline')]));
+        root.appendChild(emptyState('result', tr('emptyResultTitle'), tr('noGradesTerm', { term: termLabel(sm.term) }), btn(tr('addGrades'), function () { state.term = sm.term.id; go('courses'); }, 'outline')));
         return;
       }
       root.appendChild(el('div', { class: 'ledger' }, el('table', { class: 'table' }, [
@@ -731,8 +840,27 @@
         }))
       ])));
     }
+    var sc = P.scopedResult(pl, state.plans[pl.key] || {}, activeScope), pts = 0;
+    sc.terms.forEach(function (x) { pts += x.r.points || 0; });
+    var pool = sm.term ? termCourses(pl, sm.term) : gradedCourses(pl);
+    var lost = pool.reduce(function (s, c) { return s + (c.letter === 'F' ? c.credits : 0); }, 0);
+    if (pts > 0 && sc.credits > 0) root.appendChild(el('p', { class: 'calc-line' }, [
+      el('span', { text: tr('calcLine', { p: num(pts), c: num(sc.credits), g: fmt(sc.score) }) }),
+      lost ? el('span', { text: tr('earned', { n: num(sc.credits - lost) }) }) : null]));
+    var inp = function (k, label) { return field(tr(label), el('input', { type: 'text', class: 'input', maxlength: 60, autocomplete: 'off', value: state.student[k] || '', oninput: function (e) { state.student[k] = e.target.value; save(); } })); };
+    root.appendChild(el('details', { class: 'details' }, [
+      el('summary', null, [el('span', { text: tr('details') }), icon('chevron')]),
+      el('div', { class: 'details-body' }, [el('p', { class: 'muted', text: tr('detailsSub') }), inp('name', 'stName'), inp('roll', 'stRoll'), inp('college', 'stCollege')])]));
     root.appendChild(el('div', { class: 'row-actions stack mobile-only' }, [btn(tr('saveCard'), saveCard, 'primary', 'download'), btn(tr('printPdf'), printSheet, 'outline', 'print')]));
+    if (canShare()) root.appendChild(btn(tr('share'), shareCard, 'outline', 'share'));
     root.appendChild(el('p', { class: 'muted small', text: tr('disclaimer') }));
+  }
+  function emptyState(ic, title, text, action) {
+    return el('div', { class: 'empty' }, [el('span', { class: 'empty-ic' }, icon(ic)), el('h2', { text: title }), el('p', { text: text }), action]);
+  }
+  function studentLine() {
+    var s = state.student || {};
+    return [(s.name || '').trim(), (s.roll || '').trim() ? tr('stRoll') + ' ' + s.roll.trim() : '', (s.college || '').trim()].filter(Boolean).join(', ');
   }
   function termCourses(pl, t) { return gradedCourses(pl).filter(function (c) { return c.id.indexOf(t.id + ':') === 0; }); }
 
@@ -762,6 +890,7 @@
   function setTheme(dark) {
     if (dark) document.documentElement.dataset.theme = 'dark'; else delete document.documentElement.dataset.theme;
     try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+    window.NUThemeColor();
   }
   function toggleRow(label, options, current, pick) {
     return el('div', { class: 'menu-row' }, [el('span', { text: label }),
@@ -776,9 +905,9 @@
         toggleRow(tr('language'), [['en', 'English', 'en'], ['bn', 'বাংলা', 'bn']], state.lang, function (l) { state.lang = l; save(); render(); }),
         toggleRow(tr('themeLabel'), [['light', tr('light')], ['dark', tr('dark')]], dark ? 'dark' : 'light', function (t) { setTheme(t === 'dark'); })
       ]),
-      el('button', { type: 'button', class: 'menu-link', onclick: openRules }, [
-        icon('rules'), el('span', { class: 'menu-link-text' }, [el('b', { text: tr('rulesMenu') }), el('small', { text: tr('rulesMenuSub') })]), icon('next')
-      ]),
+      menuLink('rules', 'rulesMenu', 'rulesMenuSub', openRules),
+      isInstalled() ? null : menuLink('phone', 'installCta', 'installSub', install),
+      menuLink('info', 'about', 'aboutSub', openAbout),
       el('section', { class: 'menu-sec' }, [
         el('h3', { text: tr('backup') }), el('p', { class: 'muted', text: tr('backupSub') }),
         el('div', { class: 'row-actions' }, [
@@ -786,17 +915,29 @@
           btn(tr('importJson'), function () { $('import-file').click(); }, 'outline', 'upload')
         ])
       ]),
-      el('section', { class: 'menu-sec about' }, [
-        el('h3', { text: tr('about') }),
+      btn(tr('resetFresh'), openReset, 'outline danger', 'reset')
+    ];
+    openSheet(tr('menu'), body, null, 'drawer');
+  }
+  function menuLink(ic, title, sub, open) {
+    return el('button', { type: 'button', class: 'menu-link', onclick: open }, [
+      icon(ic), el('span', { class: 'menu-link-text' }, [el('b', { text: tr(title) }), el('small', { text: tr(sub) })]), icon('next')]);
+  }
+  function openAbout() {
+    openSheet(tr('about'), [
+      el('section', { class: 'about' }, [
         el('p', { text: tr('aboutBody') }),
         el('p', { text: tr('aboutBy') }),
         el('p', { text: tr('aboutFree') }),
         el('p', { class: 'muted', text: tr('aboutOff') }),
-        el('div', { class: 'about-links' }, [link(REPO, tr('github')), el('button', { type: 'button', class: 'linkish', text: tr('install'), onclick: install })])
+        el('div', { class: 'about-links' }, [link(REPO, tr('github')), el('button', { type: 'button', class: 'linkish', text: tr('guideTitle'), onclick: function () { guideOn = true; closeSheet(); go('courses'); } })])
       ]),
-      btn(tr('resetFresh'), openReset, 'outline danger', 'reset')
-    ];
-    openSheet(tr('menu'), body, null, 'drawer');
+      el('section', { class: 'menu-sec sources' }, [
+        el('h3', { text: tr('sources') }), el('p', { class: 'muted', text: tr('sourcesIntro') })
+      ].concat(P.SOURCES.map(function (g) {
+        return el('div', { class: 'src-group' }, [el('h4', { text: tr(g[0]) }), el('ul', null, g[1].map(function (s) { return el('li', null, link(s[1], s[0])); }))]);
+      }), [el('p', { class: 'src-group' }, link(REPO + '/blob/main/SOURCES.md', tr('srcNotes')))]))
+    ], null, 'drawer', openMenu);
   }
   function openRules() {
     var box = el('div');
@@ -852,24 +993,39 @@
       site: SITE,
       lang: state.lang,
       filename: 'nu-cgpa-' + slug + '.png',
+      student: studentLine(),
       rows: rows
     };
   }
-  function saveCard() {
+  function withFonts(then) {
     var d = cardData(); if (d.score == null) { toast(tr('emptyScore')); return; }
-    var ready = document.fonts ? (d.lang === 'bn'
-      ? Promise.all([document.fonts.load('400 22px "SolaimanLipi"', 'অ'), document.fonts.load('700 32px "Tiro Bangla"', 'অ')])
-      : Promise.all([document.fonts.load('600 22px "Hanken Grotesk"'), document.fonts.load('600 48px "Literata"')])) : Promise.resolve();
-    ready.then(function () { CARD.download(d); }, function () { CARD.download(d); });
+    var ready = !document.fonts ? Promise.resolve() : Promise.all(d.lang === 'bn'
+      ? [document.fonts.load('400 22px "SolaimanLipi"', 'অ'), document.fonts.load('700 32px "Tiro Bangla"', 'অ')]
+      : [document.fonts.load('600 22px "Hanken Grotesk"'), document.fonts.load('600 48px "Literata"'),
+        /[\u0980-\u09ff]/.test(d.student) ? document.fonts.load('400 22px "SolaimanLipi"', 'অ') : null]);
+    var run = function () { then(d); };
+    ready.then(run, run);
+  }
+  function saveCard() { withFonts(CARD.download); }
+  function canShare() {
+    try { return !!(touchUI && navigator.canShare && navigator.canShare({ files: [new File([''], 'r.png', { type: 'image/png' })] })); } catch (e) { return false; }
+  }
+  function shareCard() {
+    withFonts(function (d) {
+      var bin = atob(CARD.render(d).split(',')[1]), bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      navigator.share({ files: [new File([bytes], d.filename, { type: 'image/png' })], title: d.title }).catch(function (e) { if (e && e.name !== 'AbortError') CARD.download(d); });
+    });
   }
   window.__exportCardDataUrl = function () { return CARD.render(cardData()); };
 
   function printSheet() {
     var sm = summary(), ps = clear($('print-sheet'));
     var hasCum = !!(sm.term && sm.o && sm.o.gradedTermCount >= 2 && sm.o.cgpa != null);
-    ps.appendChild(el('div', { class: 'p-head' }, [el('span', { class: 'p-mark', text: 'NU' }), el('div', null, [
+    ps.appendChild(el('div', { class: 'p-head' }, [el('img', { class: 'p-mark', src: 'icon.svg', alt: '' }), el('div', null, [
       el('h1', { text: sm.term ? tr('termResult', { term: termLabel(sm.term) }) : tr('printTitle') }),
-      el('p', { text: planTitle(sm.pl) + ' · ' + planSub(sm.pl) + ' · ' + new Date().toLocaleDateString() })])]));
+      el('p', { text: planTitle(sm.pl) + ' · ' + planSub(sm.pl) + ' · ' + new Date().toLocaleDateString() }),
+      studentLine() ? el('p', null, el('b', { text: studentLine() })) : null])]));
     ps.appendChild(el('p', { class: 'p-big', text: scoreLabel(sm) + ': ' + fmt(sm.cgpa) + ' / 4.00  ·  ' + classLabel(C.nuClassFromCGPA(sm.cgpa)) }));
     if (hasCum) ps.appendChild(el('p', { class: 'p-sub', text: tr('cumulative') + ': ' + fmt(sm.o.cgpa) + ' / 4.00  (' + num(sm.o.credits) + ' / ' + tr('cr', { n: num(sm.o.total) }) + ')' }));
     var table = function (head, rows) { return el('table', null, [el('thead', null, el('tr', null, head.map(function (h) { return el('th', { text: h }); }))), el('tbody', null, rows.map(function (r) { return el('tr', null, r.map(function (c) { return el('td', { text: c }); })); }))]); };
@@ -888,7 +1044,7 @@
   }
 
   function exportJson() {
-    var blob = new Blob([JSON.stringify({ app: 'nu-cgpa-calculator', version: '4.3.1', exportedAt: new Date().toISOString(), state: state }, null, 2)], { type: 'application/json' });
+    var blob = new Blob([JSON.stringify({ app: 'nu-cgpa-calculator', version: '4.5.0', exportedAt: new Date().toISOString(), state: state }, null, 2)], { type: 'application/json' });
     var url = URL.createObjectURL(blob), a = el('a', { href: url, download: 'nu-cgpa-backup.json' });
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
@@ -903,11 +1059,21 @@
     });
   });
 
+  function isIos() { return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
+  function isInstalled() { return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; }
   function install() {
-    if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt = null; return; }
-    openSheet(tr('installTitle'), el('p', { text: tr('installHow') }), btn(tr('gotIt'), closeSheet, 'primary'));
+    if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt = null; dropPromo(); return; }
+    openSheet(tr('installTitle'), el('p', { text: tr(isIos() ? 'installIos' : 'installHow') }), btn(tr('gotIt'), closeSheet, 'primary'));
   }
-
+  function dropPromo() { var n = document.querySelector('.install-promo'); if (n) n.remove(); }
+  function installPromo() {
+    if (setupOpen || guideOn || isInstalled() || flag(INSTALL_KEY) || !(deferredPrompt || isIos())) return null;
+    return el('aside', { class: 'install-promo' }, [
+      el('img', { src: 'icon.svg', width: 40, height: 40, alt: '' }),
+      el('div', { class: 'install-text' }, [el('b', { text: tr('installTitle') }), el('p', { text: tr('installSub') }), btn(tr('installCta'), install, 'primary')]),
+      el('button', { type: 'button', class: 'icon-btn', 'aria-label': tr('dismiss'), onclick: function () { setFlag(INSTALL_KEY); dropPromo(); } }, icon('x'))
+    ]);
+  }
   var toastT;
   function toast(msg, undo) {
     var t = clear($('toast'));
@@ -920,8 +1086,10 @@
     renderChrome();
     var root = clear($('view'));
     document.body.dataset.tab = state.tab;
+    document.body.toggleAttribute('data-setup', setupOpen && state.tab === 'courses');
     ({ courses: viewCourses, quick: viewQuick, plan: viewPlan, result: viewResult })[state.tab](root);
-    if (lastTab !== state.tab) { root.classList.remove('enter'); void root.offsetWidth; root.classList.add('enter'); lastTab = state.tab; }
+    var moved = lastTab !== state.tab;
+    if (moved) { root.classList.remove('enter', 'from-left'); void root.offsetWidth; root.classList.toggle('from-left', lastTab != null && TABS.indexOf(state.tab) < TABS.indexOf(lastTab)); root.classList.add('enter'); lastTab = state.tab; } else root.classList.remove('enter');
     renderScore();
     var on = root.querySelector('.term-chip[aria-pressed="true"], .scope[aria-pressed="true"]');
     if (on && on.parentNode.scrollWidth > on.parentNode.clientWidth) on.parentNode.scrollLeft = on.offsetLeft - 12;
@@ -930,7 +1098,22 @@
   $('menu-btn').addEventListener('click', openMenu);
   $('lang-btn').addEventListener('click', function () { state.lang = state.lang === 'bn' ? 'en' : 'bn'; save(); render(); });
   $('sheet').addEventListener('click', function (e) { if (e.target === $('sheet')) closeSheet(); });
-  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferredPrompt = e; });
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferredPrompt = e;
+    var anchor = document.querySelector('#view .import'), promo = anchor && !document.querySelector('.install-promo') ? installPromo() : null;
+    if (promo) anchor.after(promo);
+  });
+  window.addEventListener('appinstalled', function () { deferredPrompt = null; dropPromo(); });
+
+  // Compact header and score bar once the page is scrolled.
+  var compact = false, ticking = false;
+  function onScroll() {
+    ticking = false;
+    var y = window.scrollY, next = compact ? y > 24 : y > 120;
+    // Shrinking must not pull a short page back above the threshold.
+    if (next && !compact && document.documentElement.scrollHeight - window.innerHeight < 280) return;
+    if (next !== compact) { compact = next; document.body.classList.toggle('compact', compact); }
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   if ('serviceWorker' in navigator && location.protocol !== 'file:') window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js').catch(function () {}); });
 
   render();

@@ -11,19 +11,21 @@ A GPA and CGPA calculator for National University, Bangladesh students. It runs 
 
 ## Programmes
 
-- **Honours:** 32 departments, with the 2013–14 and 2024–25 syllabi.
-- **Masters** and **Preliminary to Masters.**
+- **Honours:** 32 departments, with the 2013–14 and 2024–25 syllabi. 1st year of the 2024–25 syllabus uses the 7-digit codes NU issued on 30 November 2026.
+- **Masters** and **Preliminary to Masters** (revised 2021 edition).
 - **Degree (Pass):** B.A., B.S.S., B.B.S. and B.Sc., using the credit layout from NU's 2013–14 regulation.
 - **Professional:** CSE and ECE with their full course lists, plus editable templates for BBA, B.Ed, MBA and LL.B.
 
 ## What you can do
 
-- Pick a grade for each course. Term GPA updates live, and cumulative CGPA appears once two or more terms are graded.
-- Copy your whole result page from results.nu.ac.bd and paste it in. It finds the course codes and grades and opens the right year.
+- Pick a grade for each course. On a phone the picker moves on to the next course by itself. Term GPA updates live, and cumulative CGPA appears once two or more terms are graded.
+- Open the official result site, copy your whole page and paste it in. It finds the course codes and grades and opens the right year.
 - Use **Quick** if you already know your yearly or semester GPAs.
 - See what GPA you need on your remaining credits to reach a target.
 - Try out improvement exams and see how much they would move your CGPA.
-- Export a PNG result card or print/PDF summary in one tap, for one year or semester or across your full degree.
+- Export a PNG result card or print/PDF summary in one tap, for one year or semester or across your full degree. Add your name, roll number or college if you want, or share it straight to another app.
+- Open the official syllabus for the year you are viewing. The full source list is under About.
+- Install it on your home screen like an app.
 - Switch between English and Bangla, read the grading rules, or back up your grades from the menu.
 
 Official syllabi are fixed, the same as on your marksheet. Only the templates let you add courses or change credits.

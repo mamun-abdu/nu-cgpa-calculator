@@ -152,7 +152,7 @@ test('toggleOption keeps exactly N picks and drops the oldest', () => {
 
 test('2024-25 Statistics matches the official new-syllabus tables (36 + 38 credits)', () => {
   const y1 = C.resolveCourses(S.honours2024.statistics.y1.items, {});
-  assert.deepEqual(y1.map(c => c.code), ['213601', '213603', '213605', '213606', '213608', '213709', '213711', '212209', '212211', '219901', '219903', '219904']);
+  assert.deepEqual(y1.map(c => c.code), ['8213651', '8213653', '8213655', '8213656', '8213658', '8213759', '8213761', '8212259', '8212261', '8211571', '8216651', '8216652']);
   assert.equal(S.honours2024.statistics.y1.totalCredits, 36);
   const y2 = C.resolveCourses(S.honours2024.statistics.y2.items, {});
   assert.equal(S.honours2024.statistics.y2.totalCredits, 38);
