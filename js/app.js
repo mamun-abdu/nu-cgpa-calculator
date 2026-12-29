@@ -1,8 +1,8 @@
-/* NU CGPA Calculator v4.5.0 */
+/* NU CGPA Calculator v4.6.0 */
 (function () {
   'use strict';
 
-  var S = window.NU_SYLLABUS, C = window.NUCalc, P = window.NUPrograms, I18N = window.NUI18n, CARD = window.NUCard;
+  var S = window.NU_SYLLABUS, C = window.NUCalc, P = window.NUPrograms, I18N = window.NUI18n, CARD = window.NUCard, M = window.NUMotion;
   if (!S || !C || !P || !I18N) return;
 
   var STORAGE_KEY = 'nu-cgpa-v3';
@@ -34,7 +34,8 @@
     external: 'M14 4h6v6M20 4l-9 9M18 14v5H5V6h5',
     info: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8h.01',
     share: 'M12 15V3m-4 4 4-4 4 4M6 11H5v10h14V11h-1',
-    phone: 'M7 3h10v18H7zM11 18h2'
+    phone: 'M7 3h10v18H7zM11 18h2',
+    install: 'M12 3v10m-4-4 4 4 4-4M5 13v7h14v-7'
   };
 
   var storedAtLoad = readStored();
@@ -45,7 +46,7 @@
   var lastTab = null;
   var planMode = 'target';
   var scope = null;
-  var GUIDE_KEY = 'nu-cgpa-guide', INSTALL_KEY = 'nu-cgpa-install-off';
+  var GUIDE_KEY = 'nu-cgpa-guide';
   // Shown only on the first run; marked seen at once so it does not return.
   var guideOn = setupOpen && !flag(GUIDE_KEY);
   if (guideOn) setFlag(GUIDE_KEY);
@@ -284,6 +285,7 @@
       lb.setAttribute('lang', other);
       lb.setAttribute('aria-label', other === 'bn' ? 'বাংলায় দেখুন' : 'Switch to English');
     }
+    syncInstall();
     var nav = clear($('tabs'));
     TABS.forEach(function (t) {
       nav.appendChild(el('button', { type: 'button', class: 'tab', 'data-tab': t, 'aria-current': state.tab === t ? 'page' : null,
@@ -292,13 +294,13 @@
   }
   function go(t) { if (t === 'result') guideOn = false; state.tab = t; save(); render(); window.scrollTo(0, 0); }
 
-  var lastFill = '0%', lastScore, scoreTab;
+  var lastFill = 'scaleX(0)', lastScore, lastTermScore, scoreTab;
   function ruler(score) {
     var r = el('div', { class: 'ruler', 'aria-hidden': 'true' });
     var fill = el('div', { class: 'ruler-fill' });
-    var w = (score == null ? 0 : score / 4 * 100) + '%';
-    fill.style.width = lastFill;
-    requestAnimationFrame(function () { requestAnimationFrame(function () { fill.style.width = w; }); });
+    var w = 'scaleX(' + (score == null ? 0 : score / 4) + ')';
+    fill.style.transform = lastFill;
+    requestAnimationFrame(function () { requestAnimationFrame(function () { fill.style.transform = w; }); });
     lastFill = w;
     r.appendChild(fill);
     [2, 2.25, 3, 3.75].forEach(function (v) { var tick = el('i'); tick.style.left = (v / 4 * 100) + '%'; r.appendChild(tick); });
@@ -353,9 +355,12 @@
     sm.rows.forEach(function (r) {
       list.appendChild(el('li', { class: r.id && r.id === state.term && state.tab === 'courses' ? 'on' : '' }, [el('span', { text: r.label }), el('span', { class: 'dim', text: tr('cr', { n: num(r.total || r.credits) }) }), el('b', { text: fmt(r.gpa) })]));
     });
-    var big = box.querySelector('.score-num strong');
-    if (big && lastScore !== undefined && lastScore !== sm.cgpa && scoreTab === state.tab) big.classList.add('tick');
-    lastScore = sm.cgpa; scoreTab = state.tab;
+    var big = box.querySelector('.score-num strong'), small = box.querySelector('.metric-term strong');
+    var fresh = lastScore === undefined || scoreTab !== state.tab;
+    if (fresh && lastScore === undefined) M.settle(box);
+    if (big && sm.cgpa != null) M.count(big, fresh || lastScore == null ? 0 : lastScore, sm.cgpa, fresh ? 640 : 380);
+    if (small && term.gpa != null) M.count(small, fresh || lastTermScore == null ? 0 : lastTermScore, term.gpa, fresh ? 640 : 380);
+    lastScore = sm.cgpa; lastTermScore = term ? term.gpa : null; scoreTab = state.tab;
     box.appendChild(list);
     box.appendChild(el('div', { class: 'score-actions' }, [
       btn(tr('saveCard'), saveCard, 'light', 'download'),
@@ -418,7 +423,7 @@
     return el('section', { class: 'guide', 'aria-label': tr('guideTitle') }, [
       el('ol', null, ['guide1', 'guide2', 'guide3'].map(function (k, i) {
         return el('li', { class: i < step ? 'ok' : i === step ? 'now' : '', 'aria-current': i === step ? 'step' : null }, [
-          el('span', { class: 'guide-n' }, i < step ? icon('check') : String(i + 1)), el('span', { text: tr(k) })]);
+          el('span', { class: 'guide-n' }, i < step ? icon('check') : String(i + 1)), el('span', { class: 'guide-t', text: tr(k) })]);
       })),
       el('button', { type: 'button', class: 'icon-btn', 'aria-label': tr('dismiss'), onclick: function () { guideOn = false; render(); } }, icon('x'))
     ]);
@@ -487,7 +492,7 @@
     var panel = el('section', { class: 'setup', 'aria-labelledby': 'setup-title' });
     panel.appendChild(el('div', { class: 'setup-head' }, [
       el('div', null, [el('h1', { id: 'setup-title', text: tr('setupTitle') }), guideOn ? null : el('p', { class: 'muted', text: tr('setupHint') })]),
-      btn(tr('done'), function () { finishSetup(); save(); render(); }, 'outline')
+      btn(tr('done'), function () { finishSetup(); save(); render(); }, 'quiet')
     ]));
     pickerFields(true).forEach(function (n) { panel.appendChild(n); });
     return panel;
@@ -501,7 +506,7 @@
       var cur = current || '', txt = el('span');
       var paint = function () { wrap.className = 'grade t-' + tier(cur); txt.textContent = cur ? cur + ' · ' + C.gradeByLetter(cur).point.toFixed(2) : tr(letters ? 'keepGrade' : 'selectGrade'); };
       var b = el('button', { type: 'button', class: 'grade-btn', 'aria-haspopup': 'dialog', 'aria-label': tr('gradeMode') + ': ' + label, onclick: function () { openGrades(b._g); } }, txt);
-      b._g = { label: label, letters: letters, get: function () { return cur; }, node: b, set: function (l) { cur = l; paint(); onpick(l); } };
+      b._g = { label: label, letters: letters, get: function () { return cur; }, node: b, set: function (l) { cur = l; paint(); onpick(l); M.pop(wrap); } };
       paint(); wrap.appendChild(b); wrap.appendChild(icon('chevron'));
       return wrap;
     }
@@ -510,7 +515,7 @@
       opts.push(el('option', { value: l, text: l + ' · ' + C.gradeByLetter(l).point.toFixed(2) }));
     });
     var sel = el('select', { 'aria-label': tr('gradeMode') + ': ' + label, onchange: function () {
-      wrap.className = 'grade t-' + tier(sel.value); onpick(sel.value);
+      wrap.className = 'grade t-' + tier(sel.value); onpick(sel.value); M.pop(wrap);
     } }, opts);
     sel.value = current || '';
     wrap.appendChild(sel); wrap.appendChild(icon('chevron'));
@@ -628,9 +633,6 @@
       btn(tr('sample'), function () { sample(t, st); }, 'quiet subtle')
     ]));
     root.appendChild(sheet);
-    root.appendChild(el('aside', { class: 'import' }, [el('p', { text: tr('officialHint') }), officialLink('outline')]));
-    var promo = installPromo();
-    if (promo) root.appendChild(promo);
     var next = pl.terms[idx + 1], srcT = t.legacy ? { official: t.legacy } : t, src = P.termSource(pl, srcT, state.programme);
     var srcKey = { pdf: 'officialPdf', file: 'srcFile', ref: 'srcRef', index: 'srcIndex' };
     root.appendChild(el('div', { class: 'under' }, [
@@ -1062,17 +1064,18 @@
   function isIos() { return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
   function isInstalled() { return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; }
   function install() {
-    if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt = null; dropPromo(); return; }
+    if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt = null; syncInstall(); return; }
     openSheet(tr('installTitle'), el('p', { text: tr(isIos() ? 'installIos' : 'installHow') }), btn(tr('gotIt'), closeSheet, 'primary'));
   }
-  function dropPromo() { var n = document.querySelector('.install-promo'); if (n) n.remove(); }
-  function installPromo() {
-    if (setupOpen || guideOn || isInstalled() || flag(INSTALL_KEY) || !(deferredPrompt || isIos())) return null;
-    return el('aside', { class: 'install-promo' }, [
-      el('img', { src: 'icon.svg', width: 40, height: 40, alt: '' }),
-      el('div', { class: 'install-text' }, [el('b', { text: tr('installTitle') }), el('p', { text: tr('installSub') }), btn(tr('installCta'), install, 'primary')]),
-      el('button', { type: 'button', class: 'icon-btn', 'aria-label': tr('dismiss'), onclick: function () { setFlag(INSTALL_KEY); dropPromo(); } }, icon('x'))
-    ]);
+  // A small header shortcut; the menu always keeps the full entry.
+  function syncInstall() {
+    var b = clear($('install-btn'));
+    b.hidden = setupOpen || guideOn || isInstalled() || !(deferredPrompt || isIos());
+    if (b.hidden) return;
+    b.appendChild(icon('install'));
+    b.appendChild(el('span', { text: tr('installShort') }));
+    b.setAttribute('aria-label', tr('installCta'));
+    b.title = tr('installCta');
   }
   var toastT;
   function toast(msg, undo) {
@@ -1099,10 +1102,10 @@
   $('lang-btn').addEventListener('click', function () { state.lang = state.lang === 'bn' ? 'en' : 'bn'; save(); render(); });
   $('sheet').addEventListener('click', function (e) { if (e.target === $('sheet')) closeSheet(); });
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferredPrompt = e;
-    var anchor = document.querySelector('#view .import'), promo = anchor && !document.querySelector('.install-promo') ? installPromo() : null;
-    if (promo) anchor.after(promo);
-  });
-  window.addEventListener('appinstalled', function () { deferredPrompt = null; dropPromo(); });
+ syncInstall(); });
+  window.addEventListener('appinstalled', function () { deferredPrompt = null; syncInstall(); });
+  $('install-btn').addEventListener('click', install);
+  M.attachTilt($('score'));
 
   // Compact header and score bar once the page is scrolled.
   var compact = false, ticking = false;

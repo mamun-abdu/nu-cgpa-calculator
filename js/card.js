@@ -99,18 +99,18 @@
     c.save();
     c.translate(64, 50);
     c.scale(78 / 64, 78 / 64);
-    roundRect(c, 0, 0, 64, 64, 18);
+    roundRect(c, 0, 0, 64, 64, 15);
     c.fillStyle = '#1D4ED8';
     c.fill();
     c.lineCap = 'round'; c.lineJoin = 'round';
-    c.strokeStyle = '#FFFFFF'; c.lineWidth = 6.5;
-    c.stroke(new Path2D('M22.5 35V41.5c0 5.6 4.2 9.5 9.5 9.5s9.5-3.9 9.5-9.5V35'));
-    c.translate(32, 20); c.rotate(-7 * Math.PI / 180); c.translate(-32, -20);
-    var cap = new Path2D('M15 20.5 32 13.5l17 7-17 7z');
-    c.fillStyle = '#FBBF24'; c.fill(cap);
-    c.strokeStyle = '#F59E0B'; c.lineWidth = 3; c.stroke(cap);
-    c.lineWidth = 2.4; c.stroke(new Path2D('M49 21v8'));
-    c.fillStyle = '#F59E0B'; c.beginPath(); c.arc(49, 30, 2.3, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#FFFFFF'; c.fill(new Path2D('M19.5 29.4 26 32.2V41a6 6 0 0 0 12 0V32.2l6.5-2.8V41a12.5 12.5 0 0 1-25 0z'));
+    c.strokeStyle = '#F59E0B'; c.fillStyle = '#F59E0B'; c.lineWidth = 2.6;
+    c.stroke(new Path2D('M50 20.5v10'));
+    c.beginPath(); c.arc(50, 32, 2.6, 0, Math.PI * 2); c.fill();
+    c.lineWidth = 1.6;
+    [['M32 10.5 53 19.5 32 28.5 11 19.5z', '#FBBF24'], ['M11 19.5h42L32 28.5z', '#F59E0B']].forEach(function (f) {
+      var p = new Path2D(f[0]); c.fillStyle = f[1]; c.strokeStyle = f[1]; c.fill(p); c.stroke(p);
+    });
     c.restore();
     c.textAlign = 'left';
 

@@ -109,7 +109,7 @@ test('app shell: guide, grade sheet, install prompt and motion settings', () => 
   const app = read('js/app.js'), css = read('css/style.css');
   for (const s of ["GUIDE_KEY = 'nu-cgpa-guide'", 'function openGrades', "'beforeinstallprompt'", "'installIos'", "'compact'"]) assert.ok(app.includes(s), s);
   assert.ok(css.indexOf('prefers-reduced-motion') > css.indexOf('@keyframes rise'));
-  assert.match(read('sw.js'), /nu-cgpa-v4\.5\.0/);
+  assert.match(read('sw.js'), /nu-cgpa-v4\.6\.0/);
   const base = { rows: [], mode: 'all' }, card = require('../js/card.js');
   assert.ok(card.computeLayout({ ...base, student: 'A' }).H > card.computeLayout(base).H);
 });

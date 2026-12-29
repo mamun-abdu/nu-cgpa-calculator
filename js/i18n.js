@@ -778,6 +778,25 @@
     }
   };
   ['en', 'bn'].forEach(function (l) { Object.keys(V45[l]).forEach(function (k) { STRINGS[l][k] = V45[l][k]; }); });
+  var V46 = {
+    en: {
+      installShort: "Install",
+      guide1: "Begin with your department",
+      setupHint: "Select your programme, syllabus and department. Your courses will appear automatically.",
+      guide2: "Select a grade for each course",
+      guide3: "Export your result"
+    },
+    bn: {
+      installShort: "ইনস্টল",
+      guide1: "প্রথমে ডিপার্টমেন্ট নির্বাচন করুন",
+      setupTitle: "আপনার প্রোগ্রাম নির্বাচন করুন",
+      setupHint: "প্রোগ্রাম, সিলেবাস ও ডিপার্টমেন্ট নির্বাচন করুন। আপনার কোর্সগুলো স্বয়ংক্রিয়ভাবে দেখা যাবে।",
+      guide2: "প্রতিটি কোর্সের গ্রেড নির্বাচন করুন",
+      guide3: "আপনার রেজাল্ট এক্সপোর্ট করুন",
+      gradedOf: "{b}টির মধ্যে {a}টি গ্রেড",
+    }
+  };
+  ['en', 'bn'].forEach(function (l) { Object.keys(V46[l]).forEach(function (k) { STRINGS[l][k] = V46[l][k]; }); });
 
   function t(lang, key, vars) {
     var dict = STRINGS[lang === 'bn' ? 'bn' : 'en'] || STRINGS.en;

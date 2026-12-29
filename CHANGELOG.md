@@ -1,5 +1,15 @@
 # Changelog
 
+## 4.6.0
+
+- Calmer layout: fewer boxes around the header, department picker and year tabs, with clearer headings and numerals in English and Bangla.
+- The score card has more depth, tilts slightly under the pointer or a tap, and counts up to the new GPA. On desktop the cumulative CGPA leads. All motion is off when reduced motion is set.
+- Replaced the install banner with a small install button in the header. The menu entry and the iPhone steps are unchanged.
+- The first-visit guide shows one step at a time on phones, and departments sit in two columns on wider screens.
+- The official result link now lives inside Paste Result.
+- Redrew the logo and updated the icons, the share image and the mark on exported cards.
+- Bumped offline service worker cache to nu-cgpa-v4.6.0.
+
 ## 4.5.0
 
 - Updated 1st-year course codes in the 2024–25 Honours syllabus to NU's 7-digit list of 30 November 2026 (30 departments). Grades already saved move to the new codes.
