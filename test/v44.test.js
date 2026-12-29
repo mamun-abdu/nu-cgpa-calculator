@@ -31,6 +31,6 @@ test('v4.4.0 custom NU CGPA SVG logo & Cloudflare Pages URL wired everywhere', (
 });
 
 test('service worker cache and package version bumped', () => {
-  assert.match(read('sw.js'), /nu-cgpa-v4\.6\.0/);
-  assert.equal(JSON.parse(read('package.json')).version, '4.6.0');
+  assert.match(read('sw.js'), /nu-cgpa-v4\.6\.1/);
+  assert.equal(JSON.parse(read('package.json')).version, '4.6.1');
 });

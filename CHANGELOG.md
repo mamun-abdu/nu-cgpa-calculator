@@ -1,5 +1,18 @@
 # Changelog
 
+## 4.6.1
+
+- Sample grades are offered only while a term is empty, and can be undone. Before, they replaced grades already entered.
+- "Fill from my grades" on the Quick tab no longer clears your rows when there are no course grades. Clearing Quick rows can be undone.
+- The planner now says a target has been achieved when no credits remain, and marks the selected target.
+- Keyboard focus stays in place after switching tabs, years or modes. On desktop, Tab reaches the main content before the score card.
+- Screen readers hear the final GPA once instead of every step of the count-up, and grade buttons announce the chosen grade.
+- Buttons, chips and toggles are at least 44px tall.
+- The course list no longer jumps when the score card collapses on scroll.
+- The service worker leaves other sites' caches on the same domain alone.
+- Tidied English and Bangla wording and spacing.
+- Bumped offline service worker cache to nu-cgpa-v4.6.1.
+
 ## 4.6.0
 
 - Calmer layout: fewer boxes around the header, department picker and year tabs, with clearer headings and numerals in English and Bangla.

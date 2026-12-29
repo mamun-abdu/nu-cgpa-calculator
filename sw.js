@@ -1,5 +1,5 @@
-/* NU CGPA Calculator v4.6.0 — Offline-first Service Worker */
-const CACHE = 'nu-cgpa-v4.6.0';
+/* NU CGPA Calculator v4.6.1 — Offline-first Service Worker */
+const CACHE = 'nu-cgpa-v4.6.1';
 const ASSETS = [
   './',
   './index.html',
@@ -29,7 +29,7 @@ self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (event) => {
-  event.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  event.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.indexOf('nu-cgpa-') === 0 && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', (event) => {
   const req = event.request;

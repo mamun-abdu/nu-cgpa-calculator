@@ -606,6 +606,54 @@ html[lang="bn"] .grade:not(.t-none) :is(select, .grade-btn), html[lang="bn"] .gb
   .score { padding: 28px; border-radius: 20px; }
 }
 
+/* v4.6.1 */
+.topbar, .brand img { transition: box-shadow .2s ease; }
+.score { transition: transform .45s var(--ease); }
+.score.tilting { transition: transform .12s ease-out; }
+.score:not(.split) .score-num strong { transition: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.brand { min-height: 44px; }
+.seg button, .chip, .scope, .score-export, .score-actions .btn, .toast-undo { min-height: 44px; }
+.chip { min-width: 44px; }
+.plan-in .chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.plan-in .chip { text-align: center; padding: 6px 4px; font-family: 'Hanken Grotesk', system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.plan-in .field { justify-content: space-between; }
+.qrow { grid-template-columns: minmax(0, 1fr) 72px 84px 44px; }
+.qrow .icon-btn, .custom .icon-btn { min-width: 44px; }
+.course.custom { grid-template-columns: minmax(0, 1fr) auto 44px; }
+.linkish { min-height: 44px; min-width: 44px; }
+.table td:has(.linkish) { padding-top: 2px; padding-bottom: 2px; }
+.src-links { gap: 0 16px; }
+.src-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.ledger-foot:not(:has(> :not([hidden]))) { display: none; }
+.toast:has(.toast-undo) { padding-top: 2px; padding-bottom: 2px; }
+.view-head > div > .muted { margin-top: 4px; max-width: 62ch; }
+.notice { border-left: 0; border-radius: 10px; line-height: 1.5; }
+.score-label, .score-meta { line-height: 1.35; }
+.terms { scrollbar-width: none; }
+.grade:not(.t-none) :is(select, .grade-btn):hover { border-color: color-mix(in srgb, var(--g) 40%, transparent); }
+@media (max-width: 767px) {
+  body.compact .menu-btn, body.compact .lang-btn, body.compact .install-btn, body.compact .score.split .score-export { min-height: 44px; }
+  body.compact .score { padding-top: 6px; padding-bottom: 6px; }
+  body.compact .topbar { min-height: calc(58px + env(safe-area-inset-top)); }
+  body.compact .score { top: calc(58px + env(safe-area-inset-top)); }
+  body.compact .brand img { width: 32px; height: 32px; }
+  body.compact .brand span { font-size: inherit; }
+  body.compact .score.split .metric-foot { margin-top: 2px; }
+  .table th:first-child, .table td:first-child { padding-left: 14px; }
+  .table th:last-child, .table td:last-child { padding-right: 14px; }
+  .qrow { grid-template-columns: minmax(0, 1fr) 68px 76px 44px; gap: 6px; padding-left: 14px; padding-right: 4px; }
+  .course-actions .btn.subtle { min-width: 44px; }
+}
+@media (max-width: 370px) {
+  .course-bar h1 { font-size: 21px; }
+  .course-actions .btn, .course-actions .paste-btn { padding: 0 7px; }
+  .grade { width: 110px; }
+  .grade-btn { padding: 0 24px 0 10px; font-size: 14.5px; }
+  .grade .ic { right: 7px; }
+}
+@media (min-width: 768px) { .tab { min-height: 44px; } }
+
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
 @media print {

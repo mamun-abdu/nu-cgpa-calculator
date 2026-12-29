@@ -797,6 +797,60 @@
     }
   };
   ['en', 'bn'].forEach(function (l) { Object.keys(V46[l]).forEach(function (k) { STRINGS[l][k] = V46[l][k]; }); });
+  var V461 = {
+    "en": {
+      "guide3Wide": "Download your result as PNG or PDF",
+      "emptyQuick": "Enter a GPA to calculate",
+      "sample": "Try sample grades",
+      "sampleDone": "Sample grades added",
+      "noCourseGrades": "Enter grades on the Grades tab first.",
+      "reachedMsg": "All credits are complete and this target has been achieved.",
+      "guide1": "Select your department",
+      "scopeAll": "Cumulative",
+      "needAvg": "Average GPA required across the remaining {n} credits",
+      "lockedMsg": "This target is secured with a passing GPA (2.00) across the remaining credits.",
+      "progressLbl": "{a} of {b} credits completed",
+      "failNote": "F grades counted as 0.00: {n}. NU withholds the official CGPA until failed courses are cleared.",
+      "pasteMiss": "Grades found: {n}. None belong to this programme. Check the department and syllabus.",
+      "pasteFilled": "Courses filled in {term}: {n}",
+      "installTitle": "Install NU CGPA",
+      "emptyRetakeTitle": "No eligible courses",
+      "retakeEmpty": "None of your graded courses is eligible for improvement.",
+      "retakeReset": "Reset simulation",
+      "resetFresh": "Reset grades",
+      "resetTitle": "Reset grades",
+      "resetAllSub": "Clearing all grades removes every grade saved on this device.",
+      "prelimTerm": "Preliminary Year",
+      "lockedIn": "Secured",
+      "ruleStandard": "Grades F, D and C are eligible. An F can be raised to B+ at most, with up to 2 C or D courses per year. The higher grade counts.",
+      "quickFill": "Fill from my grades",
+      "disclaimer": "Unofficial academic calculator. Verify official results at results.nu.ac.bd."
+    },
+    "bn": {
+      "guide3Wide": "PNG বা পিডিএফ হিসেবে রেজাল্ট ডাউনলোড করুন",
+      "emptyQuick": "হিসাব শুরু করতে জিপিএ দিন",
+      "sample": "নমুনা গ্রেড দিয়ে দেখুন",
+      "sampleDone": "নমুনা গ্রেড যোগ করা হয়েছে",
+      "noCourseGrades": "প্রথমে গ্রেড ট্যাবে আপনার গ্রেড দিন।",
+      "reachedMsg": "সব ক্রেডিট সম্পন্ন হয়েছে এবং এই টার্গেট অর্জিত হয়েছে।",
+      "guide1": "ডিপার্টমেন্ট নির্বাচন করুন",
+      "scopeAll": "মোট সিজিপিএ",
+      "scope": "রেজাল্টের পরিসর",
+      "keepGrade": "অপরিবর্তিত",
+      "undo": "পূর্বাবস্থা",
+      "close": "বন্ধ করুন",
+      "dismiss": "বন্ধ করুন",
+      "quickAdd": "সারি যোগ করুন",
+      "quickFill": "আমার গ্রেড থেকে নিন",
+      "resetFresh": "গ্রেড রিসেট",
+      "resetTitle": "গ্রেড রিসেট",
+      "resetAllSub": "সব গ্রেড মুছলে এই ডিভাইসে সংরক্ষিত প্রতিটি গ্রেড মুছে যাবে।",
+      "emptyRetakeTitle": "যোগ্য কোনো কোর্স নেই",
+      "retakeEmpty": "আপনার গ্রেড দেওয়া কোনো কোর্স ইমপ্রুভমেন্টের যোগ্য নয়।",
+      "posOf": "{b}টির মধ্যে {a} নম্বর কোর্স"
+    }
+  };
+  ['en', 'bn'].forEach(function (l) { Object.keys(V461[l]).forEach(function (k) { STRINGS[l][k] = V461[l][k]; }); });
 
   function t(lang, key, vars) {
     var dict = STRINGS[lang === 'bn' ? 'bn' : 'en'] || STRINGS.en;

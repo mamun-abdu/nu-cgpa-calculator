@@ -21,6 +21,7 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/theme.js"></script>
 </head>
@@ -39,11 +40,12 @@
       </div>
     </header>
     <main class="layout">
-      <aside class="score" id="score" aria-live="polite"></aside>
+      <aside class="score" id="score"></aside>
       <section class="view" id="view"></section>
     </main>
   </div>
   <dialog id="sheet" class="sheet"></dialog>
+  <div id="score-live" class="sr-only" aria-live="polite"></div>
   <div id="toast" class="toast" role="status" hidden></div>
   <input id="import-file" type="file" accept="application/json,.json" hidden>
   <div id="print-sheet" class="print-sheet"></div>

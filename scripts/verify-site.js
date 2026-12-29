@@ -48,10 +48,10 @@ const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.webmanifes
 assert.equal(manifest.display, 'standalone');
 assert.ok(Array.isArray(manifest.icons) && manifest.icons.length >= 3, 'Manifest missing PWA icons');
 const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-assert.ok(sw.includes('nu-cgpa-v4.6.0') && sw.includes('./js/i18n.js') && sw.includes('./js/card.js') && sw.includes('./js/programs.js'), 'sw.js missing v4.6.0 cache entries');
+assert.ok(sw.includes('nu-cgpa-v4.6.1') && sw.includes('./js/i18n.js') && sw.includes('./js/card.js') && sw.includes('./js/programs.js'), 'sw.js missing v4.6.1 cache entries');
 
 for (const rel of required) {
   if (rel !== 'sw.js') assert.ok(sw.includes("'./" + rel + "'"), 'sw.js does not cache ' + rel);
 }
 
-console.log('verify-site: OK (v4.6.0 strict CSP, zero inline scripts, Bangla/EN, PWA manifest & SW, fonts, icons & headers verified)');
+console.log('verify-site: OK (v4.6.1 strict CSP, zero inline scripts, Bangla/EN, PWA manifest & SW, fonts, icons & headers verified)');
