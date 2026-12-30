@@ -85,7 +85,7 @@
       printFoot: 'Generated locally with NU CGPA Calculator. Unofficial student summary — your official NU marksheet is always final.'
     },
     bn: {
-      appTitle: 'এনইউ সিজিপিএ',
+      appTitle: 'NU CGPA',
       appSub: 'জাতীয় বিশ্ববিদ্যালয় · বাংলাদেশ',
       install: 'ইনস্টল',
       savePdf: 'পিডিএফ সেভ',
@@ -159,7 +159,7 @@
       pasteSub: 'results.nu.ac.bd থেকে রেজাল্ট টেবিল কপি করে নিচে পেস্ট করলে কোর্স কোড অনুযায়ী গ্রেড বসে যাবে।',
       pasteApply: 'গ্রেড বসান',
       cancel: 'বাতিল',
-      installTitle: 'এনইউ সিজিপিএ অ্যাপ ইনস্টল',
+      installTitle: 'NU CGPA অ্যাপ ইনস্টল',
       installSub: 'অ্যান্ড্রয়েড ও আইফোনে অফলাইন অ্যাপের মতো ব্যবহার করুন।',
       gotIt: 'বুঝেছি',
       printTitle: 'জাতীয় বিশ্ববিদ্যালয় বাংলাদেশ — একাডেমিক ট্রান্সক্রিপ্ট সারসংক্ষেপ',
@@ -762,7 +762,7 @@
       emptyRetakeTitle: "সিমুলেশনের জন্য কোনো কোর্স নেই",
       emptyCourses: "এই তালিকায় কোনো কোর্স নেই। শুরু করতে একটি কোর্স যোগ করুন।",
       installCta: "অ্যাপ ইনস্টল",
-      installSub: "হোম স্ক্রিন থেকে অফলাইনেও এনইউ সিজিপিএ ব্যবহার করুন।",
+      installSub: "হোম স্ক্রিন থেকে অফলাইনেও NU CGPA ব্যবহার করুন।",
       installIos: "Safari-তে Share বাটনে ট্যাপ করে Add to Home Screen নির্বাচন করুন।",
       share: "রেজাল্ট শেয়ার করুন",
       details: "শিক্ষার্থীর তথ্য (ঐচ্ছিক)",
@@ -851,6 +851,9 @@
     }
   };
   ['en', 'bn'].forEach(function (l) { Object.keys(V461[l]).forEach(function (k) { STRINGS[l][k] = V461[l][k]; }); });
+
+  STRINGS.en.rulerLabel = "Score on the 4.00 scale: {v}";
+  STRINGS.bn.rulerLabel = "৪.০০ স্কেলে ফলাফল: {v}";
 
   function t(lang, key, vars) {
     var dict = STRINGS[lang === 'bn' ? 'bn' : 'en'] || STRINGS.en;

@@ -544,7 +544,13 @@
     };
   }
 
+  // Display only: stored titles stay as published.
+  function displayName(n) {
+    return String(n == null ? '' : n).replace(/\s+/g, ' ').trim().replace(/\s+([-–—])(?=\S)/g, '$1');
+  }
+
   var api = {
+    displayName: displayName,
     quickValue: quickValue,
     computeQuickCGPA: computeQuickCGPA,
     planTarget: planTarget,

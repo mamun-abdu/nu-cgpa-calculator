@@ -1,4 +1,4 @@
-/* NU CGPA Calculator v4.6.0 */
+/* NU CGPA Calculator v4.6.2 */
 @font-face { font-family: 'Hanken Grotesk'; src: url('../fonts/hanken-grotesk.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
 @font-face { font-family: 'Literata'; src: url('../fonts/literata.woff2') format('woff2'); font-weight: 500 700; font-display: swap; }
 @font-face { font-family: 'SolaimanLipi'; src: url('../fonts/solaimanlipi.woff2') format('woff2'); font-weight: 400 700; font-style: normal; font-display: swap; }
@@ -653,6 +653,27 @@ html[lang="bn"] .grade:not(.t-none) :is(select, .grade-btn), html[lang="bn"] .gb
   .grade .ic { right: 7px; }
 }
 @media (min-width: 768px) { .tab { min-height: 44px; } }
+
+/* v4.6.2 */
+.scale-bar { display: flex; align-items: center; gap: 10px; margin-top: 14px; min-width: 0; }
+.score .scale-bar .ruler { flex: 1; min-width: 0; margin-top: 0; }
+.ruler-value { flex: none; font-family: 'Hanken Grotesk', 'SolaimanLipi', system-ui, sans-serif; font-size: 11.5px; line-height: 1.3; font-weight: 500; color: var(--panel-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+html[lang="bn"] .ruler-value { font-family: 'SolaimanLipi', 'Tiro Bangla', sans-serif; font-size: 13px; }
+.metric-foot .scale-bar { flex: 1; margin-top: 0; }
+.brand { font-family: 'Hanken Grotesk', system-ui, sans-serif; }
+html[lang="bn"] .brand { letter-spacing: -0.02em; font-size: 17.5px; }
+html[lang="bn"] .opt > span { font-family: var(--sans); font-size: 17px; }
+html[lang="bn"] .picker-text b { line-height: 1.45; }
+@media (max-width: 767px) {
+  .scale-bar { margin-top: 10px; }
+  body.compact .score > .scale-bar { display: none; }
+  body.compact .score.split .metric-foot .scale-bar { visibility: hidden; }
+  .score.split .metric-foot { flex-wrap: wrap; row-gap: 10px; }
+  .score.split .scale-bar { order: -1; flex: 0 0 100%; }
+  .score.split .metric-foot .score-export { margin-left: auto; }
+  body.compact .score.split .metric-foot { flex-wrap: nowrap; }
+}
+@media (min-width: 1024px) { .scale-bar { margin-top: 16px; } }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 

@@ -1,4 +1,4 @@
-/* NU CGPA Calculator v4.6.1 */
+/* NU CGPA Calculator v4.6.2 */
 (function () {
   'use strict';
 
@@ -169,9 +169,9 @@
   function overall(pl) { return P.planResult(pl, state.plans[pl.key] || {}); }
   function progLabel(p) { return tr('prog' + p.charAt(0).toUpperCase() + p.slice(1)); }
   function planTitle(pl) {
-    if (pl.title) return pl.title;
+    if (pl.title) return P.localName('', pl.title, state.lang);
     var d = deptInfo(state.dept);
-    return d ? d.name : tr('customDept');
+    return d ? P.localName(d.id, d.name, state.lang) : tr('customDept');
   }
   function planSub(pl) {
     var bits = [progLabel(state.programme)];
@@ -196,11 +196,11 @@
       var base = { yearLabel: termLabel(t), group: t.group || t.id };
       if (t.official) C.resolveCourses(t.official.items, st.sel || {}).forEach(function (c) {
         var l = (st.g || {})[c.code];
-        if (!c.nonCredit && l) out.push(Object.assign({ id: t.id + ':' + c.code, code: P.codeLabel(c), name: c.name, credits: c.credits, letter: l }, base));
+        if (!c.nonCredit && l) out.push(Object.assign({ id: t.id + ':' + c.code, code: P.codeLabel(c), name: C.displayName(c.name), credits: c.credits, letter: l }, base));
       });
       (t.official ? [] : st.custom || []).forEach(function (r, i) {
         var cr = C.parseNum(r.credits);
-        if (cr > 0 && r.letter) out.push(Object.assign({ id: t.id + ':c' + i, code: '', name: r.name || tr('courseName'), credits: cr, letter: r.letter }, base));
+        if (cr > 0 && r.letter) out.push(Object.assign({ id: t.id + ':c' + i, code: '', name: r.name ? C.displayName(r.name) : tr('courseName'), credits: cr, letter: r.letter }, base));
       });
     });
     return out;
@@ -296,7 +296,10 @@
 
   var lastFill = 'scaleX(0)', lastScore, lastTermScore, scoreTab;
   function ruler(score) {
-    var r = el('div', { class: 'ruler', 'aria-hidden': 'true' });
+    var digits = function (s) { return state.lang === 'bn' ? s.replace(/[0-9]/g, function (d) { return '০১২৩৪৫৬৭৮৯'.charAt(+d); }) : s; };
+    var value = score == null ? '' : digits(fmt(score) + ' / 4.00');
+    var label = tr('rulerLabel', { v: value });
+    var r = el('div', score == null ? { class: 'ruler', 'aria-hidden': 'true' } : { class: 'ruler', role: 'meter', 'aria-valuemin': 0, 'aria-valuemax': 4, 'aria-valuenow': fmt(score), 'aria-valuetext': value, 'aria-label': label, title: label });
     var fill = el('div', { class: 'ruler-fill' });
     var w = 'scaleX(' + (score == null ? 0 : score / 4) + ')';
     fill.style.transform = lastFill;
@@ -304,7 +307,8 @@
     lastFill = w;
     r.appendChild(fill);
     [2, 2.25, 3, 3.75].forEach(function (v) { var tick = el('i'); tick.style.left = (v / 4 * 100) + '%'; r.appendChild(tick); });
-    return r;
+    if (score == null) return r;
+    return el('div', { class: 'scale-bar' }, [r, el('span', { class: 'ruler-value', 'aria-hidden': 'true', title: label, text: value })]);
   }
 
   function scoreLabel(sm) {
@@ -347,7 +351,6 @@
         ])
       ]));
       box.appendChild(ruler(sm.cgpa));
-      box.appendChild(el('div', { class: 'ruler-scale', 'aria-hidden': 'true' }, ['0', '2.00', '3.00', '4.00'].map(function (x) { return el('span', { text: x }); })));
     }
     if (sm.failed) box.appendChild(el('p', { class: 'score-warn', text: tr('failNote', { n: sm.failed }) }));
     if (!sm.term && sm.cgpa != null && sm.cgpa >= 3.75 && !sm.failed) box.appendChild(el('p', { class: 'score-note', text: tr('distinction') }));
@@ -454,7 +457,7 @@
         var tot = pl.terms.reduce(function (s, t) { return s + t.credits; }, 0);
         return el('button', { type: 'button', class: 'opt', 'aria-pressed': String(trackId() === id), onclick: function () {
           state.track[state.programme] = id; retakes = {}; state.planner = null; chosen();
-        } }, [el('span', { text: tracks[id].name }), el('small', { text: tr('cr', { n: num(tot) }) })]);
+        } }, [el('span', { text: P.localName('', tracks[id].name, state.lang) }), el('small', { text: tr('cr', { n: num(tot) }) })]);
       })));
     } else if (state.programme !== 'custom') {
       if (state.programme === 'honours') {
@@ -471,14 +474,14 @@
       var draw = function (q) {
         clear(list); q = q.trim().toLowerCase();
         var ds = S.departments.slice().sort(function (a, b) { return a.name.localeCompare(b.name); })
-          .filter(function (d) { return !q || (d.name + ' ' + d.faculty).toLowerCase().indexOf(q) >= 0; });
+          .filter(function (d) { return !q || (d.name + ' ' + P.localName(d.id, d.name, 'bn') + ' ' + d.faculty).toLowerCase().indexOf(q) >= 0; });
         if (!ds.length) list.appendChild(el('p', { class: 'muted', text: tr('noDeptFound') }));
         ds.forEach(function (d) {
           var pl = P.buildPlan(S, { programme: state.programme, dept: d.id, session: state.session });
           var manual = !pl.terms.some(function (t) { return t.official; });
           list.appendChild(el('button', { type: 'button', class: 'opt', 'aria-pressed': String(state.dept === d.id), onclick: function () {
             state.dept = d.id; retakes = {}; state.planner = null; chosen();
-          } }, [el('span', { text: d.name }), el('small', { text: manual ? tr('manualTag') : d.faculty })]));
+          } }, [el('span', { text: P.localName(d.id, d.name, state.lang) }), el('small', { text: manual ? tr('manualTag') : d.faculty })]));
         });
       };
       body.push(el('input', { type: 'search', class: 'input', placeholder: tr('searchDeptPh'), 'aria-label': tr('searchDeptTitle'), oninput: function (e) { draw(e.target.value); } }));
@@ -557,7 +560,7 @@
   function courseRow(c, st) {
     var meta = [P.codeLabel(c), c.nonCredit ? tr('nonCredit') : tr('cr', { n: c.credits })].filter(Boolean).join(' · ');
     var row = el('li', { class: 'course' });
-    row.appendChild(el('div', { class: 'course-head' }, [el('span', { class: 'course-name', text: c.name }), el('span', { class: 'course-meta', text: meta })]));
+    row.appendChild(el('div', { class: 'course-head' }, [el('span', { class: 'course-name', text: C.displayName(c.name) }), el('span', { class: 'course-meta', text: meta })]));
     if (c.nonCredit) return row;
     row.appendChild(gradeSelect(st.g[c.code] || '', function (l) {
       if (l) st.g[c.code] = l; else delete st.g[c.code];
@@ -566,7 +569,7 @@
       save(); renderScore();
       var gd = document.querySelector('.guide');
       if (gd) gd.parentNode.replaceChild(guide(plan()), gd);
-    }, c.name));
+    }, C.displayName(c.name)));
     return row;
   }
   function officialItems(root, items, st, prefix) {
@@ -577,9 +580,9 @@
       flush();
       var path = prefix + gi++, chosen = C.chosenOptions(it, path, st.sel);
       root.appendChild(el('div', { class: 'choice' }, [
-        el('div', { class: 'choice-head' }, [el('span', { text: it.group }), el('small', { text: tr('choose', { n: it.pick }) })]),
+        el('div', { class: 'choice-head' }, [el('span', { text: C.displayName(it.group) }), el('small', { text: tr('choose', { n: it.pick }) })]),
         el('div', { class: 'chips' }, it.options.map(function (o, i) {
-          return el('button', { type: 'button', class: 'chip', 'aria-pressed': String(chosen.indexOf(i) >= 0), text: o.label,
+          return el('button', { type: 'button', class: 'chip', 'aria-pressed': String(chosen.indexOf(i) >= 0), text: C.displayName(o.label),
             onclick: function () { st.sel[path] = C.toggleOption(it, path, st.sel, i); save(); render(); } });
         }))
       ]));

@@ -1,5 +1,14 @@
 # Changelog
 
+## 4.6.2
+
+- Department and programme names now appear in Bangla in Bangla mode. Course titles remain in English.
+- The app name is shown as NU CGPA in both languages.
+- The score card bar now shows the score out of 4.00, with Bangla digits in Bangla mode.
+- Displayed course titles no longer have double spaces or stray spaces before hyphens.
+- Reduced the bundled font files from 215 KB to 139 KB.
+- Bumped offline service worker cache to nu-cgpa-v4.6.2.
+
 ## 4.6.1
 
 - Sample grades are offered only while a term is empty, and can be undone. Before, they replaced grades already entered.

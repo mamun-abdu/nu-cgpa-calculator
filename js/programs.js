@@ -388,7 +388,26 @@
     return { scope: plan.terms[i].id, score: r.gpa, credits: r.credits, total: r.total, failed: r.failed, terms: [{ term: plan.terms[i], r: r }] };
   }
 
-  var api = { PROGRAMMES: PROGRAMMES, DEGREE: DEGREE, PRO: PRO, tracksFor: tracksFor, buildPlan: buildPlan,
+  var DEPT_BN = {"bangla":"বাংলা","english":"ইংরেজি","history":"ইতিহাস","ihc":"ইসলামের ইতিহাস ও সংস্কৃতি","islamic-studies":"ইসলামিক স্টাডিজ","philosophy":"দর্শন","arabic":"আরবি","sanskrit":"সংস্কৃত","lis":"গ্রন্থাগার ও তথ্যবিজ্ঞান","economics":"অর্থনীতি","political-science":"রাষ্ট্রবিজ্ঞান","sociology":"সমাজবিজ্ঞান","social-work":"সমাজকর্ম","anthropology":"নৃবিজ্ঞান","accounting":"হিসাববিজ্ঞান","management":"ব্যবস্থাপনা","marketing":"বিপণন","finance":"অর্থ ও ব্যাংকিং","physics":"পদার্থবিজ্ঞান","chemistry":"রসায়ন","mathematics":"গণিত","statistics":"পরিসংখ্যান","botany":"উদ্ভিদবিজ্ঞান","zoology":"প্রাণিবিজ্ঞান","geography":"ভূগোল ও পরিবেশ","psychology":"মনোবিজ্ঞান","soil-science":"মৃত্তিকা বিজ্ঞান","home-economics":"গার্হস্থ্য অর্থনীতি","biochemistry":"প্রাণরসায়ন ও অণুপ্রাণ বিজ্ঞান","environmental-science":"পরিবেশ বিজ্ঞান","cse":"কম্পিউটার বিজ্ঞান ও প্রকৌশল","pali":"পালি"};
+  var TRACK_BN = {
+      "B.A. (Pass)": "বিএ (পাস)",
+      "B.S.S. (Pass)": "বিএসএস (পাস)",
+      "B.B.S. (Pass)": "বিবিএস (পাস)",
+      "B.Sc. (Pass)": "বিএসসি (পাস)",
+      "BBA (Professional)": "বিবিএ (প্রফেশনাল)",
+      "CSE (Professional)": "সিএসই (প্রফেশনাল)",
+      "ECE": "ইসিই",
+      "B.Ed": "বিএড",
+      "MBA (Professional)": "এমবিএ (প্রফেশনাল)",
+      "LL.B": "এলএলবি",
+      "Other professional course": "অন্যান্য প্রফেশনাল কোর্স"
+  };
+  function localName(id, name, lang) {
+    if (lang !== 'bn') return name;
+    return (id && Object.prototype.hasOwnProperty.call(DEPT_BN, id) && DEPT_BN[id]) || TRACK_BN[name] || name;
+  }
+
+  var api = { localName: localName, PROGRAMMES: PROGRAMMES, DEGREE: DEGREE, PRO: PRO, tracksFor: tracksFor, buildPlan: buildPlan,
     templateRows: templateRows, termResult: termResult, planResult: planResult, SRC: SRC,
     matchPasted: matchPasted, applyPasted: applyPasted, fillTemplate: fillTemplate, isEditable: isEditable, scopedResult: scopedResult, defaultResultScope: defaultResultScope,
     SOURCES: SOURCES, resultUrl: resultUrl, termSource: termSource, codeLabel: codeLabel, migrateStore: migrateStore, hasLegacyRows: hasLegacyRows };

@@ -48,7 +48,7 @@ test('sample grades and quick fill no longer overwrite entries', () => {
 test('service worker only clears its own caches', async () => {
   const on = {}, gone = [];
   vm.runInNewContext(read('sw.js'), { self: { addEventListener: (e, f) => { on[e] = f; }, clients: { claim() {} } },
-    caches: { keys: async () => ['nu-cgpa-v4.6.0', 'nu-cgpa-v4.6.1', 'termwise-v6'], delete: async (k) => { gone.push(k); } } });
+    caches: { keys: async () => ['nu-cgpa-v4.6.0', read('sw.js').match(/const CACHE = '([^']+)'/)[1], 'termwise-v6'], delete: async (k) => { gone.push(k); } } });
   let done; on.activate({ waitUntil: (p) => { done = p; } }); await done;
   assert.deepEqual(gone, ['nu-cgpa-v4.6.0']);
 });
