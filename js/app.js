@@ -1,4 +1,4 @@
-/* NU CGPA Calculator v4.6.2 */
+/* NU CGPA Calculator */
 (function () {
   'use strict';
 

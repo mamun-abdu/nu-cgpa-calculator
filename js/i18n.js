@@ -1,4 +1,4 @@
-/* NU CGPA Calculator — English & Bangla UI Localization */
+/* NU CGPA Calculator: English and Bangla UI strings */
 (function (root) {
   'use strict';
 
@@ -41,10 +41,10 @@
       creditsCounted: '{earned} / {total} credits counted',
       overallCgpaShort: 'Overall CGPA {cgpa}',
       cumTitle: 'Cumulative CGPA',
-      cumSub: 'Weighted by each year’s official credits — not a plain average.',
+      cumSub: 'Weighted by each year’s official credits, not a plain average.',
       cumQuestion: 'Already know your yearly GPAs?',
-      cumYes: 'Yes — Enter Yearly GPAs',
-      cumNo: 'No — Use Course Grades',
+      cumYes: 'Yes, enter yearly GPAs',
+      cumNo: 'No, use course grades',
       saveCumPdf: 'Save Cumulative PDF',
       editBtn: 'Edit →',
       exportJson: 'Export JSON',
@@ -81,8 +81,8 @@
       installTitle: 'Install NU CGPA App',
       installSub: 'Works offline like a native app on Android & iPhone.',
       gotIt: 'Got it',
-      printTitle: 'National University Bangladesh — Academic Transcript Summary',
-      printFoot: 'Generated locally with NU CGPA Calculator. Unofficial student summary — your official NU marksheet is always final.'
+      printTitle: 'National University Bangladesh: Academic Transcript Summary',
+      printFoot: 'Generated locally with NU CGPA Calculator. Unofficial student summary. Your official NU marksheet is always final.'
     },
     bn: {
       appTitle: 'NU CGPA',
@@ -122,10 +122,10 @@
       creditsCounted: '{earned} / {total} ক্রেডিট গণনা হয়েছে',
       overallCgpaShort: 'মোট সিজিপিএ {cgpa}',
       cumTitle: 'সমন্বিত সিজিপিএ (CGPA)',
-      cumSub: 'প্রতি বর্ষের অফিশিয়াল ক্রেডিট অনুযায়ী হিসাব — সাধারণ গড় নয়।',
+      cumSub: 'প্রতি বর্ষের অফিশিয়াল ক্রেডিট অনুযায়ী হিসাব, সাধারণ গড় নয়।',
       cumQuestion: 'আপনি কি প্রতি বর্ষের জিপিএ জানেন?',
-      cumYes: 'হ্যাঁ — বর্ষের জিপিএ লিখুন',
-      cumNo: 'না — কোর্স গ্রেড থেকে হিসাব',
+      cumYes: 'হ্যাঁ, বর্ষের জিপিএ লিখুন',
+      cumNo: 'না, কোর্স গ্রেড থেকে হিসাব',
       saveCumPdf: 'সিজিপিএ পিডিএফ সেভ',
       editBtn: 'সম্পাদনা →',
       exportJson: 'ব্যাকআপ (JSON)',
@@ -162,8 +162,8 @@
       installTitle: 'NU CGPA অ্যাপ ইনস্টল',
       installSub: 'অ্যান্ড্রয়েড ও আইফোনে অফলাইন অ্যাপের মতো ব্যবহার করুন।',
       gotIt: 'বুঝেছি',
-      printTitle: 'জাতীয় বিশ্ববিদ্যালয় বাংলাদেশ — একাডেমিক ট্রান্সক্রিপ্ট সারসংক্ষেপ',
-      printFoot: 'NU CGPA Calculator দিয়ে তৈরি। এটি আনঅফিশিয়াল হিসাব — জাতীয় বিশ্ববিদ্যালয়ের মূল মার্কশিটই চূড়ান্ত।'
+      printTitle: 'জাতীয় বিশ্ববিদ্যালয় বাংলাদেশ: একাডেমিক ট্রান্সক্রিপ্ট সারসংক্ষেপ',
+      printFoot: 'NU CGPA Calculator দিয়ে তৈরি। এটি আনঅফিশিয়াল হিসাব। জাতীয় বিশ্ববিদ্যালয়ের মূল মার্কশিটই চূড়ান্ত।'
     }
   };
 
@@ -608,9 +608,9 @@
       pasteSub: 'Open your result on results.nu.ac.bd, select all, copy, and paste below. Course codes and grades are matched automatically.',
       aboutBody: 'Designed for National University students to calculate term GPA and cumulative CGPA accurately without looking up course credits. Select your programme, enter your grades, and view results immediately.',
       aboutFree: 'Free, open source, and offline-capable. Your grades remain stored locally on your device.',
-      aboutOff: 'Unofficial academic calculator — verify official results at results.nu.ac.bd.',
+      aboutOff: 'Unofficial academic calculator. Verify official results at results.nu.ac.bd.',
       disclaimer: 'Unofficial academic calculator · Verify official results at results.nu.ac.bd',
-      printFoot: 'Generated with NU CGPA (nucgpa.pages.dev). Unofficial academic summary — your official National University marksheet is final.'
+      printFoot: 'Generated with NU CGPA (nucgpa.pages.dev). Unofficial academic summary. Your official National University marksheet is final.'
     },
     bn: {
       deptLabel: 'ডিপার্টমেন্ট',
@@ -658,7 +658,7 @@
       scopeAll: 'মোট সিজিপিএ (সব)',
       printPdf: 'প্রিন্ট / পিডিএফ',
       printTitle: 'একাডেমিক রেজাল্ট সামারি',
-      printFoot: 'NU CGPA (nucgpa.pages.dev) দ্বারা প্রস্তুতকৃত। এটি আনঅফিশিয়াল একাডেমিক সারসংক্ষেপ — জাতীয় বিশ্ববিদ্যালয়ের মূল মার্কশিটই চূড়ান্ত।',
+      printFoot: 'NU CGPA (nucgpa.pages.dev) দ্বারা প্রস্তুতকৃত। এটি আনঅফিশিয়াল একাডেমিক সারসংক্ষেপ। জাতীয় বিশ্ববিদ্যালয়ের মূল মার্কশিটই চূড়ান্ত।',
       disclaimer: 'আনঅফিশিয়াল একাডেমিক ক্যালকুলেটর · অফিশিয়াল রেজাল্ট যাচাই করুন results.nu.ac.bd-এ',
       backupSub: 'আপনার গ্রেড কেবল এই ডিভাইসেই সংরক্ষিত থাকে। ডিভাইস পরিবর্তনের পূর্বে ব্যাকআপ সংরক্ষণ করুন।',
       exportJson: 'ব্যাকআপ ডাউনলোড',
@@ -675,11 +675,11 @@
       imp3: 'পূর্ববর্তী ও নতুন গ্রেডের মধ্যে উচ্চতরটি বহাল থাকবে। ইন-কোর্স, ভাইভা ও প্র্যাকটিক্যাল নম্বর ইমপ্রুভমেন্ট করা যায় না।',
       degTitle: 'ডিগ্রি অর্জনের শর্তাবলি',
       deg1: 'কোনো F গ্রেড ব্যতীত ন্যূনতম ২.০০ সিজিপিএ থাকতে হবে। ৩.৭৫ থেকে ৪.০০ সিজিপিএ ডিস্টিংশন (With Distinction) হিসেবে গণ্য হয়।',
-      deg2: 'সিজিপিএ ক্রেডিট-ভিত্তিক (মোট গ্রেড পয়েন্ট ÷ মোট ক্রেডিট) — বর্ষভিত্তিক জিপিএ-র সাধারণ গড় নয়।',
+      deg2: 'সিজিপিএ ক্রেডিট-ভিত্তিক (মোট গ্রেড পয়েন্ট ÷ মোট ক্রেডিট), বর্ষভিত্তিক জিপিএ-র সাধারণ গড় নয়।',
       rulesFoot: 'জাতীয় বিশ্ববিদ্যালয়ের অনার্স ও ডিগ্রি (পাস) রেগুলেশন অনুসারে। আপনার সেশনের সর্বশেষ বিজ্ঞপ্তি যাচাই করুন।',
       about: 'অ্যাবাউট',
       aboutBody: 'জাতীয় বিশ্ববিদ্যালয়ের শিক্ষার্থীরা যেন কোর্স ক্রেডিট পৃথকভাবে না খুঁজেই নির্ভুলভাবে জিপিএ ও সিজিপিএ হিসাব করতে পারেন, সেই উদ্দেশ্যে এই টুলটি তৈরি। প্রোগ্রাম ও ডিপার্টমেন্ট নির্বাচন করে গ্রেড প্রদান করলে ফলাফল তাৎক্ষণিকভাবে প্রদর্শিত হবে।',
-      aboutBy: 'নির্মাতা: মো. আবদুল্লাহ আল মামুন — পরিসংখ্যান ডিপার্টমেন্ট, কুমিল্লা ভিক্টোরিয়া সরকারি কলেজ।',
+      aboutBy: 'নির্মাতা: মো. আবদুল্লাহ আল মামুন, পরিসংখ্যান ডিপার্টমেন্ট, কুমিল্লা ভিক্টোরিয়া সরকারি কলেজ।',
       aboutFree: 'সম্পূর্ণ বিনামূল্যে, ওপেন সোর্স এবং অফলাইনে ব্যবহারযোগ্য। আপনার সকল তথ্য কেবল আপনার ডিভাইসেই সংরক্ষিত থাকে।',
       aboutOff: 'এটি জাতীয় বিশ্ববিদ্যালয়ের অফিশিয়াল অ্যাপ নয়। চূড়ান্ত রেজাল্টের জন্য results.nu.ac.bd যাচাই করুন।',
       tplBba: '২০১৭–১৮ বিবিএ রেগুলেশন অনুসারে টেমপ্লেট: ৮ সেমিস্টার, ১২৬ ক্রেডিট। আপনার মার্কশিট অনুযায়ী কোর্সের নাম ও ক্রেডিট সম্পাদনা করুন।',

@@ -1,3 +1,5 @@
+// from test/v41.test.js
+(function () {
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const C = require('../js/calc.js');
@@ -137,3 +139,4 @@ test('saved sessions map onto the two syllabus options', () => {
   }
   assert.equal(C.syllabusEra(undefined), '2023-24');
 });
+})();

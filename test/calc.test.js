@@ -1,3 +1,5 @@
+// from test/calc.test.js
+(function () {
 /* Run with: npm test   (Node 18+, no dependencies) */
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -165,3 +167,98 @@ test('every department has a name and faculty, and data only uses known departme
   for (const lv of ['honours', 'honours2024', 'honours2017', 'masters', 'prelim']) for (const d of Object.keys(S[lv])) assert.ok(ids.has(d), d);
   for (const d of S.departments) assert.ok(['BA', 'BSS', 'BSc', 'BBA'].includes(d.faculty));
 });
+})();
+
+// from test/redesign.test.js
+(function () {
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const C = require('../js/calc.js');
+
+test('nuClassFromCGPA matches official National University Honours class thresholds', () => {
+  assert.equal(C.nuClassFromCGPA(4.00).id, 'first');
+  assert.equal(C.nuClassFromCGPA(3.00).id, 'first');
+  assert.equal(C.nuClassFromCGPA(2.99).id, 'second');
+  assert.equal(C.nuClassFromCGPA(2.25).id, 'second');
+  assert.equal(C.nuClassFromCGPA(2.24).id, 'third');
+  assert.equal(C.nuClassFromCGPA(2.00).id, 'third');
+  assert.equal(C.nuClassFromCGPA(1.99).id, 'fail');
+  assert.equal(C.nuClassFromCGPA(0).id, 'fail');
+  assert.equal(C.nuClassFromCGPA(null), null);
+});
+
+test('solveTargetCGPA flags locked, achievable, and unreachable targets accurately', () => {
+  // 88 credits earned at 3.80 (= 334.4 pts), 40 credits remaining (total 128)
+  const solved = C.solveTargetCGPA(334.4, 88, 40, [
+    { target: 3.00, label: 'First Class' },
+    { target: 3.50, label: 'A-' },
+    { target: 3.95, label: 'Near perfect' }
+  ]);
+  // 3.00*128 = 384 -> needs 49.6 / 40 = 1.24 <= 2.00 (locked in with minimum pass)
+  assert.equal(solved[0].status, 'locked');
+  // 3.50*128 = 448 -> needs 113.6 / 40 = 2.84
+  assert.equal(solved[1].status, 'achievable');
+  assert.equal(solved[1].needed, 2.84);
+  // 3.95*128 = 505.6 -> needs 171.2 / 40 = 4.28 > 4.00
+  assert.equal(solved[2].status, 'unreachable');
+  assert.equal(solved[2].needed, 4.28);
+});
+
+test('solveTargetCGPA handles zero remaining credits cleanly', () => {
+  const done = C.solveTargetCGPA(448, 128, 0, [3.00, 3.50, 3.75]);
+  assert.equal(done[0].status, 'locked');
+  assert.equal(done[1].status, 'locked');
+  assert.equal(done[2].status, 'unreachable');
+});
+
+test('safeJsonParse strips prototype pollution keys and rejects invalid payloads', () => {
+  const malicious = '{"dept":"statistics","__proto__":{"polluted":true},"constructor":{"bad":1},"nested":{"prototype":{"x":1},"ok":42}}';
+  const clean = C.safeJsonParse(malicious);
+  assert.equal(clean.dept, 'statistics');
+  assert.equal(clean.nested.ok, 42);
+  assert.equal(({}).polluted, undefined);
+  assert.equal(Object.prototype.hasOwnProperty.call(clean, '__proto__'), false);
+  assert.equal(Object.prototype.hasOwnProperty.call(clean, 'constructor'), false);
+  assert.equal(Object.prototype.hasOwnProperty.call(clean.nested, 'prototype'), false);
+
+  assert.equal(C.safeJsonParse('not json'), null);
+  assert.equal(C.safeJsonParse('[1,2,3]'), null);
+  assert.equal(C.safeJsonParse('x'.repeat(600000)), null);
+});
+})();
+
+// from test/v31.test.js
+(function () {
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const C = require('../js/calc.js');
+const I18N = require('../js/i18n.js');
+
+test('simulateImprovements computes exact CGPA delta and detects NU class boundary crossing', () => {
+  const entries = [
+    { id: 'y1:213601', code: '213601', name: 'Intro Stats', yearLabel: '1st Year', credits: 4, letter: 'B' },
+    { id: 'y1:213603', code: '213603', name: 'Probability', yearLabel: '1st Year', credits: 4, letter: 'D' },
+    { id: 'y1:213604', code: '213604', name: 'Lab 1', yearLabel: '1st Year', credits: 2, letter: 'A' },
+    { id: 'y1:213606', code: '213606', name: 'Lab 2', yearLabel: '1st Year', credits: 2, letter: 'F' }
+  ];
+  // Before: (12 + 8 + 7.5 + 0) / 12 = 27.5 / 12 = 2.29 (Second Class)
+  // Upgrade F -> A (7.5) and D -> B+ (13): (12 + 13 + 7.5 + 7.5) / 12 = 40 / 12 = 3.33 (First Class!)
+  const sim = C.simulateImprovements(entries, { 'y1:213606': 'A', 'y1:213603': 'B+' });
+  assert.equal(sim.before.cgpa, 2.29);
+  assert.equal(sim.before.classInfo.id, 'second');
+  assert.equal(sim.after.cgpa, 3.33);
+  assert.equal(sim.after.classInfo.id, 'first');
+  assert.equal(sim.delta, 1.04);
+  assert.equal(sim.crossedClass, true);
+  // Candidates sorted worst-grade first: F before D
+  assert.deepEqual(sim.candidates.map(c => c.letter), ['F', 'D']);
+});
+
+test('i18n EN and BN dictionaries have identical keys and clean interpolation', () => {
+  const enKeys = Object.keys(I18N.STRINGS.en).sort();
+  const bnKeys = Object.keys(I18N.STRINGS.bn).sort();
+  assert.deepEqual(bnKeys, enKeys);
+  assert.equal(I18N.t('en', 'creditsCounted', { earned: 28, total: 128 }), '28 / 128 credits counted');
+  assert.equal(I18N.t('bn', 'creditsCounted', { earned: 28, total: 128 }), '28 / 128 ক্রেডিট গণনা হয়েছে');
+});
+})();
