@@ -34,6 +34,8 @@ Course lists and credit totals come from NU's own syllabus files. [SOURCES.md](S
 
 This is an unofficial tool. Your NU marksheet is the final word.
 
+**Related:** [Bangla Stats Hub](https://github.com/mamun-abdu/bangla-stats-hub), a Bangla study guide for NU Honours Statistics.
+
 ## Running it locally
 
 ```bash
